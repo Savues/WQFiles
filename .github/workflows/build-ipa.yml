@@ -29,7 +29,7 @@ jobs:
           set -e
           unzip -l WQFiles.ipa | head -15
           unzip -p WQFiles.ipa Payload/WQFiles.app/Info.plist > /tmp/info.plist
-          plutil -p /tmp/info.plist | rg 'CFBundleIdentifier|CFBundleShortVersionString|MinimumOSVersion'
+          plutil -p /tmp/info.plist | grep -E 'CFBundleIdentifier|CFBundleShortVersionString|MinimumOSVersion'
           unzip -q WQFiles.ipa -d verify
           codesign -d --entitlements :- verify/Payload/WQFiles.app 2>&1 | head -20
 
