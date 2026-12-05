@@ -2108,6 +2108,70 @@ static void WQScanAppGroupsInBackground(void)
     });
 }
 
+#pragma mark Refresh cache
+
+// Our own copy of the container lists, refreshed at launch. Merged on top of
+// the app's scan cache so a newly installed app shows up without the user
+// opening the App Data page. A scan needs a cache to be incremental: with no
+// scan cache at all we leave it to the app (that path can ask before scanning).
+static NSString *WQRefreshCachePath(void)
+{
+    return [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
+            stringByAppendingPathComponent:@"wq-refresh-paths.plist"];
+}
+
+static NSDictionary<NSString *, NSArray<NSString *> *> *WQRefreshCachedRoots(void)
+{
+    NSDictionary *saved = [NSDictionary dictionaryWithContentsOfFile:WQRefreshCachePath()];
+    return [saved[@"roots"] isKindOfClass:NSDictionary.class] ? saved[@"roots"] : @{};
+}
+
+static NSTimeInterval WQRefreshCachedAt(void)
+{
+    NSDictionary *saved = [NSDictionary dictionaryWithContentsOfFile:WQRefreshCachePath()];
+    return [saved[@"at"] doubleValue];
+}
+
+static void WQRefreshContainersInBackground(void)
+{
+    if (![NSDictionary dictionaryWithContentsOfFile:
+          [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
+           stringByAppendingPathComponent:@"wq-container-scan.plist"]]) return;   // no base cache: let the app scan
+    static BOOL started;
+    @synchronized ([WQWebServer class]) {
+        if (started) return;
+        started = YES;
+    }
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+        NSArray *roots = @[@"/private/var/mobile/Containers/Data/Application",
+                           @"/private/var/mobile/Containers/Data/PluginKitPlugin",
+                           @"/private/var/mobile/Containers/Data/InternalDaemon"];
+        NSMutableDictionary *found = [NSMutableDictionary new];
+        NSDate *begin = NSDate.date;
+        for (NSString *root in roots) {
+            @autoreleasepool {
+                NSArray<NSString *> *paths = wq_enumerate(root, 0, nil, nil);
+                if (paths.count) found[root] = paths;
+            }
+            if (NSThread.isMainThread) break;
+        }
+        NSTimeInterval spent = -begin.timeIntervalSinceNow;
+        if (!found.count) {
+            wq_log(@"refresh: nothing returned after %.1fs; keeping the cached list", spent);
+            return;
+        }
+        NSDictionary *payload = @{@"at": @(NSDate.date.timeIntervalSince1970), @"roots": found};
+        [payload writeToFile:WQRefreshCachePath() atomically:YES];
+        wq_log(@"refresh: %lu roots in %.1fs", (unsigned long)found.count, spent);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (!gWQAutostartServer.running) return;
+            [gWQAutostartServer stop];
+            gWQAutostartServer = nil;
+            WQAutostartStart();
+        });
+    });
+}
+
 #pragma mark All containers
 
 // The scan cache the app writes after an App Data scan already holds every
@@ -2148,10 +2212,22 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
             [entries addObject:entry];
         }
     }
-    // App Groups: the cached scan first (complete), then whatever MCM is
-    // willing to list (usually only the app's own groups).
     NSMutableSet<NSString *> *known = [NSMutableSet set];
     for (WQWebEntry *entry in entries) [known addObject:entry.path];
+    // Our own refresh (new apps installed since the app last scanned).
+    NSDictionary<NSString *, NSArray<NSString *> *> *refreshed = WQRefreshCachedRoots();
+    for (NSString *root in refreshed) {
+        for (NSString *path in refreshed[root]) {
+            if ([known containsObject:path]) continue;
+            [known addObject:path];
+            WQWebEntry *entry = [WQWebEntry new];
+            entry.path = path;
+            entry.label = [NSString stringWithFormat:@"%@ · %@", WQContainerPrefix(root), path.lastPathComponent];
+            [entries addObject:entry];
+        }
+    }
+    // App Groups: the cached scan first (complete), then whatever MCM is
+    // willing to list (usually only the app's own groups).
     NSMutableArray<NSString *> *groupPaths = [NSMutableArray arrayWithArray:WQAppGroupCachedPaths()];
     [groupPaths addObjectsFromArray:WQMCMContainerPaths(7)];
     for (NSString *path in groupPaths) {
@@ -2235,7 +2311,7 @@ static void WQRefreshStatusPill(void)
             [pill addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:helper action:@selector(wqStatusTapped:)]];
             [window addSubview:pill];
             [NSLayoutConstraint activateConstraints:@[
-                [pill.trailingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.trailingAnchor constant:-10],
+                [pill.leadingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.leadingAnchor constant:10],
                 [pill.topAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.topAnchor constant:6],
             ]];
             gWQStatusPill = pill;
@@ -2406,6 +2482,7 @@ static void WQAutostartStart(void)
         wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
         WQNameContainersInBackground(entries);
         if (!WQAppGroupCachedPaths().count) WQScanAppGroupsInBackground();
+        if (NSDate.date.timeIntervalSince1970 - WQRefreshCachedAt() > 6 * 3600) WQRefreshContainersInBackground();
         WQInstallCacheWatcher();
     } else {
         wq_log(@"start at launch: failed: %@", error ?: @"unknown error");
