@@ -382,11 +382,17 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         NSUInteger bodyStart = end.location + 4;
         NSData *early = [buffer subdataWithRange:NSMakeRange(bodyStart, buffer.length - bodyStart)];
         // Editing PUTs go to /browse/<path>; the upload form keeps /upload/.
-        if (self.allowEdits && [target hasPrefix:@"/browse/"]) {
+        if ([target hasPrefix:@"/api/"]) {
+            [self handleAPI:@"PUT" fd:fd target:target headers:headers early:early];
+        } else if (self.allowEdits && [target hasPrefix:@"/browse/"]) {
             [self handleWrite:fd target:target headers:headers early:early];
         } else {
             [self handleUpload:fd target:target headers:headers early:early];
         }
+        return;
+    }
+    if ([target hasPrefix:@"/api/"]) {
+        [self handleAPI:method fd:fd target:target headers:headers early:[NSData data]];
         return;
     }
     if (self.allowEdits && ([method isEqualToString:@"DELETE"] || [method isEqualToString:@"MKCOL"] ||
@@ -608,6 +614,9 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
 static BOOL WQEditDeletePermanently(NSString *path, NSString **errorText);
 static void WQAutostartSaveSnapshot(NSString *root, NSString *title, NSArray<WQWebEntry *> *entries,
                                     BOOL allowEdits, BOOL allowUploads);
+static NSDictionary *_Nullable WQAutostartLoadSnapshot(void);
+static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString *_Nullable *_Nullable summary);
+static NSArray<NSString *> *WQAppGroupCachedPaths(void);
 
 // Every editing request must carry "X-WQ-Edit: 1". A cross-site HTML form
 // cannot set a custom header, so another page in the browser cannot drive these
@@ -855,6 +864,243 @@ static NSString *WQEditPath(NSString *target, NSDictionary<NSString *, NSString 
     if (!ok) { reply(500, error ?: @"Move failed"); return; }
     wq_log(@"wifi sharing: moved %@ to %@", path, dst);
     [self replyJSON:fd status:200 object:@{@"path": dst} head:NO];
+}
+
+#pragma mark API
+
+// Small JSON API for scripts: the same server, auth and path model as the
+// pages, but answers that are cheap to parse. Reads need nothing extra; writes
+// still need allowEdits and X-WQ-Edit: 1, exactly like the page's edits.
+static NSDictionary *WQAPIError(NSString *code, NSString *message)
+{
+    return @{@"ok": @NO, @"error": code, @"message": message ?: @""};
+}
+
+static NSString *WQAPIParam(NSString *target, NSString *name)
+{
+    NSRange q = [target rangeOfString:@"?"];
+    if (q.location == NSNotFound) return nil;
+    for (NSString *pair in [[target substringFromIndex:q.location + 1] componentsSeparatedByString:@"&"]) {
+        NSRange eq = [pair rangeOfString:@"="];
+        if (eq.location == NSNotFound) continue;
+        if (![[pair substringToIndex:eq.location] isEqualToString:name]) continue;
+        return [[pair substringFromIndex:eq.location + 1] stringByRemovingPercentEncoding];
+    }
+    return nil;
+}
+
+- (NSString *)apiPathFrom:(NSString *)raw error:(NSString **)error
+{
+    if (!raw.length) { if (error) *error = @"missing p"; return nil; }
+    NSString *p = raw;
+    if ([p hasPrefix:@"/browse/"]) p = [p substringFromIndex:8];
+    if ([p hasPrefix:@"/"]) {
+        NSString *parent = p.stringByDeletingLastPathComponent;
+        if (!wq_grant(parent) && !wq_grant(p)) { if (error) *error = @"no permission"; return nil; }
+        struct stat st;
+        if (!wq_stat(p, &st)) {
+            if (error) *error = @"not found";
+            return nil;
+        }
+        return p;
+    }
+    NSMutableArray<NSString *> *components = [NSMutableArray new];
+    for (NSString *c in [p componentsSeparatedByString:@"/"]) if (c.length) [components addObject:c];
+    struct stat st;
+    NSString *path = components.count ? [self resolve:components stat:&st] : nil;
+    if (!path && error) *error = @"not found";
+    return path;
+}
+
+- (NSDictionary *)apiInfoFor:(NSString *)path
+{
+    struct stat st;
+    if (!wq_stat(path, &st)) return nil;
+    return @{@"path": path,
+             @"name": path.lastPathComponent ?: @"",
+             @"kind": S_ISDIR(st.st_mode) ? @"dir" : (S_ISLNK(st.st_mode) ? @"link" : @"file"),
+             @"size": @((unsigned long long)st.st_size),
+             @"mtime": @((long long)st.st_mtimespec.tv_sec),
+             @"version": [NSString stringWithFormat:@"%lld-%lld", (long long)st.st_mtimespec.tv_sec, (long long)st.st_size]};
+}
+
+- (void)handleAPI:(NSString *)method fd:(int)fd target:(NSString *)target
+          headers:(NSDictionary<NSString *, NSString *> *)headers early:(NSData *)early
+{
+    void (^send)(int, id) = ^(int status, id object) {
+        [self replyJSON:fd status:status object:object head:NO];
+    };
+    NSString *path = target;
+    NSRange q = [path rangeOfString:@"?"];
+    if (q.location != NSNotFound) path = [path substringToIndex:q.location];
+
+    if ([path isEqualToString:@"/api/containers"]) {
+        NSString *needle = WQAPIParam(target, @"q");
+        NSMutableArray *list = [NSMutableArray new];
+        for (NSString *key in [_entries.allKeys sortedArrayUsingSelector:@selector(localizedStandardCompare:)]) {
+            WQWebEntry *entry = _entries[key];
+            NSString *label = WQContainerName(entry.path) ?: entry.label ?: key;
+            if (needle.length && ![label localizedCaseInsensitiveContainsString:needle] &&
+                ![key localizedCaseInsensitiveContainsString:needle]) continue;
+            NSString *category = [label componentsSeparatedByString:@" · "].firstObject ?: @"";
+            [list addObject:@{@"key": key, @"label": label, @"category": category, @"path": entry.path}];
+        }
+        send(200, @{@"ok": @YES, @"count": @(list.count), @"containers": list});
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/ls"] || [path isEqualToString:@"/api/stat"]) {
+        NSString *error = nil;
+        NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
+        if (!resolved) { send(404, WQAPIError(@"not_found", error)); return; }
+        NSDictionary *info = [self apiInfoFor:resolved];
+        if (!info) { send(404, WQAPIError(@"not_found", @"stat failed")); return; }
+        if ([path isEqualToString:@"/api/stat"]) { send(200, @{@"ok": @YES, @"item": info}); return; }
+        if (![info[@"kind"] isEqualToString:@"dir"]) { send(400, WQAPIError(@"not_a_folder", @"p is not a folder")); return; }
+        NSString *listError = nil;
+        NSArray<NSString *> *names = wq_list(resolved, &listError);
+        if (!names) { send(500, WQAPIError(@"list_failed", listError)); return; }
+        BOOL text = [WQAPIParam(target, @"format") isEqualToString:@"text"];
+        NSMutableArray *items = [NSMutableArray new];
+        NSMutableString *lines = [NSMutableString new];
+        for (NSString *name in names) {
+            if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
+            NSString *child = [resolved stringByAppendingPathComponent:name];
+            NSDictionary *ci = [self apiInfoFor:child];
+            if (!ci) continue;
+            if (text) {
+                [lines appendFormat:@"%@ %10llu %@ %@\n",
+                 [ci[@"kind"] isEqualToString:@"dir"] ? @"d" : ([ci[@"kind"] isEqualToString:@"link"] ? @"l" : @"-"),
+                 [ci[@"size"] unsignedLongLongValue],
+                 ci[@"version"], name];
+            } else {
+                [items addObject:ci];
+            }
+        }
+        if (text) {
+            [self respond:fd status:200 type:@"text/plain; charset=utf-8"
+                     body:[lines dataUsingEncoding:NSUTF8StringEncoding] head:NO extra:nil];
+        } else {
+            send(200, @{@"ok": @YES, @"path": resolved, @"count": @(items.count), @"items": items});
+        }
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/read"]) {
+        NSString *error = nil;
+        NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
+        if (!resolved) { send(404, WQAPIError(@"not_found", error)); return; }
+        NSDictionary *info = [self apiInfoFor:resolved];
+        if (!info || ![info[@"kind"] isEqualToString:@"file"]) { send(400, WQAPIError(@"not_a_file", @"p is not a file")); return; }
+        if ([info[@"size"] unsignedLongLongValue] > (64ULL << 20)) {
+            send(413, WQAPIError(@"too_large", @"use /file/ for files over 64 MB")); return;
+        }
+        NSString *readError = nil;
+        NSData *data = wq_read(resolved, 64 << 20, &readError);
+        if (!data) { send(500, WQAPIError(@"read_failed", readError)); return; }
+        [self respond:fd status:200 type:@"application/octet-stream" body:data head:NO extra:nil];
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/write"]) {
+        if (![self editingAllowed:headers]) { send(403, WQAPIError(@"forbidden", @"edits are off")); return; }
+        NSString *raw = WQAPIParam(target, @"p");
+        NSString *error = nil;
+        NSString *resolved = [self apiPathFrom:raw error:&error];
+        struct stat dst;
+        BOOL exists = resolved ? wq_stat(resolved, &dst) : NO;
+        if (!resolved) {
+            // create: resolve the parent, then add the last component
+            NSString *p = [raw hasPrefix:@"/browse/"] ? [raw substringFromIndex:8] : raw;
+            NSString *name = p.lastPathComponent;
+            NSString *parentRaw = p.stringByDeletingLastPathComponent;
+            NSString *parent = [self apiPathFrom:parentRaw error:&error];
+            if (!parent || !name.length) { send(404, WQAPIError(@"not_found", error ?: @"parent missing")); return; }
+            if (!wq_grant(parent)) { send(403, WQAPIError(@"no_permission", @"no permission")); return; }
+            resolved = [parent stringByAppendingPathComponent:name];
+        }
+        NSString *currentVersion = exists ? [NSString stringWithFormat:@"%lld-%lld",
+            (long long)dst.st_mtimespec.tv_sec, (long long)dst.st_size] : nil;
+        NSString *ifMatch = headers[@"if-match"];
+        if (ifMatch.length && exists && ![ifMatch isEqualToString:currentVersion]) {
+            send(409, @{@"ok": @NO, @"error": @"conflict", @"version": currentVersion});
+            return;
+        }
+        long long length = 0;
+        NSString *temp = [self receiveBody:fd headers:headers early:early length:&length error:&error];
+        if (!temp) { send(400, WQAPIError(@"bad_body", error)); return; }
+        BOOL ok;
+        if (exists) {
+            ok = ifMatch.length ? wq_write_from_file_if_unchanged(resolved, temp, wq_file_version(resolved), &error)
+                                : wq_write_from_file(resolved, temp, &error);
+        } else {
+            ok = wq_create_file_from(resolved, temp, &error);
+        }
+        unlink(temp.fileSystemRepresentation);
+        if (!ok) { send(500, WQAPIError(@"write_failed", error)); return; }
+        NSDictionary *info = [self apiInfoFor:resolved];
+        send(exists ? 200 : 201, @{@"ok": @YES, @"path": resolved, @"size": @(length), @"version": info[@"version"] ?: @""});
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/rm"]) {
+        if (![self editingAllowed:headers]) { send(403, WQAPIError(@"forbidden", @"edits are off")); return; }
+        NSString *error = nil;
+        NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
+        if (!resolved) { send(404, WQAPIError(@"not_found", error)); return; }
+        struct stat st;
+        wq_stat(resolved, &st);
+        BOOL permanent = [WQAPIParam(target, @"permanent") isEqualToString:@"1"];
+        NSString *deleteError = nil;
+        if (S_ISDIR(st.st_mode)) {
+            if (![WQAPIParam(target, @"recursive") isEqualToString:@"1"]) {
+                send(409, WQAPIError(@"folder", @"add recursive=1")); return;
+            }
+            NSUInteger deleted = 0; NSString *unit = nil;
+            BOOL ok = permanent ? WQEditDeletePermanently(resolved, &deleteError)
+                                : wq_delete_tree_expecting(resolved, nil, nil, nil, &deleted, &unit, &deleteError);
+            if (!ok) { send(500, WQAPIError(@"delete_failed", deleteError)); return; }
+            send(200, @{@"ok": @YES, @"deleted": @(deleted), @"permanent": @(permanent)});
+            return;
+        }
+        BOOL ok = permanent ? WQEditDeletePermanently(resolved, &deleteError)
+                            : wq_delete_expecting(resolved, nil, &deleteError);
+        if (!ok) { send(500, WQAPIError(@"delete_failed", deleteError)); return; }
+        send(200, @{@"ok": @YES, @"deleted": @1, @"permanent": @(permanent)});
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/mv"]) {
+        if (![self editingAllowed:headers]) { send(403, WQAPIError(@"forbidden", @"edits are off")); return; }
+        NSString *error = nil;
+        NSString *from = [self apiPathFrom:WQAPIParam(target, @"from") error:&error];
+        NSString *to = [self apiPathFrom:WQAPIParam(target, @"to") error:&error];
+        if (!from || !to) { send(404, WQAPIError(@"not_found", error ?: @"from/to")); return; }
+        BOOL ok;
+        if ([to.stringByDeletingLastPathComponent isEqualToString:from.stringByDeletingLastPathComponent]) {
+            ok = wq_rename_expecting(from, to.lastPathComponent, nil, &error);
+        } else if ([to.lastPathComponent isEqualToString:from.lastPathComponent]) {
+            ok = wq_move_expecting(from, to.stringByDeletingLastPathComponent, nil, &error);
+        } else {
+            ok = wq_move_expecting(from, to.stringByDeletingLastPathComponent, nil, &error) &&
+                 wq_rename_expecting([to.stringByDeletingLastPathComponent stringByAppendingPathComponent:from.lastPathComponent],
+                                     to.lastPathComponent, nil, &error);
+        }
+        if (!ok) { send(500, WQAPIError(@"move_failed", error)); return; }
+        send(200, @{@"ok": @YES, @"path": to});
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/refresh"]) {
+        NSDictionary *snapshot = WQAutostartLoadSnapshot();
+        send(200, @{@"ok": @YES, @"scanCache": @(WQAllContainerEntries(nil).count),
+                    @"appGroups": @(WQAppGroupCachedPaths().count),
+                    @"lastShared": snapshot[@"root"] ?: @"",
+                    @"note": @"lists reload automatically when the app rescans"});
+        return;
+    }
+
+    send(404, WQAPIError(@"no_route", path));
 }
 
 #pragma mark Responses
@@ -1898,6 +2144,53 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
     return entries;
 }
 
+#pragma mark Cache watcher
+
+// The app rewrites wq-container-scan.plist when its App Data page rescans, and
+// we rewrite wq-appgroup-paths.plist after a group scan. Watch both: when either
+// changes, rebuild the entries and restart the autostart server (a few ms).
+static NSDate *WQCacheStamp(void)
+{
+    NSDate *newest = nil;
+    NSArray *paths = @[[NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
+                        stringByAppendingPathComponent:@"wq-container-scan.plist"],
+                       WQAppGroupCachePath()];
+    for (NSString *path in paths) {
+        struct stat st;
+        if (lstat(path.fileSystemRepresentation, &st) != 0) continue;
+        NSDate *date = [NSDate dateWithTimeIntervalSince1970:st.st_mtimespec.tv_sec];
+        if (!newest || [date compare:newest] == NSOrderedDescending) newest = date;
+    }
+    return newest;
+}
+
+static void WQInstallCacheWatcher(void)
+{
+    static dispatch_source_t timer;
+    if (timer) return;
+    __block NSDate *stamp = WQCacheStamp();
+    __block NSUInteger generation = 0;
+    timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+    dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC),
+                              3 * NSEC_PER_SEC, 1 * NSEC_PER_SEC);
+    dispatch_source_set_event_handler(timer, ^{
+        if (!gWQAutostartServer.running) return;
+        NSDate *now = WQCacheStamp();
+        if (!now || (stamp && [now compare:stamp] != NSOrderedDescending)) return;
+        stamp = now;
+        NSUInteger mine = ++generation;
+        // A scan writes several times; reload once it has been quiet for a bit.
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+            if (mine != generation || !gWQAutostartServer.running) return;
+            wq_log(@"containers: cache changed, reloading");
+            [gWQAutostartServer stop];
+            gWQAutostartServer = nil;
+            WQAutostartStart();
+        });
+    });
+    dispatch_resume(timer);
+}
+
 #pragma mark Start at Launch
 
 // The folder that was shared last (with the container list the screen had) is
@@ -1980,6 +2273,7 @@ static void WQAutostartStart(void)
         wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
         WQNameContainersInBackground(entries);
         if (!WQAppGroupCachedPaths().count) WQScanAppGroupsInBackground();
+        WQInstallCacheWatcher();
     } else {
         wq_log(@"start at launch: failed: %@", error ?: @"unknown error");
     }
