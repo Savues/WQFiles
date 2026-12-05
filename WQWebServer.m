@@ -297,6 +297,11 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     return YES;
 }
 
+- (NSUInteger)entryCount
+{
+    return _entries.count;
+}
+
 - (void)stop
 {
     if (!_running) return;
@@ -2167,6 +2172,110 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
     return entries;
 }
 
+#pragma mark Status pill
+
+// A small always-visible indicator on the app's window: whether the autostart
+// server is up, on which port. Tap for the address and the container count.
+@interface WQStatusPillTap : NSObject
+- (void)wqStatusTapped:(UITapGestureRecognizer *)gesture;
+@end
+static UIView *gWQStatusPill;
+static UILabel *gWQStatusLabel;
+
+static UIWindow *WQFrontWindow(void)
+{
+    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+        if (![scene isKindOfClass:UIWindowScene.class]) continue;
+        if (scene.activationState != UISceneActivationStateForegroundActive &&
+            scene.activationState != UISceneActivationStateForegroundInactive) continue;
+        for (UIWindow *window in ((UIWindowScene *)scene).windows) if (window.isKeyWindow) return window;
+    }
+    return nil;
+}
+
+static NSString *WQServerStatusText(void)
+{
+    if (!gWQAutostartServer.running) return @"Wi-Fi 未启动";
+    NSString *address = gWQAutostartServer.address ?: @"";
+    NSRange colon = [address rangeOfString:@":" options:NSBackwardsSearch];
+    NSString *port = colon.location == NSNotFound ? @"" : [address substringFromIndex:colon.location + 1];
+    return [NSString stringWithFormat:@"Wi-Fi · %@", port];
+}
+
+static void WQRefreshStatusPill(void)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (!wq_wifi_autostart_enabled()) {
+            gWQStatusPill.hidden = YES;
+            return;
+        }
+        UIWindow *window = WQFrontWindow();
+        if (!window) return;
+        if (!gWQStatusPill) {
+            UIView *pill = [UIView new];
+            pill.translatesAutoresizingMaskIntoConstraints = NO;
+            pill.backgroundColor = [UIColor colorWithWhite:0 alpha:0.55];
+            pill.layer.cornerRadius = 13;
+            pill.layer.cornerCurve = kCACornerCurveContinuous;
+            pill.userInteractionEnabled = YES;
+            UILabel *label = [UILabel new];
+            label.translatesAutoresizingMaskIntoConstraints = NO;
+            label.font = [UIFont monospacedSystemFontOfSize:11 weight:UIFontWeightSemibold];
+            label.textColor = UIColor.whiteColor;
+            [pill addSubview:label];
+            [NSLayoutConstraint activateConstraints:@[
+                [label.leadingAnchor constraintEqualToAnchor:pill.leadingAnchor constant:9],
+                [label.trailingAnchor constraintEqualToAnchor:pill.trailingAnchor constant:-9],
+                [label.topAnchor constraintEqualToAnchor:pill.topAnchor constant:5],
+                [label.bottomAnchor constraintEqualToAnchor:pill.bottomAnchor constant:-5],
+            ]];
+            static WQStatusPillTap *helper;
+            static dispatch_once_t onceToken;
+            dispatch_once(&onceToken, ^{ helper = [WQStatusPillTap new]; });
+            [pill addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:helper action:@selector(wqStatusTapped:)]];
+            [window addSubview:pill];
+            [NSLayoutConstraint activateConstraints:@[
+                [pill.trailingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.trailingAnchor constant:-10],
+                [pill.topAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.topAnchor constant:6],
+            ]];
+            gWQStatusPill = pill;
+            gWQStatusLabel = label;
+        }
+        gWQStatusPill.hidden = NO;
+        BOOL up = gWQAutostartServer.running;
+        gWQStatusLabel.text = WQServerStatusText();
+        gWQStatusPill.backgroundColor = up ? [UIColor colorWithRed:0.05 green:0.55 blue:0.25 alpha:0.85]
+                                           : [UIColor colorWithWhite:0 alpha:0.45];
+    });
+}
+
+@implementation WQStatusPillTap
+- (void)wqStatusTapped:(UITapGestureRecognizer *)gesture
+{
+    (void)gesture;
+    UIViewController *top = nil;
+    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+        if (![scene isKindOfClass:UIWindowScene.class]) continue;
+        for (UIWindow *w in ((UIWindowScene *)scene).windows) {
+            if (!w.isKeyWindow) continue;
+            UIViewController *root = w.rootViewController;
+            while (root.presentedViewController) root = root.presentedViewController;
+            top = root;
+        }
+    }
+    if (!top) return;
+    NSString *title = gWQAutostartServer.running ? @"Wi-Fi 服务运行中" : @"Wi-Fi 服务未运行";
+    NSString *message = gWQAutostartServer.running
+        ? [NSString stringWithFormat:@"%@\n容器 %lu 个\n用户 wq，密码见 Settings → Sharing Password",
+           gWQAutostartServer.address ?: @"", (unsigned long)gWQAutostartServer.entryCount]
+        : @"Start at Launch 已开，但服务未起来（可能没连 Wi-Fi）。";
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:title message:message
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:@"好" style:UIAlertActionStyleCancel handler:nil]];
+    [top presentViewController:alert animated:YES completion:nil];
+}
+@end
+
 #pragma mark Cache watcher
 
 // The app rewrites wq-container-scan.plist when its App Data page rescans, and
@@ -2293,6 +2402,7 @@ static void WQAutostartStart(void)
     NSString *error = nil;
     if ([server start:&error]) {
         gWQAutostartServer = server;
+        WQRefreshStatusPill();
         wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
         WQNameContainersInBackground(entries);
         if (!WQAppGroupCachedPaths().count) WQScanAppGroupsInBackground();
@@ -2307,6 +2417,7 @@ static void WQAutostartStop(void)
     if (!gWQAutostartServer) return;
     [gWQAutostartServer stop];
     gWQAutostartServer = nil;
+    WQRefreshStatusPill();
 }
 
 void wq_wifi_autostart_set_enabled(BOOL on)

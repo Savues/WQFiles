@@ -43,6 +43,8 @@ NS_ASSUME_NONNULL_BEGIN
 // "X-WQ-Edit: 1" — a cross-site form cannot send a custom header, so a web page
 // in another tab cannot drive these methods with the browser's cached password.
 @property (atomic) BOOL allowEdits;
+// Number of container roots currently served (for the status pill).
+@property (nonatomic, readonly) NSUInteger entryCount;
 // Called on the main queue for each served request ("GET /browse/…").
 @property (nonatomic, copy, nullable) void (^requestHandler)(NSString *line);
 @end
