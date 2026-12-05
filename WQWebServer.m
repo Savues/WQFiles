@@ -23,6 +23,7 @@
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <Security/Security.h>
 #import <arpa/inet.h>
+#import <dlfcn.h>
 #import <fcntl.h>
 #import <ifaddrs.h>
 #import <net/if.h>
@@ -1754,6 +1755,39 @@ static void WQNameContainersInBackground(NSArray<WQWebEntry *> *entries)
     });
 }
 
+#pragma mark MCM listing
+
+// containermanagerd can list containers by class without touching the
+// filesystem: class 7 is the shared App Group containers. It answers over XPC,
+// so this is a few milliseconds instead of an inode scan.
+static NSArray<NSString *> *WQMCMContainerPaths(uint64_t cls)
+{
+    void *lib = dlopen("/usr/lib/system/libsystem_containermanager.dylib", RTLD_NOW | RTLD_LOCAL);
+    if (!lib) return @[];
+    void *(*create)(void) = dlsym(lib, "container_query_create");
+    void (*setClass)(void *, uint64_t) = dlsym(lib, "container_query_set_class");
+    void (*setFlags)(void *, uint64_t) = dlsym(lib, "container_query_operation_set_flags");
+    bool (*iterate)(void *, bool (^)(void *)) = dlsym(lib, "container_query_iterate_results_sync");
+    const char *(*getPath)(void *) = dlsym(lib, "container_object_get_path");
+    void (*freeQuery)(void *) = dlsym(lib, "container_query_free");
+    NSMutableArray<NSString *> *paths = [NSMutableArray new];
+    if (create && setClass && setFlags && iterate && getPath && freeQuery) {
+        void *query = create();
+        if (query) {
+            setClass(query, cls);
+            setFlags(query, 0x100000000ULL);
+            iterate(query, ^bool(void *object) {
+                const char *path = object ? getPath(object) : NULL;
+                if (path && path[0] == '/') [paths addObject:@(path)];
+                return paths.count < 4096;
+            });
+            freeQuery(query);
+        }
+    }
+    dlclose(lib);
+    return paths;
+}
+
 #pragma mark All containers
 
 // The scan cache the app writes after an App Data scan already holds every
@@ -1794,18 +1828,15 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
             [entries addObject:entry];
         }
     }
-    // The group/system parents are not part of the scan cache (the app lists
-    // them through its own enumeration). Add them as folders: if the parent can
-    // be listed once its token is granted, their contents show up live.
-    for (NSString *parent in @[@"/private/var/mobile/Containers/Shared/AppGroup",
-                               @"/private/var/containers/Shared/SystemGroup",
-                               @"/private/var/containers/Data/System"]) {
-        struct stat st;
-        if (!wq_stat(parent, &st) && !wq_grant(parent)) continue;
-        if (!wq_stat(parent, &st) || !S_ISDIR(st.st_mode)) continue;
+    // App Groups are not in the scan cache; MCM can list them directly.
+    NSMutableSet<NSString *> *known = [NSMutableSet set];
+    for (WQWebEntry *entry in entries) [known addObject:entry.path];
+    for (NSString *path in WQMCMContainerPaths(7)) {
+        if ([known containsObject:path]) continue;
+        [known addObject:path];
         WQWebEntry *entry = [WQWebEntry new];
-        entry.path = parent;
-        entry.label = [NSString stringWithFormat:@"%@（全部）", WQContainerPrefix(parent)];
+        entry.path = path;
+        entry.label = [NSString stringWithFormat:@"%@ · %@", WQContainerPrefixForPath(path), path.lastPathComponent];
         [entries addObject:entry];
     }
     [entries sortUsingComparator:^NSComparisonResult(WQWebEntry *a, WQWebEntry *b) {
