@@ -986,6 +986,21 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         return;
     }
 
+    if ([path isEqualToString:@"/api/mkdir"]) {
+        if (![self editingAllowed:headers]) { send(403, WQAPIError(@"forbidden", @"edits are off")); return; }
+        NSString *raw = WQAPIParam(target, @"p");
+        NSString *error = nil;
+        NSString *name = raw.lastPathComponent;
+        NSString *parent = [self apiPathFrom:raw.stringByDeletingLastPathComponent error:&error];
+        if (!parent || !name.length) { send(404, WQAPIError(@"not_found", error ?: @"parent")); return; }
+        NSString *dir = [parent stringByAppendingPathComponent:name];
+        struct stat st;
+        if (wq_stat(dir, &st)) { send(405, WQAPIError(@"exists", @"already exists")); return; }
+        if (!wq_create_dir(dir, &error)) { send(500, WQAPIError(@"mkdir_failed", error)); return; }
+        send(201, @{@"ok": @YES, @"path": dir});
+        return;
+    }
+
     if ([path isEqualToString:@"/api/read"]) {
         NSString *error = nil;
         NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
@@ -1074,8 +1089,16 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         if (![self editingAllowed:headers]) { send(403, WQAPIError(@"forbidden", @"edits are off")); return; }
         NSString *error = nil;
         NSString *from = [self apiPathFrom:WQAPIParam(target, @"from") error:&error];
-        NSString *to = [self apiPathFrom:WQAPIParam(target, @"to") error:&error];
-        if (!from || !to) { send(404, WQAPIError(@"not_found", error ?: @"from/to")); return; }
+        if (!from) { send(404, WQAPIError(@"not_found", error ?: @"from")); return; }
+        // The destination usually does not exist yet: resolve its parent.
+        NSString *toRaw = WQAPIParam(target, @"to");
+        NSString *to = [self apiPathFrom:toRaw error:&error];
+        if (!to) {
+            NSString *toName = toRaw.lastPathComponent;
+            NSString *toParent = [self apiPathFrom:toRaw.stringByDeletingLastPathComponent error:&error];
+            if (!toParent || !toName.length) { send(404, WQAPIError(@"not_found", error ?: @"to")); return; }
+            to = [toParent stringByAppendingPathComponent:toName];
+        }
         BOOL ok;
         if ([to.stringByDeletingLastPathComponent isEqualToString:from.stringByDeletingLastPathComponent]) {
             ok = wq_rename_expecting(from, to.lastPathComponent, nil, &error);
