@@ -1044,6 +1044,9 @@ static BOOL WQEditDeletePermanently(NSString *path, NSString **errorText)
     return YES;
 }
 
+static NSString *_Nullable WQContainerName(NSString *path);
+static NSString *WQContainerPrefix(NSString *root);
+
 #pragma mark Page
 
 - (NSArray<WQWebItem *> *)itemsIn:(NSString *)path components:(NSArray<NSString *> *)components error:(NSString **)error
@@ -1061,7 +1064,7 @@ static BOOL WQEditDeletePermanently(NSString *path, NSString **errorText)
         item.name = name;
         WQWebEntry *entry = (!components.count && _entries) ? _entries[name] : nil;
         item.path = entry ? entry.path : [path stringByAppendingPathComponent:name];
-        item.label = entry.label;
+        item.label = entry ? (WQContainerName(entry.path) ?: entry.label) : nil;
         if (entry) {
             // Every container is a folder we already reached once; stat'ing and
             // granting all of them here would take seconds for ~1600 rows.
@@ -1652,6 +1655,105 @@ void wq_present_wifi_sharing(UIViewController *host, NSString *root, NSString *t
     [host presentViewController:nav animated:YES completion:nil];
 }
 
+#pragma mark Container names
+
+// Mapping container path → "应用数据 · 微信". wq_container_label reads the
+// identifier xattr (or asks MCM), which needs a token per container, so naming
+// ~1600 containers takes seconds: it runs in the background and the result is
+// cached on disk for the next launch.
+static NSMutableDictionary<NSString *, NSString *> *gWQContainerNames;
+static NSInteger gWQContainerNamesDirty;
+
+static NSString *WQContainerNameCachePath(void)
+{
+    return [[NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
+             stringByAppendingPathComponent:@"wq-container-names.plist"] copy];
+}
+
+static void WQContainerNamesLoad(void)
+{
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        NSDictionary *saved = [NSDictionary dictionaryWithContentsOfFile:WQContainerNameCachePath()];
+        gWQContainerNames = [saved mutableCopy] ?: [NSMutableDictionary new];
+        gWQContainerNamesDirty = 0;
+    });
+}
+
+static NSString *_Nullable WQContainerName(NSString *path)
+{
+    WQContainerNamesLoad();
+    @synchronized (gWQContainerNames) { return gWQContainerNames[path]; }
+}
+
+static void WQContainerNamesSave(BOOL force)
+{
+    if (!gWQContainerNames) return;
+    NSDictionary *copy;
+    @synchronized (gWQContainerNames) {
+        if (!force && gWQContainerNamesDirty < 20) return;
+        gWQContainerNamesDirty = 0;
+        copy = [gWQContainerNames copy];
+    }
+    [copy writeToFile:WQContainerNameCachePath() atomically:YES];
+}
+
+static void WQContainerNameSet(NSString *path, NSString *name)
+{
+    WQContainerNamesLoad();
+    @synchronized (gWQContainerNames) {
+        gWQContainerNames[path] = name;
+        gWQContainerNamesDirty++;
+    }
+}
+
+static NSString *WQContainerPrefixForPath(NSString *path)
+{
+    for (NSString *root in @[@"/private/var/mobile/Containers/Data/Application",
+                             @"/private/var/mobile/Containers/Data/PluginKitPlugin",
+                             @"/private/var/mobile/Containers/Data/InternalDaemon",
+                             @"/private/var/mobile/Containers/Shared/AppGroup",
+                             @"/private/var/containers/Data/System",
+                             @"/private/var/containers/Shared/SystemGroup"]) {
+        if ([path hasPrefix:root]) return WQContainerPrefix(root);
+    }
+    return path.lastPathComponent;
+}
+
+// One pass per process. Skips containers that already have a name, so the
+// second launch only looks at what is new.
+static void WQNameContainersInBackground(NSArray<WQWebEntry *> *entries)
+{
+    static BOOL started;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ started = NO; });
+    @synchronized ([WQWebServer class]) {
+        if (started) return;
+        started = YES;
+    }
+    NSArray<WQWebEntry *> *list = [entries copy];
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+        NSUInteger named = 0, seen = 0;
+        for (WQWebEntry *entry in list) {
+            @autoreleasepool {
+                seen++;
+                if (WQContainerName(entry.path).length) continue;
+                NSString *bundleID = wq_container_label(entry.path);
+                if (bundleID.length) {
+                    NSString *name = wq_display_name(bundleID) ?: bundleID;
+                    WQContainerNameSet(entry.path, [NSString stringWithFormat:@"%@ · %@",
+                                                    WQContainerPrefixForPath(entry.path), name]);
+                    named++;
+                    WQContainerNamesSave(NO);
+                }
+            }
+            if (seen % 40 == 0) [NSThread sleepForTimeInterval:0.05];   // stay polite to MCM
+        }
+        WQContainerNamesSave(YES);
+        wq_log(@"start at launch: named %lu containers (%lu checked)", (unsigned long)named, (unsigned long)seen);
+    });
+}
+
 #pragma mark All containers
 
 // The scan cache the app writes after an App Data scan already holds every
@@ -1782,6 +1884,7 @@ static void WQAutostartStart(void)
     if ([server start:&error]) {
         gWQAutostartServer = server;
         wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
+        WQNameContainersInBackground(entries);
     } else {
         wq_log(@"start at launch: failed: %@", error ?: @"unknown error");
     }
