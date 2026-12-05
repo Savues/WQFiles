@@ -1794,6 +1794,20 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
             [entries addObject:entry];
         }
     }
+    // The group/system parents are not part of the scan cache (the app lists
+    // them through its own enumeration). Add them as folders: if the parent can
+    // be listed once its token is granted, their contents show up live.
+    for (NSString *parent in @[@"/private/var/mobile/Containers/Shared/AppGroup",
+                               @"/private/var/containers/Shared/SystemGroup",
+                               @"/private/var/containers/Data/System"]) {
+        struct stat st;
+        if (!wq_stat(parent, &st) && !wq_grant(parent)) continue;
+        if (!wq_stat(parent, &st) || !S_ISDIR(st.st_mode)) continue;
+        WQWebEntry *entry = [WQWebEntry new];
+        entry.path = parent;
+        entry.label = [NSString stringWithFormat:@"%@（全部）", WQContainerPrefix(parent)];
+        [entries addObject:entry];
+    }
     [entries sortUsingComparator:^NSComparisonResult(WQWebEntry *a, WQWebEntry *b) {
         return [a.label localizedStandardCompare:b.label];
     }];
