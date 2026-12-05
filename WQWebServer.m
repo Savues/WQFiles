@@ -731,13 +731,25 @@ static NSString *WQEditPath(NSString *target, NSDictionary<NSString *, NSString 
     if (!temp) { reply(400, error ?: @"Bad Request"); return; }
     BOOL ok;
     if (exists) {
-        ok = ifMatch.length ? wq_write_from_file_if_unchanged(dest, temp, wq_item_identity(dest), &error)
+        // wq_file_version, not wq_item_identity: the mutation API compares the
+        // version it is given against the descriptor it opens.
+        ok = ifMatch.length ? wq_write_from_file_if_unchanged(dest, temp, wq_file_version(dest), &error)
                             : wq_write_from_file(dest, temp, &error);
     } else {
         ok = wq_create_file_from(dest, temp, &error);
     }
     unlink(temp.fileSystemRepresentation);
-    if (!ok) { reply(500, error ?: @"Write failed"); return; }
+    if (!ok) {
+        struct stat now;
+        NSString *nowVersion = wq_stat(dest, &now) ? [NSString stringWithFormat:@"%lld-%lld",
+            (long long)now.st_mtimespec.tv_sec, (long long)now.st_size] : nil;
+        if (ifMatch.length && nowVersion && ![nowVersion isEqualToString:currentVersion]) {
+            [self replyJSON:fd status:409 object:@{@"error": @"conflict", @"version": nowVersion} head:NO];
+            return;
+        }
+        reply(500, error ?: @"Write failed");
+        return;
+    }
     struct stat after;
     NSString *version = wq_stat(dest, &after)
         ? [NSString stringWithFormat:@"%lld-%lld", (long long)after.st_mtimespec.tv_sec, (long long)after.st_size] : @"";
@@ -1229,7 +1241,7 @@ static NSString *WQWebTone(WQWebItem *item)
         "<title>%@ · WQ Files</title><style>%@</style></head><body%@><div class=\"wrap\">"
         "<div class=\"top\"><div class=\"brand\">WQ FILES · %@</div></div>%@</div>%@</body></html>",
         WQWebHTMLEscape(NSLocale.preferredLanguages.firstObject ?: @"en"), WQWebHTMLEscape(title), [self styleSheet], attributes,
-        WQWebHTMLEscape(WQLocalized(self.allowUploads ? @"Uploads on" : @"Read-only").uppercaseString), body, script];
+        WQWebHTMLEscape(WQLocalized(self.allowEdits ? @"Editable" : (self.allowUploads ? @"Uploads on" : @"Read-only")).uppercaseString), body, script];
 }
 
 - (NSString *)pageFor:(NSString *)path components:(NSArray<NSString *> *)components
@@ -1306,7 +1318,7 @@ static NSString *WQWebTone(WQWebItem *item)
     [body appendString:@"</div>"];
     [body appendFormat:@"<div class=\"foot\">%@</div>", WQWebHTMLEscape(items ? (self.allowUploads ? WQLocalizedFormat(@"%lu items", (unsigned long)items.count)
                                                                                            : WQLocalizedFormat(@"%lu items · read-only", (unsigned long)items.count))
-                                                                         : WQLocalized(@"Read-only"))];
+                                                                         : (self.allowEdits ? WQLocalized(@"Editable") : WQLocalized(@"Read-only")))];
     return [self pageShellWithTitle:title body:body upload:uploadBase];
 }
 
