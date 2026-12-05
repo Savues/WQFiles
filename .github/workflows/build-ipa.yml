@@ -1,0 +1,40 @@
+name: build-ipa
+
+on:
+  push:
+    branches: [wifi-edit]
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      - name: Build (unsigned IPA, ad-hoc signed with the App Group)
+        run: |
+          set -e
+          WQ_SKIP_PREFLIGHT=1 WQFILES_FINAL_IPA="$GITHUB_WORKSPACE/WQFiles.ipa" bash build.sh
+          ls -lh WQFiles.ipa
+
+      - name: Inspect
+        run: |
+          set -e
+          unzip -l WQFiles.ipa | head -15
+          unzip -p WQFiles.ipa Payload/WQFiles.app/Info.plist > /tmp/info.plist
+          plutil -p /tmp/info.plist | rg 'CFBundleIdentifier|CFBundleShortVersionString|MinimumOSVersion'
+          unzip -q WQFiles.ipa -d verify
+          codesign -d --entitlements :- verify/Payload/WQFiles.app 2>&1 | head -20
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WQFiles-ipa
+          path: WQFiles.ipa
+          if-no-files-found: error
