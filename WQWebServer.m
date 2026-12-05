@@ -1570,6 +1570,8 @@ static NSString *WQWebTone(WQWebItem *item)
             me->_allowEdits = ((UISwitch *)action.sender).isOn;
             me->_server.allowEdits = me->_allowEdits;
             [NSUserDefaults.standardUserDefaults setBool:me->_allowEdits forKey:@"WQShareAllowEdits"];
+            wq_wifi_autostart_apply_edits(me->_allowEdits);
+            WQAutostartSaveSnapshot(me->_root, me->_folderTitle, me->_entries, me->_allowEdits, me->_uploadable);
         }] forControlEvents:UIControlEventValueChanged];
         cell.accessoryView = toggle;
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -1704,7 +1706,9 @@ static void WQAutostartStart(void)
     }
     WQWebServer *server = [[WQWebServer alloc] initWithRoot:root title:snapshot[@"title"]
                                                 rootEntries:entries.count ? entries : nil];
-    server.allowEdits = [snapshot[@"allowEdits"] boolValue];
+    // The switch is the source of truth: the snapshot's copy goes stale as
+    // soon as it is flipped while the share screen is open.
+    server.allowEdits = [NSUserDefaults.standardUserDefaults boolForKey:@"WQShareAllowEdits"];
     server.allowUploads = [snapshot[@"allowUploads"] boolValue];
     server.requestHandler = ^(NSString *line) { wq_log(@"start at launch: %@", line); };
     NSString *error = nil;
@@ -1735,6 +1739,13 @@ void wq_wifi_autostart_set_enabled(BOOL on)
     } else {
         WQAutostartStop();
     }
+}
+
+void wq_wifi_autostart_apply_edits(BOOL on)
+{
+    if (!gWQAutostartServer) return;
+    gWQAutostartServer.allowEdits = on;
+    wq_log(@"start at launch: edits %@", on ? @"on" : @"off");
 }
 
 void wq_wifi_autostart_install(void)

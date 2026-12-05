@@ -71,6 +71,8 @@ BOOL wq_wifi_autostart_enabled(void);
 void wq_wifi_autostart_set_enabled(BOOL on);
 // Installs the foreground/background observers; call once from main().
 void wq_wifi_autostart_install(void);
+// Keeps a running autostart server in step with the Allow Edits switch.
+void wq_wifi_autostart_apply_edits(BOOL on);
 // The address of the running autostart server, or nil.
 NSString *_Nullable wq_wifi_autostart_address(void);
 
