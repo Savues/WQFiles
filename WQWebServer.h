@@ -38,6 +38,11 @@ NS_ASSUME_NONNULL_BEGIN
 // shared folder and its subfolders. Off by default; never overwrites, a taken
 // name gets " 2", " 3"… Settable while running.
 @property (atomic) BOOL allowUploads;
+// Editing over HTTP: PUT /browse/<path> (create or overwrite), MKCOL, MOVE and
+// DELETE. Off by default. Every editing request also needs the custom header
+// "X-WQ-Edit: 1" — a cross-site form cannot send a custom header, so a web page
+// in another tab cannot drive these methods with the browser's cached password.
+@property (atomic) BOOL allowEdits;
 // Called on the main queue for each served request ("GET /browse/…").
 @property (nonatomic, copy, nullable) void (^requestHandler)(NSString *line);
 @end
@@ -57,5 +62,16 @@ void wq_edit_sharing_password(UIViewController *host, void (^_Nullable done)(voi
 
 // The Foundation-only helpers (paths, names, escaping, number parsing) are
 // in WQWebSupport.h, where the host tests run them.
+
+// "Start at Launch": when switched on, WQ Files reopens the folder it shared
+// last time as soon as the app becomes active, and stops it when the app goes
+// to the background (same rule as the sharing screen). The container list is
+// the one captured when that screen was used, so nothing is scanned at launch.
+BOOL wq_wifi_autostart_enabled(void);
+void wq_wifi_autostart_set_enabled(BOOL on);
+// Installs the foreground/background observers; call once from main().
+void wq_wifi_autostart_install(void);
+// The address of the running autostart server, or nil.
+NSString *_Nullable wq_wifi_autostart_address(void);
 
 NS_ASSUME_NONNULL_END

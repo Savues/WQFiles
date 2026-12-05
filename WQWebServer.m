@@ -379,8 +379,18 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     }
     if ([method isEqualToString:@"PUT"]) {
         NSUInteger bodyStart = end.location + 4;
-        [self handleUpload:fd target:target headers:headers
-                     early:[buffer subdataWithRange:NSMakeRange(bodyStart, buffer.length - bodyStart)]];
+        NSData *early = [buffer subdataWithRange:NSMakeRange(bodyStart, buffer.length - bodyStart)];
+        // Editing PUTs go to /browse/<path>; the upload form keeps /upload/.
+        if (self.allowEdits && [target hasPrefix:@"/browse/"]) {
+            [self handleWrite:fd target:target headers:headers early:early];
+        } else {
+            [self handleUpload:fd target:target headers:headers early:early];
+        }
+        return;
+    }
+    if (self.allowEdits && ([method isEqualToString:@"DELETE"] || [method isEqualToString:@"MKCOL"] ||
+                            [method isEqualToString:@"MOVE"] || [method isEqualToString:@"COPY"])) {
+        [self handleEditMethod:method fd:fd target:target headers:headers];
         return;
     }
     if (!isHead && ![method isEqualToString:@"GET"]) {
@@ -435,6 +445,12 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
             return;
         }
         BOOL download = [[query componentsSeparatedByString:@"&"] containsObject:@"dl=1"];
+        // ?version=1: the token an editing PUT sends back as If-Match.
+        if ([[query componentsSeparatedByString:@"&"] containsObject:@"version=1"]) {
+            [self replyJSON:fd status:200 object:@{@"version": [NSString stringWithFormat:@"%lld-%lld",
+                (long long)st.st_mtimespec.tv_sec, (long long)st.st_size]} head:isHead];
+            return;
+        }
         [self sendFile:fd path:path download:download range:headers[@"range"] head:isHead];
     } else {
         if (!S_ISDIR(st.st_mode)) {
@@ -584,6 +600,248 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         if (!wq_stat(current, st) || S_ISLNK(st->st_mode)) return nil;
     }
     return current;
+}
+
+#pragma mark Editing over HTTP
+
+static BOOL WQEditDeletePermanently(NSString *path, NSString **errorText);
+static void WQAutostartSaveSnapshot(NSString *root, NSString *title, NSArray<WQWebEntry *> *entries,
+                                    BOOL allowEdits, BOOL allowUploads);
+
+// Every editing request must carry "X-WQ-Edit: 1". A cross-site HTML form
+// cannot set a custom header, so another page in the browser cannot drive these
+// methods with a password the browser has already filled in.
+- (BOOL)editingAllowed:(NSDictionary<NSString *, NSString *> *)headers
+{
+    return self.allowEdits && [headers[@"x-wq-edit"] isEqualToString:@"1"];
+}
+
+static NSString *WQEditPath(NSString *target, NSDictionary<NSString *, NSString *> **queryOut)
+{
+    NSRange q = [target rangeOfString:@"?"];
+    NSString *path = q.location == NSNotFound ? target : [target substringToIndex:q.location];
+    NSMutableDictionary<NSString *, NSString *> *query = [NSMutableDictionary new];
+    if (q.location != NSNotFound) {
+        NSString *tail = [target substringFromIndex:q.location + 1];
+        for (NSString *pair in [tail componentsSeparatedByString:@"&"]) {
+            NSRange eq = [pair rangeOfString:@"="];
+            if (eq.location == NSNotFound) query[pair] = @"";
+            else query[[pair substringToIndex:eq.location]] = [pair substringFromIndex:eq.location + 1];
+        }
+    }
+    if (queryOut) *queryOut = query;
+    return path;
+}
+
+// Same body handling as handleUpload (length checks, disk-space check,
+// 100-continue, streaming into a temporary file), but the caller decides where
+// the bytes end up afterwards.
+- (nullable NSString *)receiveBody:(int)fd headers:(NSDictionary<NSString *, NSString *> *)headers
+                             early:(NSData *)early length:(long long *)outLength error:(NSString **)errorText
+{
+    NSString *lengthText = headers[@"content-length"];
+    if (!lengthText.length || headers[@"transfer-encoding"]) {
+        if (errorText) *errorText = @"Length Required";
+        return nil;
+    }
+    unsigned long long declared = 0;
+    if (!WQWebParseUnsigned(lengthText, &declared) || declared > (unsigned long long)LLONG_MAX) {
+        if (errorText) *errorText = @"Bad Request";
+        return nil;
+    }
+    long long length = (long long)declared;
+    struct statfs fs;
+    BOOL spaceKnown = statfs(NSTemporaryDirectory().fileSystemRepresentation, &fs) == 0;
+    unsigned long long available = spaceKnown ? (unsigned long long)fs.f_bavail * fs.f_bsize : 0;
+    if (spaceKnown && !WQWebUploadFits(declared, available)) {
+        if (errorText) *errorText = WQLocalized(@"Not enough space on this device.");
+        return nil;
+    }
+    if ([headers[@"expect"].lowercaseString isEqualToString:@"100-continue"]) {
+        static const char cont[] = "HTTP/1.1 100 Continue\r\n\r\n";
+        WQWebSend(fd, cont, sizeof cont - 1);
+    }
+    NSString *temp = [NSTemporaryDirectory() stringByAppendingPathComponent:
+                      [@"WQEdit-" stringByAppendingString:NSUUID.UUID.UUIDString]];
+    int out = open(temp.fileSystemRepresentation, O_WRONLY | O_CREAT | O_EXCL, 0600);
+    if (out < 0) {
+        if (errorText) *errorText = @(strerror(errno));
+        return nil;
+    }
+    unsigned long long remaining = (unsigned long long)length;
+    BOOL ok = YES;
+    int writeError = 0;
+    NSUInteger first = (NSUInteger)MIN((unsigned long long)early.length, remaining);
+    if (first && write(out, early.bytes, first) != (ssize_t)first) { ok = NO; writeError = errno; }
+    remaining -= first;
+    char *chunk = malloc(kWQWebChunk);
+    while (ok && remaining > 0 && !_stopped) {
+        ssize_t n = recv(fd, chunk, (size_t)MIN((unsigned long long)kWQWebChunk, remaining), 0);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) { ok = NO; break; }
+        if (write(out, chunk, (size_t)n) != n) { ok = NO; writeError = errno; break; }
+        remaining -= (unsigned long long)n;
+    }
+    free(chunk);
+    close(out);
+    if (!ok || remaining > 0) {
+        unlink(temp.fileSystemRepresentation);
+        if (errorText) *errorText = writeError ? @(strerror(writeError)) : @"Bad Request";
+        return nil;
+    }
+    if (outLength) *outLength = length;
+    return temp;
+}
+
+// PUT /browse/<path>: creates a file, or overwrites one in place. An If-Match
+// header holding the version from a previous GET (X-WQ-Version) refuses to
+// overwrite when the file changed meanwhile (409), so a stale edit cannot
+// silently win.
+- (void)handleWrite:(int)fd target:(NSString *)target headers:(NSDictionary<NSString *, NSString *> *)headers early:(NSData *)early
+{
+    void (^reply)(int, NSString *) = ^(int status, NSString *text) {
+        [self respond:fd status:status type:@"text/plain; charset=utf-8"
+                 body:[text dataUsingEncoding:NSUTF8StringEncoding] head:NO extra:nil];
+    };
+    if (![self editingAllowed:headers]) { reply(403, @"Forbidden"); return; }
+    NSString *path = WQEditPath(target, NULL);
+    NSArray<NSString *> *components = WQWebPathComponents([path substringFromIndex:8]);
+    if (!components.count) { reply(400, @"Bad Request"); return; }
+    NSString *name = components.lastObject;
+    if (!name.length || strlen(name.fileSystemRepresentation) > 255) { reply(400, @"Bad Request"); return; }
+    NSArray<NSString *> *parentComponents = [components subarrayWithRange:NSMakeRange(0, components.count - 1)];
+    struct stat st;
+    NSString *parent = [self resolve:parentComponents stat:&st];
+    if (!parent || !S_ISDIR(st.st_mode)) { reply(404, WQLocalized(@"Not found.")); return; }
+    if (!wq_grant(parent)) { reply(403, WQLocalized(@"No permission.")); return; }
+    NSString *dest = [parent stringByAppendingPathComponent:name];
+    struct stat dst;
+    BOOL exists = wq_stat(dest, &dst);
+    if (exists && !S_ISREG(dst.st_mode)) { reply(409, @"Not a regular file"); return; }
+    NSString *currentVersion = exists ? [NSString stringWithFormat:@"%lld-%lld",
+        (long long)dst.st_mtimespec.tv_sec, (long long)dst.st_size] : nil;
+    NSString *ifMatch = headers[@"if-match"];
+    if (ifMatch.length && exists && ![ifMatch isEqualToString:currentVersion]) {
+        [self replyJSON:fd status:409 object:@{@"error": @"conflict", @"version": currentVersion} head:NO];
+        return;
+    }
+    long long length = 0;
+    NSString *error = nil;
+    NSString *temp = [self receiveBody:fd headers:headers early:early length:&length error:&error];
+    if (!temp) { reply(400, error ?: @"Bad Request"); return; }
+    BOOL ok;
+    if (exists) {
+        ok = ifMatch.length ? wq_write_from_file_if_unchanged(dest, temp, wq_item_identity(dest), &error)
+                            : wq_write_from_file(dest, temp, &error);
+    } else {
+        ok = wq_create_file_from(dest, temp, &error);
+    }
+    unlink(temp.fileSystemRepresentation);
+    if (!ok) { reply(500, error ?: @"Write failed"); return; }
+    struct stat after;
+    NSString *version = wq_stat(dest, &after)
+        ? [NSString stringWithFormat:@"%lld-%lld", (long long)after.st_mtimespec.tv_sec, (long long)after.st_size] : @"";
+    wq_log(@"wifi sharing: wrote %@ (%lld bytes)", dest, length);
+    [self replyJSON:fd status:exists ? 200 : 201 object:@{@"path": dest, @"size": @(length), @"version": version} head:NO];
+}
+
+// DELETE / MKCOL / MOVE / COPY on /browse/<path>.
+- (void)handleEditMethod:(NSString *)method fd:(int)fd target:(NSString *)target
+                 headers:(NSDictionary<NSString *, NSString *> *)headers
+{
+    void (^reply)(int, NSString *) = ^(int status, NSString *text) {
+        [self respond:fd status:status type:@"text/plain; charset=utf-8"
+                 body:[text dataUsingEncoding:NSUTF8StringEncoding] head:NO extra:nil];
+    };
+    if (![self editingAllowed:headers]) { reply(403, @"Forbidden"); return; }
+    NSDictionary<NSString *, NSString *> *query = nil;
+    NSString *pathOnly = WQEditPath(target, &query);
+    NSArray<NSString *> *components = [pathOnly hasPrefix:@"/browse/"]
+        ? WQWebPathComponents([pathOnly substringFromIndex:8]) : nil;
+    if (!components.count) { reply(400, @"Bad Request"); return; }
+    if ([method isEqualToString:@"MKCOL"]) {
+        NSString *name = components.lastObject;
+        NSArray<NSString *> *parentComponents = [components subarrayWithRange:NSMakeRange(0, components.count - 1)];
+        struct stat pst;
+        NSString *parent = [self resolve:parentComponents stat:&pst];
+        if (!parent || !S_ISDIR(pst.st_mode)) { reply(404, WQLocalized(@"Not found.")); return; }
+        if (!wq_grant(parent)) { reply(403, WQLocalized(@"No permission.")); return; }
+        NSString *dir = [parent stringByAppendingPathComponent:name];
+        struct stat exists;
+        if (wq_stat(dir, &exists)) { reply(405, @"Already exists"); return; }
+        NSString *error = nil;
+        if (!wq_create_dir(dir, &error)) { reply(500, error ?: @"Create failed"); return; }
+        wq_log(@"wifi sharing: created folder %@", dir);
+        [self replyJSON:fd status:201 object:@{@"path": dir} head:NO];
+        return;
+    }
+    struct stat st;
+    NSString *path = [self resolve:components stat:&st];
+    if (!path) { reply(404, WQLocalized(@"Not found.")); return; }
+    if (!wq_grant(path.stringByDeletingLastPathComponent)) { reply(403, WQLocalized(@"No permission.")); return; }
+
+    if ([method isEqualToString:@"DELETE"]) {
+        BOOL permanent = [query[@"permanent"] isEqualToString:@"1"];
+        NSString *error = nil;
+        if (S_ISDIR(st.st_mode)) {
+            if (![query[@"recursive"] isEqualToString:@"1"]) { reply(409, @"Folder: add recursive=1"); return; }
+            NSUInteger deleted = 0;
+            NSString *unit = nil;
+            BOOL ok = permanent
+                ? WQEditDeletePermanently(path, &error)
+                : wq_delete_tree_expecting(path, nil, nil, nil, &deleted, &unit, &error);
+            if (!ok) { reply(500, error ?: @"Delete failed"); return; }
+            wq_log(@"wifi sharing: deleted folder %@ (%lu items, permanent=%d)", path, (unsigned long)deleted, permanent);
+            [self replyJSON:fd status:200 object:@{@"deleted": @(deleted), @"permanent": @(permanent)} head:NO];
+            return;
+        }
+        BOOL ok = permanent ? WQEditDeletePermanently(path, &error) : wq_delete_expecting(path, nil, &error);
+        if (!ok) { reply(500, error ?: @"Delete failed"); return; }
+        wq_log(@"wifi sharing: deleted %@ (permanent=%d)", path, permanent);
+        [self replyJSON:fd status:200 object:@{@"deleted": @1, @"permanent": @(permanent)} head:NO];
+        return;
+    }
+
+    // MOVE / COPY: Destination: /browse/<new path> (a full URL is accepted too).
+    NSString *destination = headers[@"destination"] ?: headers[@"x-wq-destination"];
+    if ([destination containsString:@"://"]) {
+        NSRange scheme = [destination rangeOfString:@"://"];
+        NSString *rest = [destination substringFromIndex:NSMaxRange(scheme)];
+        NSRange slash = [rest rangeOfString:@"/"];
+        destination = slash.location == NSNotFound ? @"/" : [rest substringFromIndex:slash.location];
+    }
+    NSArray<NSString *> *dstComponents = [destination hasPrefix:@"/browse/"]
+        ? WQWebPathComponents([destination substringFromIndex:8]) : nil;
+    if (!dstComponents.count) { reply(400, @"Bad Destination"); return; }
+    NSString *dstName = dstComponents.lastObject;
+    NSArray<NSString *> *dstParentComponents = [dstComponents subarrayWithRange:NSMakeRange(0, dstComponents.count - 1)];
+    struct stat pst;
+    NSString *dstParent = [self resolve:dstParentComponents stat:&pst];
+    if (!dstParent || !S_ISDIR(pst.st_mode)) { reply(404, WQLocalized(@"Not found.")); return; }
+    if (!wq_grant(dstParent)) { reply(403, WQLocalized(@"No permission.")); return; }
+    NSString *dst = [dstParent stringByAppendingPathComponent:dstName];
+    struct stat existing;
+    if (wq_stat(dst, &existing)) { reply(409, @"Destination exists"); return; }
+    NSString *error = nil;
+    if ([method isEqualToString:@"COPY"]) {
+        if (S_ISDIR(st.st_mode)) { reply(501, @"Folders: use the page"); return; }
+        if (!wq_copy_to_local(path, dst, &error)) { reply(500, error ?: @"Copy failed"); return; }
+        [self replyJSON:fd status:201 object:@{@"path": dst} head:NO];
+        return;
+    }
+    BOOL sameName = [dstName isEqualToString:components.lastObject];
+    BOOL ok;
+    if ([dstParent isEqualToString:path.stringByDeletingLastPathComponent]) {
+        ok = wq_rename_expecting(path, dstName, nil, &error);
+    } else if (sameName) {
+        ok = wq_move_expecting(path, dstParent, nil, &error);
+    } else {
+        ok = wq_move_expecting(path, dstParent, nil, &error) &&
+             wq_rename_expecting([dstParent stringByAppendingPathComponent:components.lastObject], dstName, nil, &error);
+    }
+    if (!ok) { reply(500, error ?: @"Move failed"); return; }
+    wq_log(@"wifi sharing: moved %@ to %@", path, dst);
+    [self replyJSON:fd status:200 object:@{@"path": dst} head:NO];
 }
 
 #pragma mark Responses
@@ -748,6 +1006,30 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
     }
     if (file >= 0) close(file);
     [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
+}
+
+- (void)replyJSON:(int)fd status:(int)status object:(id)object head:(BOOL)head
+{
+    NSData *body = [NSJSONSerialization dataWithJSONObject:object options:0 error:nil] ?: [NSData data];
+    [self respond:fd status:status type:@"application/json; charset=utf-8" body:body head:head extra:nil];
+}
+
+// Direct removal with no backup: only for DELETE ?permanent=1, which the caller
+// asked for explicitly. Everything else goes through wq_delete / wq_delete_tree
+// so Recently Deleted can restore it.
+static BOOL WQEditDeletePermanently(NSString *path, NSString **errorText)
+{
+    NSString *parent = path.stringByDeletingLastPathComponent;
+    if (!wq_grant(parent)) {
+        if (errorText) *errorText = WQLocalized(@"No permission.");
+        return NO;
+    }
+    NSError *error = nil;
+    if (![NSFileManager.defaultManager removeItemAtPath:path error:&error]) {
+        if (errorText) *errorText = error.localizedDescription ?: @"Delete failed";
+        return NO;
+    }
+    return YES;
 }
 
 #pragma mark Page
@@ -1042,13 +1324,14 @@ static NSString *WQWebTone(WQWebItem *item)
     NSString *_problem;
     NSMutableArray<NSString *> *_requests;
     UIImage *_qr;
-    BOOL _uploadable, _allowUploads;
+    BOOL _uploadable, _allowUploads, _allowEdits;
 }
 
 - (instancetype)initWithRoot:(NSString *)root title:(NSString *)title entries:(NSArray<WQWebEntry *> *)entries uploadable:(BOOL)uploadable
 {
     if ((self = [super initWithStyle:UITableViewStyleInsetGrouped])) {
         _uploadable = uploadable && !entries.count;   // container roots: only their containers' folders
+        _allowEdits = [NSUserDefaults.standardUserDefaults boolForKey:@"WQShareAllowEdits"];
         _root = [root copy];
         _folderTitle = [title copy];
         _entries = [entries copy];
@@ -1105,6 +1388,7 @@ static NSString *WQWebTone(WQWebItem *item)
     // A new server each time: a new password.
     _server = [[WQWebServer alloc] initWithRoot:_root title:_folderTitle rootEntries:_entries];
     _server.allowUploads = _allowUploads;
+    _server.allowEdits = _allowEdits;
     __weak typeof(self) weakSelf = self;
     _server.requestHandler = ^(NSString *line) {
         typeof(self) me = weakSelf;
@@ -1115,6 +1399,7 @@ static NSString *WQWebTone(WQWebItem *item)
     };
     NSString *error = nil;
     _problem = [_server start:&error] ? nil : (error ?: WQLocalized(@"Sharing could not start."));
+    if (_server.running) WQAutostartSaveSnapshot(_root, _folderTitle, _entries, _allowEdits, _uploadable);
     _qr = _server.running ? [self qrFor:_server.address] : nil;
     UIApplication.sharedApplication.idleTimerDisabled = _server.running;   // a sleeping iPhone stops serving
     [self.tableView reloadData];
@@ -1158,7 +1443,7 @@ static NSString *WQWebTone(WQWebItem *item)
 {
     if (section == 0) return 1;
     if (section == 1) return _server.running ? 3 : 0;
-    if (section == 2) return _server.running ? (_uploadable ? 3 : 2) : 1;
+    if (section == 2) return _server.running ? (_uploadable ? 5 : 4) : 1;
     return _server.running ? (NSInteger)MAX(_requests.count, 1) : 0;
 }
 
@@ -1259,6 +1544,39 @@ static NSString *WQWebTone(WQWebItem *item)
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
         return cell;
     }
+    if (indexPath.section == 2 && _server.running && indexPath.row == (_uploadable ? 2 : 1)) {
+        c = [UIListContentConfiguration cellConfiguration];
+        c.text = WQLocalized(@"Allow Edits");
+        c.image = [UIImage systemImageNamed:@"square.and.pencil"];
+        cell.contentConfiguration = c;
+        UISwitch *toggle = [UISwitch new];
+        toggle.on = _allowEdits;
+        __weak typeof(self) weakSelf = self;
+        [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
+            typeof(self) me = weakSelf;
+            if (!me) return;
+            me->_allowEdits = ((UISwitch *)action.sender).isOn;
+            me->_server.allowEdits = me->_allowEdits;
+            [NSUserDefaults.standardUserDefaults setBool:me->_allowEdits forKey:@"WQShareAllowEdits"];
+        }] forControlEvents:UIControlEventValueChanged];
+        cell.accessoryView = toggle;
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        return cell;
+    }
+    if (indexPath.section == 2 && indexPath.row == (_uploadable ? 3 : 2)) {
+        c = [UIListContentConfiguration cellConfiguration];
+        c.text = WQLocalized(@"Start at Launch");
+        c.image = [UIImage systemImageNamed:@"bolt"];
+        cell.contentConfiguration = c;
+        UISwitch *toggle = [UISwitch new];
+        toggle.on = wq_wifi_autostart_enabled();
+        [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
+            wq_wifi_autostart_set_enabled(((UISwitch *)action.sender).isOn);
+        }] forControlEvents:UIControlEventValueChanged];
+        cell.accessoryView = toggle;
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        return cell;
+    }
     if (indexPath.section == 2) {
         c = [UIListContentConfiguration cellConfiguration];
         BOOL stop = _server.running && indexPath.row == [self tableView:tableView numberOfRowsInSection:2] - 1;
@@ -1308,4 +1626,113 @@ void wq_present_wifi_sharing(UIViewController *host, NSString *root, NSString *t
     WQWebShareViewController *share = [[WQWebShareViewController alloc] initWithRoot:root title:title entries:rootEntries uploadable:uploadable];
     UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:share];
     [host presentViewController:nav animated:YES completion:nil];
+}
+
+#pragma mark Start at Launch
+
+// The folder that was shared last (with the container list the screen had) is
+// remembered here, so launch needs no scan: a full inode scan can take an hour.
+static NSString *const kWQAutostartPref = @"WQShareStartAtLaunch";
+static NSString *const kWQAutostartAllowEdits = @"WQShareAllowEdits";
+static WQWebServer *gWQAutostartServer;
+
+static NSString *WQAutostartSnapshotPath(void)
+{
+    NSString *dir = [NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, YES).firstObject
+                     stringByAppendingPathComponent:@"Sharing"];
+    [NSFileManager.defaultManager createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
+    return [dir stringByAppendingPathComponent:@"autostart.plist"];
+}
+
+static void WQAutostartSaveSnapshot(NSString *root, NSString *title, NSArray<WQWebEntry *> *entries,
+                                    BOOL allowEdits, BOOL allowUploads)
+{
+    if (!root.length) return;
+    NSMutableArray *list = [NSMutableArray new];
+    for (WQWebEntry *entry in entries) {
+        if (entry.path.length) [list addObject:@{@"path": entry.path, @"label": entry.label ?: @""}];
+    }
+    NSDictionary *snapshot = @{@"root": root, @"title": title ?: @"", @"entries": list,
+                               @"allowEdits": @(allowEdits), @"allowUploads": @(allowUploads)};
+    [snapshot writeToFile:WQAutostartSnapshotPath() atomically:YES];
+}
+
+static NSDictionary *_Nullable WQAutostartLoadSnapshot(void)
+{
+    return [NSDictionary dictionaryWithContentsOfFile:WQAutostartSnapshotPath()];
+}
+
+BOOL wq_wifi_autostart_enabled(void)
+{
+    return [NSUserDefaults.standardUserDefaults boolForKey:kWQAutostartPref];
+}
+
+NSString *_Nullable wq_wifi_autostart_address(void)
+{
+    return gWQAutostartServer.running ? gWQAutostartServer.address : nil;
+}
+
+static void WQAutostartStart(void)
+{
+    if (gWQAutostartServer.running) return;
+    NSDictionary *snapshot = WQAutostartLoadSnapshot();
+    NSString *root = snapshot[@"root"];
+    if (!root.length) {
+        wq_log(@"start at launch: nothing shared yet; open Share on Wi-Fi once");
+        return;
+    }
+    NSMutableArray<WQWebEntry *> *entries = [NSMutableArray new];
+    for (NSDictionary *item in snapshot[@"entries"] ?: @[]) {
+        NSString *path = item[@"path"];
+        if (!path.length) continue;
+        WQWebEntry *entry = [WQWebEntry new];
+        entry.path = path;
+        entry.label = [item[@"label"] length] ? item[@"label"] : nil;
+        [entries addObject:entry];
+    }
+    WQWebServer *server = [[WQWebServer alloc] initWithRoot:root title:snapshot[@"title"]
+                                                rootEntries:entries.count ? entries : nil];
+    server.allowEdits = [snapshot[@"allowEdits"] boolValue];
+    server.allowUploads = [snapshot[@"allowUploads"] boolValue];
+    server.requestHandler = ^(NSString *line) { wq_log(@"start at launch: %@", line); };
+    NSString *error = nil;
+    if ([server start:&error]) {
+        gWQAutostartServer = server;
+        wq_log(@"start at launch: serving %@ at %@ (edits %@)", root, server.address,
+               server.allowEdits ? @"on" : @"off");
+    } else {
+        wq_log(@"start at launch: failed: %@", error ?: @"unknown error");
+    }
+}
+
+static void WQAutostartStop(void)
+{
+    if (!gWQAutostartServer) return;
+    [gWQAutostartServer stop];
+    gWQAutostartServer = nil;
+}
+
+void wq_wifi_autostart_set_enabled(BOOL on)
+{
+    [NSUserDefaults.standardUserDefaults setBool:on forKey:kWQAutostartPref];
+    if (on) {
+        // Ask for a fixed password: the random one changes on every launch.
+        if (!wq_sharing_password()) wq_log(@"start at launch: no fixed Sharing Password set; "
+                                           "the password will change on every launch");
+        WQAutostartStart();
+    } else {
+        WQAutostartStop();
+    }
+}
+
+void wq_wifi_autostart_install(void)
+{
+    NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
+    [center addObserverForName:UIApplicationDidBecomeActiveNotification object:nil queue:NSOperationQueue.mainQueue
+                    usingBlock:^(NSNotification *note) {
+        (void)note;
+        if (wq_wifi_autostart_enabled()) WQAutostartStart();
+    }];
+    [center addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:NSOperationQueue.mainQueue
+                    usingBlock:^(NSNotification *note) { (void)note; WQAutostartStop(); }];
 }

@@ -8332,6 +8332,7 @@ int main(int argc, char *argv[])
                     ? UISemanticContentAttributeForceRightToLeft : UISemanticContentAttributeForceLeftToRight;
             wq_log(@"language: %@ picked in WQ Files; iOS launched the app in %@", used, launched);
         }
+        wq_wifi_autostart_install();
         return UIApplicationMain(argc, argv, nil, NSStringFromClass(WQAppDelegate.class));
     }
 }
