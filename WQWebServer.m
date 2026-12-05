@@ -1062,7 +1062,14 @@ static BOOL WQEditDeletePermanently(NSString *path, NSString **errorText)
         WQWebEntry *entry = (!components.count && _entries) ? _entries[name] : nil;
         item.path = entry ? entry.path : [path stringByAppendingPathComponent:name];
         item.label = entry.label;
-        if (entry) (void)wq_grant(item.path);
+        if (entry) {
+            // Every container is a folder we already reached once; stat'ing and
+            // granting all of them here would take seconds for ~1600 rows.
+            item.isDir = YES;
+            item.readable = YES;
+            [items addObject:item];
+            continue;
+        }
         struct stat st;
         if (!wq_stat(item.path, &st)) continue;
         item.isLink = S_ISLNK(st.st_mode);
@@ -1077,6 +1084,9 @@ static BOOL WQEditDeletePermanently(NSString *path, NSString **errorText)
         [items addObject:item];
     }
     [items sortUsingComparator:^NSComparisonResult(WQWebItem *a, WQWebItem *b) {
+        if (a.label.length || b.label.length) {
+            return [(a.label ?: a.name) localizedStandardCompare:(b.label ?: b.name)];
+        }
         if (a.isDir != b.isDir) return a.isDir ? NSOrderedAscending : NSOrderedDescending;
         return [(a.label ?: a.name) localizedStandardCompare:(b.label ?: b.name)];
     }];
@@ -1642,6 +1652,56 @@ void wq_present_wifi_sharing(UIViewController *host, NSString *root, NSString *t
     [host presentViewController:nav animated:YES completion:nil];
 }
 
+#pragma mark All containers
+
+// The scan cache the app writes after an App Data scan already holds every
+// container worse_query can reach (Application, PluginKitPlugin,
+// InternalDaemon; on iOS 27 also System data and System groups). Reading it is
+// instant, so "start at launch" can serve all of them without scanning.
+static NSString *WQContainerPrefix(NSString *root)
+{
+    static NSDictionary<NSString *, NSString *> *prefixes;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        prefixes = @{
+            @"/private/var/mobile/Containers/Data/Application": @"应用数据",
+            @"/private/var/mobile/Containers/Data/PluginKitPlugin": @"扩展",
+            @"/private/var/mobile/Containers/Data/InternalDaemon": @"守护",
+            @"/private/var/mobile/Containers/Shared/AppGroup": @"应用组",
+            @"/private/var/containers/Data/System": @"系统数据",
+            @"/private/var/containers/Shared/SystemGroup": @"系统组",
+        };
+    });
+    return prefixes[root] ?: root.lastPathComponent;
+}
+
+static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
+{
+    NSString *cache = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
+                       stringByAppendingPathComponent:@"wq-container-scan.plist"];
+    NSDictionary *plist = [NSDictionary dictionaryWithContentsOfFile:cache];
+    NSDictionary<NSString *, NSDictionary *> *roots = plist[@"roots"];
+    NSMutableArray<WQWebEntry *> *entries = [NSMutableArray new];
+    for (NSString *root in roots) {
+        NSString *prefix = WQContainerPrefix(root);
+        for (NSString *path in roots[root]) {
+            if (!path.length) continue;
+            WQWebEntry *entry = [WQWebEntry new];
+            entry.path = path;
+            entry.label = [NSString stringWithFormat:@"%@ · %@", prefix, path.lastPathComponent];
+            [entries addObject:entry];
+        }
+    }
+    [entries sortUsingComparator:^NSComparisonResult(WQWebEntry *a, WQWebEntry *b) {
+        return [a.label localizedStandardCompare:b.label];
+    }];
+    if (summary) {
+        *summary = [NSString stringWithFormat:@"%lu containers from the scan cache (%@)",
+                    (unsigned long)entries.count, plist[@"fullAt"] ? @"cached" : @"empty"];
+    }
+    return entries;
+}
+
 #pragma mark Start at Launch
 
 // The folder that was shared last (with the container list the screen had) is
@@ -1689,33 +1749,39 @@ NSString *_Nullable wq_wifi_autostart_address(void)
 static void WQAutostartStart(void)
 {
     if (gWQAutostartServer.running) return;
+    // Serve every container the escape can reach, from the scan cache. Nothing
+    // is scanned here: a full walk can take an hour on a busy device.
+    NSString *summary = nil;
+    NSArray<WQWebEntry *> *entries = WQAllContainerEntries(&summary);
     NSDictionary *snapshot = WQAutostartLoadSnapshot();
-    NSString *root = snapshot[@"root"];
-    if (!root.length) {
-        wq_log(@"start at launch: nothing shared yet; open Share on Wi-Fi once");
-        return;
+    NSString *root = @"/private/var/mobile/Containers/Data/Application";
+    NSString *title = @"全部容器";
+    if (!entries.count) {
+        // No cache yet: fall back to the last folder the sharing screen used.
+        root = snapshot[@"root"];
+        if (!root.length) {
+            wq_log(@"start at launch: no scan cache and nothing shared yet");
+            return;
+        }
+        title = snapshot[@"title"];
+        NSMutableArray<WQWebEntry *> *fallback = [NSMutableArray new];
+        for (NSDictionary *item in snapshot[@"entries"] ?: @[]) {
+            WQWebEntry *entry = [WQWebEntry new];
+            entry.path = item[@"path"];
+            entry.label = [item[@"label"] length] ? item[@"label"] : nil;
+            if (entry.path.length) [fallback addObject:entry];
+        }
+        entries = fallback;
     }
-    NSMutableArray<WQWebEntry *> *entries = [NSMutableArray new];
-    for (NSDictionary *item in snapshot[@"entries"] ?: @[]) {
-        NSString *path = item[@"path"];
-        if (!path.length) continue;
-        WQWebEntry *entry = [WQWebEntry new];
-        entry.path = path;
-        entry.label = [item[@"label"] length] ? item[@"label"] : nil;
-        [entries addObject:entry];
-    }
-    WQWebServer *server = [[WQWebServer alloc] initWithRoot:root title:snapshot[@"title"]
-                                                rootEntries:entries.count ? entries : nil];
+    WQWebServer *server = [[WQWebServer alloc] initWithRoot:root title:title rootEntries:entries.count ? entries : nil];
     // The switch is the source of truth: the snapshot's copy goes stale as
     // soon as it is flipped while the share screen is open.
     server.allowEdits = [NSUserDefaults.standardUserDefaults boolForKey:@"WQShareAllowEdits"];
-    server.allowUploads = [snapshot[@"allowUploads"] boolValue];
     server.requestHandler = ^(NSString *line) { wq_log(@"start at launch: %@", line); };
     NSString *error = nil;
     if ([server start:&error]) {
         gWQAutostartServer = server;
-        wq_log(@"start at launch: serving %@ at %@ (edits %@)", root, server.address,
-               server.allowEdits ? @"on" : @"off");
+        wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
     } else {
         wq_log(@"start at launch: failed: %@", error ?: @"unknown error");
     }
