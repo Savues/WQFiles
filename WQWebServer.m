@@ -1788,6 +1788,52 @@ static NSArray<NSString *> *WQMCMContainerPaths(uint64_t cls)
     return paths;
 }
 
+static WQWebServer *gWQAutostartServer;
+static void WQAutostartStart(void);
+
+#pragma mark App Group scan
+
+// MCM only returns the groups the process itself is entitled to (two on a
+// LiveContainer install), so the full set has to be scanned once. The result is
+// cached; later launches read the list without scanning.
+static NSString *WQAppGroupCachePath(void)
+{
+    return [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
+            stringByAppendingPathComponent:@"wq-appgroup-paths.plist"];
+}
+
+static NSArray<NSString *> *WQAppGroupCachedPaths(void)
+{
+    NSArray *saved = [NSArray arrayWithContentsOfFile:WQAppGroupCachePath()];
+    return [saved isKindOfClass:NSArray.class] ? saved : @[];
+}
+
+static void WQScanAppGroupsInBackground(void)
+{
+    static BOOL started;
+    @synchronized ([WQWebServer class]) {
+        if (started) return;
+        started = YES;
+    }
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+        wq_log(@"app groups: scan started");
+        NSDate *begin = NSDate.date;
+        NSArray<NSString *> *paths = wq_enumerate(@"/private/var/mobile/Containers/Shared/AppGroup", 0, nil, nil);
+        NSTimeInterval spent = -begin.timeIntervalSinceNow;
+        if (paths.count) {
+            [paths writeToFile:WQAppGroupCachePath() atomically:YES];
+        }
+        wq_log(@"app groups: %lu found in %.1fs", (unsigned long)paths.count, spent);
+        if (!paths.count) return;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (!gWQAutostartServer.running) return;
+            [gWQAutostartServer stop];
+            gWQAutostartServer = nil;
+            WQAutostartStart();   // rebuilds entries, now with the cached groups
+        });
+    });
+}
+
 #pragma mark All containers
 
 // The scan cache the app writes after an App Data scan already holds every
@@ -1828,10 +1874,13 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
             [entries addObject:entry];
         }
     }
-    // App Groups are not in the scan cache; MCM can list them directly.
+    // App Groups: the cached scan first (complete), then whatever MCM is
+    // willing to list (usually only the app's own groups).
     NSMutableSet<NSString *> *known = [NSMutableSet set];
     for (WQWebEntry *entry in entries) [known addObject:entry.path];
-    for (NSString *path in WQMCMContainerPaths(7)) {
+    NSMutableArray<NSString *> *groupPaths = [NSMutableArray arrayWithArray:WQAppGroupCachedPaths()];
+    [groupPaths addObjectsFromArray:WQMCMContainerPaths(7)];
+    for (NSString *path in groupPaths) {
         if ([known containsObject:path]) continue;
         [known addObject:path];
         WQWebEntry *entry = [WQWebEntry new];
@@ -1930,6 +1979,7 @@ static void WQAutostartStart(void)
         gWQAutostartServer = server;
         wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
         WQNameContainersInBackground(entries);
+        if (!WQAppGroupCachedPaths().count) WQScanAppGroupsInBackground();
     } else {
         wq_log(@"start at launch: failed: %@", error ?: @"unknown error");
     }
