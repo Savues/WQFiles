@@ -1344,3 +1344,17 @@
 "Choose On My iPhone folder" = "Choose On My iPhone folder";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log.";
 "Access Route" = "Access Route";
+
+/* LAN server sheet and hero row */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";

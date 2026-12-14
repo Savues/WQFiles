@@ -6464,6 +6464,10 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     UIView *_statusPill;
     UILabel *_statusLabel;
     UILabel *_heroSubtitle;
+    UIControl *_serviceRow;
+    UIView *_serviceDot;
+    UILabel *_serviceLabel;
+    UILabel *_serviceCount;
     UIButton *_quickButton;
     NSString *_appGroupName;
     BOOL _checkingAccess;
@@ -6589,6 +6593,8 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     [self buildHomeSections];
     [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(refreshHomeLayout)
                                                name:WQThemeChangedNotification object:nil];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(updateHealthUI)
+                                               name:WQServerStateChangedNotification object:nil];
 
     _favoritesHeader = [self buildFavoritesHeader];
     _favoritesRail = [self buildFavoritesRail];
@@ -6599,6 +6605,59 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
 
     _contentStack.spacing = 12;
     [_contentStack setCustomSpacing:22 afterView:[_contentStack.arrangedSubviews lastObject]];
+}
+
+- (UIControl *)buildServiceRow
+{
+    UIControl *row = [UIControl new];
+    row.translatesAutoresizingMaskIntoConstraints = NO;
+    row.layer.cornerRadius = 10;
+    row.layer.cornerCurve = kCACornerCurveContinuous;
+    row.backgroundColor = [UIColor colorWithWhite:0.5 alpha:0.08];
+
+    UIView *dot = [UIView new];
+    dot.translatesAutoresizingMaskIntoConstraints = NO;
+    dot.layer.cornerRadius = 3.5;
+    [NSLayoutConstraint activateConstraints:@[
+        [dot.widthAnchor constraintEqualToConstant:7],
+        [dot.heightAnchor constraintEqualToConstant:7],
+    ]];
+    UILabel *label = [UILabel new];
+    label.font = [UIFont monospacedSystemFontOfSize:11.5 weight:UIFontWeightMedium];
+    label.adjustsFontSizeToFitWidth = YES;
+    label.minimumScaleFactor = 0.7;
+    label.numberOfLines = 1;
+    UILabel *count = [UILabel new];
+    count.font = [UIFont systemFontOfSize:10.5 weight:UIFontWeightRegular];
+    count.textColor = UIColor.tertiaryLabelColor;
+    UIImageView *chevron = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"chevron.right"]];
+    chevron.tintColor = UIColor.tertiaryLabelColor;
+    chevron.contentMode = UIViewContentModeScaleAspectFit;
+    [chevron setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+
+    UIStackView *inner = [[UIStackView alloc] initWithArrangedSubviews:@[dot, label, count, chevron]];
+    inner.translatesAutoresizingMaskIntoConstraints = NO;
+    inner.axis = UILayoutConstraintAxisHorizontal;
+    inner.alignment = UIStackViewAlignmentCenter;
+    inner.spacing = 6;
+    [row addSubview:inner];
+    [NSLayoutConstraint activateConstraints:@[
+        [inner.leadingAnchor constraintEqualToAnchor:row.leadingAnchor constant:9],
+        [inner.trailingAnchor constraintEqualToAnchor:row.trailingAnchor constant:-9],
+        [inner.topAnchor constraintEqualToAnchor:row.topAnchor constant:6],
+        [inner.bottomAnchor constraintEqualToAnchor:row.bottomAnchor constant:-6],
+    ]];
+    __weak typeof(self) weakSelf = self;
+    [row addAction:[UIAction actionWithHandler:^(UIAction *action) {
+        (void)action;
+        wq_present_server_sheet(weakSelf);
+    }] forControlEvents:UIControlEventTouchUpInside];
+    row.accessibilityTraits = UIAccessibilityTraitButton;
+    _serviceRow = row;
+    _serviceDot = dot;
+    _serviceLabel = label;
+    _serviceCount = count;
+    return row;
 }
 
 - (void)buildHero
@@ -6671,7 +6730,7 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     buttons.spacing = 8;
     buttons.alignment = UIStackViewAlignmentCenter;
 
-    UIStackView *text = [[UIStackView alloc] initWithArrangedSubviews:@[_statusPill, title, _heroSubtitle, buttons]];
+    UIStackView *text = [[UIStackView alloc] initWithArrangedSubviews:@[_statusPill, title, _heroSubtitle, [self buildServiceRow], buttons]];
     text.axis = UILayoutConstraintAxisVertical;
     text.alignment = UIStackViewAlignmentLeading;
     text.spacing = 8;
@@ -7456,14 +7515,28 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
         tint = UIColor.systemRedColor;
         _statusLabel.text = WQLocalizedNullable(@"Access check failed.");
     } else {
-        tint = UIColor.systemGreenColor;
-        _statusLabel.text = WQLocalizedNullable(@"Access check passed.");
+        BOOL running = wq_wifi_autostart_running();
+        tint = running ? UIColor.systemGreenColor : UIColor.systemOrangeColor;
+        _statusLabel.text = running
+            ? WQLocalizedNullable(@"Access check passed · Service running")
+            : WQLocalizedNullable(@"Access check passed · Service stopped");
     }
     _statusLabel.textColor = tint;
     _statusPill.backgroundColor = [tint colorWithAlphaComponent:0.13];
     _heroSubtitle.text = _appGroupName.length
         ? [NSString stringWithFormat:@"%@\n%@", wq_device_line(), _appGroupName]
         : [NSString stringWithFormat:@"%@\n%@", wq_device_line(), WQLocalizedNullable(@"No App Group")];
+    BOOL serviceUp = wq_wifi_autostart_running();
+    _serviceDot.backgroundColor = serviceUp ? UIColor.systemGreenColor : UIColor.systemGrayColor;
+    _serviceLabel.text = serviceUp
+        ? (wq_wifi_autostart_address() ?: @"")
+        : WQLocalizedNullable(@"Service stopped · Tap to start");
+    _serviceLabel.textColor = serviceUp ? UIColor.labelColor : UIColor.secondaryLabelColor;
+    _serviceCount.text = serviceUp
+        ? [NSString stringWithFormat:@"· %lu", (unsigned long)wq_wifi_autostart_entry_count()]
+        : @"";
+    _serviceRow.accessibilityLabel = [NSString stringWithFormat:@"%@ %@",
+        _serviceLabel.text ?: @"", serviceUp ? WQLocalizedNullable(@"Service running") : @""];
     _quickButton.enabled = !_checkingAccess;
     UIButtonConfiguration *cfg = _quickButton.configuration;
     cfg.attributedTitle = WQPrismButtonTitle(_checkingAccess ? WQLocalizedNullable(@"Checking access…") : WQLocalizedNullable(@"Quick Check"));

@@ -78,4 +78,14 @@ void wq_wifi_autostart_apply_edits(BOOL on);
 // The address of the running autostart server, or nil.
 NSString *_Nullable wq_wifi_autostart_address(void);
 
+// Posted on the main queue whenever the autostart server starts or stops.
+extern NSNotificationName const WQServerStateChangedNotification;
+BOOL wq_wifi_autostart_running(void);
+NSString *_Nullable wq_wifi_autostart_password(void);
+NSUInteger wq_wifi_autostart_entry_count(void);
+NSTimeInterval wq_wifi_autostart_uptime(void);
+NSUInteger wq_wifi_autostart_request_count(void);
+// Half-sheet with the address, QR code, credentials and controls.
+void wq_present_server_sheet(UIViewController *host);
+
 NS_ASSUME_NONNULL_END
