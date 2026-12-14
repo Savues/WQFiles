@@ -13,6 +13,8 @@
 //
 
 #import "WQAccess.h"
+#include <dirent.h>
+#include <string.h>
 #import "WQScanJournal.h"
 #import "WQCore.h"
 #import "WQAccessSafety.h"
@@ -896,6 +898,35 @@ static BOOL wq_holds_backup_storage(NSString *path)
     for (NSString *root in @[WQCanonicalVarPath(wq_backup_root()) ?: @"", WQCanonicalVarPath(wq_app_backup_root()) ?: @""])
         if (root.length && [root hasPrefix:prefix]) return YES;
     return NO;
+}
+
+NSArray<NSDictionary<NSString *, NSString *> *> *wq_list_typed(NSString *dir, NSString **errorText)
+{
+    NSString *path = WQCanonicalVarPath(dir);
+    DIR *handle = opendir(path.fileSystemRepresentation);
+    if (!handle && wq_grant(dir)) handle = opendir(path.fileSystemRepresentation);
+    if (!handle) {
+        if (errorText) *errorText = wq_errno(errno);
+        return nil;
+    }
+    NSMutableArray<NSDictionary<NSString *, NSString *> *> *items = [NSMutableArray array];
+    struct dirent *entry;
+    while ((entry = readdir(handle))) {
+        const char *name = entry->d_name;
+        if (!strcmp(name, ".") || !strcmp(name, "..")) continue;
+        NSString *kind = @"file";
+        if (entry->d_type == DT_DIR) kind = @"dir";
+        else if (entry->d_type == DT_LNK) kind = @"link";
+        else if (entry->d_type == DT_UNKNOWN) {
+            struct stat st;
+            NSString *child = [path stringByAppendingPathComponent:@(name)];
+            if (lstat(child.fileSystemRepresentation, &st) == 0)
+                kind = S_ISDIR(st.st_mode) ? @"dir" : (S_ISLNK(st.st_mode) ? @"link" : @"file");
+        }
+        [items addObject:@{@"name": @(name), @"kind": kind}];
+    }
+    closedir(handle);
+    return items;
 }
 
 static int wq_open(NSString *path, int flags, mode_t mode);

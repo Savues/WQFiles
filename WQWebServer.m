@@ -899,6 +899,46 @@ static NSString *WQEditPath(NSString *target, NSDictionary<NSString *, NSString 
 
 static _Thread_local BOOL tWQGzipAccepted;
 
+
+static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger containers)
+{
+    return [NSString stringWithFormat:@
+"# WQ Files API\n\n"
+"HTTP file access to every app container this device can reach. JSON in, JSON out; a few endpoints also stream NDJSON.\n\n"
+"## Connect\n\n"
+"- Base URL: `http://%@`\n"
+"- Auth: HTTP Basic, user `wq`, password `%@`\n"
+"- Containers: %lu\n"
+"- Always send `Accept-Encoding: gzip`; listings compress about 9x.\n\n"
+"## Discover\n\n"
+"    GET /api/containers?q=wechat\n"
+"    -> {count, containers:[{key,label,category,path}]}\n\n"
+"`key` is the container UUID. Every other call takes it as the first path component,\n"
+"or an absolute path under /private/var/mobile.\n\n"
+"## Read\n\n"
+"    GET /api/ls?p=<key>/Documents&format=text\n"
+"    GET /api/stat?p=<key>/Library/Preferences/x.plist\n"
+"    GET /api/read?p=<key>/Documents/db.sqlite          (<= 64 MB, supports Range)\n"
+"    GET /file/<key>/Documents/file.mp4                 (streamed, any size)\n\n"
+"## Search without downloading everything\n\n"
+"    GET /api/walk?p=<key>/Library&depth=4&files=1&max=20000\n"
+"    GET /api/walk?...&since=<unix-seconds>     only files changed after that\n"
+"    GET /api/walk?...&format=ndjson            one JSON object per line, streamed\n"
+"    GET /api/find?p=<key>&name=splash&depth=8  name search, no full tree\n\n"
+"## Write (off by default)\n\n"
+"    PUT    /api/write?p=<path>      body = bytes, optional If-Match: <version> (409 on conflict)\n"
+"    POST   /api/mkdir?p=<path>\n"
+"    POST   /api/mv?from=<path>&to=<path>\n"
+"    DELETE /api/rm?p=<path>&recursive=1[&permanent=1]\n\n"
+"Every write needs `X-WQ-Edit: 1` and the read-only latch switched off in the app.\n\n"
+"## Notes\n\n"
+"- `version` from /api/stat is `<mtime>-<size>`; send it as If-Match when overwriting.\n"
+"- Paths are canonical `/private/var/...`; `/var/...` is accepted.\n"
+"- Errors: {ok:false, error:<code>, message:<text>} with a matching HTTP status.\n"
+"- The service runs only while WQ Files is alive; keep-alive keeps it reachable in the background.\n",
+    address ?: @"<device-ip>:8080", password ?: @"112233", (unsigned long)containers];
+}
+
 #pragma mark API
 
 // Small JSON API for scripts: the same server, auth and path model as the
@@ -967,6 +1007,15 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
     NSRange q = [path rangeOfString:@"?"];
     if (q.location != NSNotFound) path = [path substringToIndex:q.location];
 
+    if ([path isEqualToString:@"/api"] || [path isEqualToString:@"/api/help"] ||
+        [path isEqualToString:@"/llms.txt"] || [path isEqualToString:@"/api/llms.txt"]) {
+        NSString *guide = WQAPIGuide(wq_wifi_autostart_address(), wq_wifi_autostart_password(),
+                                     wq_wifi_autostart_entry_count());
+        [self respond:fd status:200 type:@"text/markdown; charset=utf-8"
+                 body:[guide dataUsingEncoding:NSUTF8StringEncoding] head:NO extra:nil];
+        return;
+    }
+
     if ([path isEqualToString:@"/api/containers"]) {
         NSString *needle = WQAPIParam(target, @"q");
         NSMutableArray *list = [NSMutableArray new];
@@ -1034,7 +1083,7 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         return;
     }
 
-    if ([path isEqualToString:@"/api/walk"]) {
+    if ([path isEqualToString:@"/api/walk"] || [path isEqualToString:@"/api/changes"]) {
         NSString *raw = WQAPIParam(target, @"p");
         NSString *error = nil;
         NSString *root = [self apiPathFrom:raw error:&error];
@@ -1042,30 +1091,59 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         NSInteger depth = MAX(0, MIN(12, [WQAPIParam(target, @"depth") integerValue] ?: 3));
         NSInteger limit = MAX(1, MIN(200000, [WQAPIParam(target, @"max") integerValue] ?: 20000));
         BOOL filesOnly = [WQAPIParam(target, @"files") isEqualToString:@"1"];
+        double since = [WQAPIParam(target, @"since") doubleValue];
+        BOOL ndjson = [WQAPIParam(target, @"format") isEqualToString:@"ndjson"];
         NSMutableArray *items = [NSMutableArray new];
         NSMutableArray *queue = [NSMutableArray arrayWithObject:@[root, @0]];
         NSUInteger head = 0;
         BOOL truncated = NO;
+        NSInteger emitted = 0;
+
+        if (ndjson) {
+            NSString *headText = [NSString stringWithFormat:
+                @"HTTP/1.1 200 OK\r\nContent-Type: application/x-ndjson; charset=utf-8\r\n"
+                 "Transfer-Encoding: chunked\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n"];
+            NSData *headData = [headText dataUsingEncoding:NSUTF8StringEncoding];
+            if (!WQWebSend(fd, headData.bytes, headData.length)) return;
+        }
+
         while (head < queue.count) {
             @autoreleasepool {
                 NSArray *item = queue[head++];
                 NSString *dir = item[0];
                 NSInteger level = [item[1] integerValue];
-                NSString *listError = nil;
-                NSArray<NSString *> *names = wq_list(dir, &listError);
-                for (NSString *name in names) {
-                    if (items.count >= (NSUInteger)limit) { truncated = YES; break; }
+                for (NSDictionary<NSString *, NSString *> *entry in wq_list_typed(dir, NULL)) {
+                    NSString *name = entry[@"name"];
+                    NSString *kind = entry[@"kind"];
                     if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
                     NSString *child = [dir stringByAppendingPathComponent:name];
+                    BOOL isDir = [kind isEqualToString:@"dir"];
+                    if (isDir) {
+                        if (level < depth) [queue addObject:@[child, @(level + 1)]];
+                        if (!filesOnly && !ndjson) {
+                            [items addObject:@{@"path": child, @"kind": @"dir", @"size": @0, @"mtime": @0}];
+                        }
+                        continue;
+                    }
                     NSDictionary *info = [self apiInfoFor:child];
                     if (!info) continue;
-                    BOOL isDir = [info[@"kind"] isEqualToString:@"dir"];
-                    if (!filesOnly || !isDir) {
-                        [items addObject:@{@"path": child, @"kind": info[@"kind"], @"size": info[@"size"], @"mtime": info[@"mtime"]}];
+                    if (since > 0 && [info[@"mtime"] doubleValue] <= since) continue;
+                    if (ndjson) {
+                        NSData *line = [NSJSONSerialization dataWithJSONObject:info options:0 error:nil];
+                        if (!WQWebChunk(fd, line)) return;
+                        if (!WQWebChunk(fd, [NSData dataWithBytes:"\n" length:1])) return;
+                        if (++emitted >= limit) { truncated = YES; break; }
+                    } else {
+                        [items addObject:info];
+                        if (items.count >= (NSUInteger)limit) { truncated = YES; break; }
                     }
-                    if (isDir && level < depth) [queue addObject:@[child, @(level + 1)]];
                 }
             }
+            if (!ndjson && items.count >= (NSUInteger)limit) { truncated = YES; break; }
+        }
+        if (ndjson) {
+            WQWebSend(fd, "0\r\n\r\n", 5);
+            return;
         }
         send(200, @{@"ok": @YES, @"root": root, @"depth": @(depth), @"count": @(items.count),
                     @"truncated": @(truncated), @"items": items});
@@ -1087,17 +1165,18 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
                 NSArray *item = queue[head++];
                 NSString *dir = item[0];
                 NSInteger level = [item[1] integerValue];
-                for (NSString *name in wq_list(dir, NULL)) {
-                    if (items.count >= (NSUInteger)limit) break;
+                for (NSDictionary<NSString *, NSString *> *entry in wq_list_typed(dir, NULL)) {
+                    NSString *name = entry[@"name"];
                     if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
                     NSString *child = [dir stringByAppendingPathComponent:name];
-                    NSDictionary *info = [self apiInfoFor:child];
-                    if (!info) continue;
-                    BOOL isDir = [info[@"kind"] isEqualToString:@"dir"];
-                    if (!needle.length || [name.lowercaseString containsString:needle]) {
-                        if (!isDir) [items addObject:@{@"path": child, @"kind": info[@"kind"], @"size": info[@"size"], @"mtime": info[@"mtime"]}];
+                    if ([entry[@"kind"] isEqualToString:@"dir"]) {
+                        if (level < depth) [queue addObject:@[child, @(level + 1)]];
+                        continue;
                     }
-                    if (isDir && level < depth) [queue addObject:@[child, @(level + 1)]];
+                    if (needle.length && ![name.lowercaseString containsString:needle]) continue;
+                    NSDictionary *info = [self apiInfoFor:child];
+                    if (info) [items addObject:info];
+                    if (items.count >= (NSUInteger)limit) break;
                 }
             }
         }
@@ -1114,7 +1193,23 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         if ([info[@"size"] unsignedLongLongValue] > (64ULL << 20)) {
             send(413, WQAPIError(@"too_large", @"use /file/ for files over 64 MB")); return;
         }
+        unsigned long long size = [info[@"size"] unsignedLongLongValue];
         NSString *readError = nil;
+        NSString *range = headers[@"range"];
+        if ([range hasPrefix:@"bytes="]) {
+            NSString *spec = [range substringFromIndex:6];
+            NSArray *parts = [spec componentsSeparatedByString:@"-"];
+            unsigned long long start = [parts.firstObject longLongValue];
+            unsigned long long end = parts.count > 1 && [parts[1] length] ? [parts[1] longLongValue] : size - 1;
+            if (end >= size) end = size ? size - 1 : 0;
+            if (start > end) { send(416, WQAPIError(@"range", @"unsatisfiable")); return; }
+            NSUInteger length = (NSUInteger)(end - start + 1);
+            NSData *chunk = wq_read_range(resolved, start, length, &readError);
+            if (!chunk) { send(500, WQAPIError(@"read_failed", readError)); return; }
+            [self respond:fd status:206 type:@"application/octet-stream" body:chunk head:NO
+                    extra:@{@"Content-Range": [NSString stringWithFormat:@"bytes %llu-%llu/%llu", start, end, size]}];
+            return;
+        }
         NSData *data = wq_read(resolved, 64 << 20, &readError);
         if (!data) { send(500, WQAPIError(@"read_failed", readError)); return; }
         [self respond:fd status:200 type:@"application/octet-stream" body:data head:NO extra:nil];
@@ -1225,7 +1320,13 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
             BOOL reachable = snapshot[root] ? snapshot[root].boolValue : WQRootReachable(root);
             [rows addObject:@{@"path": root, @"reachable": @(reachable)}];
         }
-        send(200, @{@"ok": @YES, @"readOnly": @(WQForceReadOnly()), @"roots": rows});
+        send(200, @{@"ok": @YES, @"readOnly": @(WQForceReadOnly()),
+                    @"help": @"/api/help",
+                    @"version": [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"",
+                    @"address": wq_wifi_autostart_address() ?: @"",
+                    @"containers": @(wq_wifi_autostart_entry_count()),
+                    @"uptime": @((NSUInteger)wq_wifi_autostart_uptime()),
+                    @"roots": rows});
         return;
     }
 
@@ -1242,6 +1343,15 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
 }
 
 #pragma mark Responses
+
+static BOOL WQWebChunk(int fd, NSData *data)
+{
+    char head[32];
+    int n = snprintf(head, sizeof head, "%lx\r\n", (unsigned long)data.length);
+    if (!WQWebSend(fd, head, (size_t)n)) return NO;
+    if (data.length && !WQWebSend(fd, data.bytes, data.length)) return NO;
+    return WQWebSend(fd, "\r\n", 2);
+}
 
 static NSData *WQWebGzip(NSData *data)
 {

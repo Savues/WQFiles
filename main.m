@@ -6655,18 +6655,23 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
         wq_wifi_autostart_set_enabled(((UISwitch *)action.sender).isOn);
     }] forControlEvents:UIControlEventValueChanged];
 
-    UIStackView *inner = [[UIStackView alloc] initWithArrangedSubviews:@[dot, label, count, spacer, toggle]];
+    UIStackView *lines = [[UIStackView alloc] initWithArrangedSubviews:@[label, count]];
+    lines.axis = UILayoutConstraintAxisVertical;
+    lines.spacing = 0;
+    lines.alignment = UIStackViewAlignmentLeading;
+
+    UIStackView *inner = [[UIStackView alloc] initWithArrangedSubviews:@[dot, lines, spacer, toggle]];
     inner.translatesAutoresizingMaskIntoConstraints = NO;
     inner.axis = UILayoutConstraintAxisHorizontal;
     inner.alignment = UIStackViewAlignmentCenter;
-    inner.spacing = 6;
+    inner.spacing = 7;
     [row addSubview:inner];
     [NSLayoutConstraint activateConstraints:@[
         [inner.leadingAnchor constraintEqualToAnchor:row.leadingAnchor constant:10],
         [inner.trailingAnchor constraintEqualToAnchor:row.trailingAnchor constant:-8],
         [inner.topAnchor constraintEqualToAnchor:row.topAnchor constant:5],
         [inner.bottomAnchor constraintEqualToAnchor:row.bottomAnchor constant:-5],
-        [row.heightAnchor constraintGreaterThanOrEqualToConstant:40],
+        [row.heightAnchor constraintGreaterThanOrEqualToConstant:46],
     ]];
     WQServiceTapGuard *guard = [WQServiceTapGuard new];
     guard.excluded = toggle;

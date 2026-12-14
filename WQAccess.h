@@ -52,6 +52,10 @@ BOOL wq_reset_access_cache(NSString *_Nullable *_Nullable errorText);
 NSArray<NSString *> *_Nullable wq_list(NSString *dir, NSString *_Nullable *_Nullable errorText);
 
 // Reads a whole file (up to maxBytes; 0 = no limit).
+// Names plus their type without a stat per entry (d_type, lstat only when the
+// file system says DT_UNKNOWN). Each entry: {name, kind: dir|file|link}.
+NSArray<NSDictionary<NSString *, NSString *> *> *_Nullable wq_list_typed(NSString *dir,
+                                                                        NSString *_Nullable *_Nullable errorText);
 NSData *_Nullable wq_read(NSString *path, NSUInteger maxBytes, NSString *_Nullable *_Nullable errorText);
 
 // A file's identity, size and change timestamps, for optimistic concurrency.
