@@ -121,7 +121,7 @@
 		<string>iPhoneOS</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>139</string>
+	<string>140</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

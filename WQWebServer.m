@@ -2488,6 +2488,34 @@ static void WQRefreshStatusPill(void)
 }
 @end
 
+static void WQStartSilentAudio(void);
+static void WQStopSilentAudio(void);
+
+#pragma mark Background task
+
+// The silent audio keeps the app alive in the background; the finite
+// background task buys the first ~30 seconds and is re-armed when it expires,
+// the same way Minis holds its agent loop.
+static UIBackgroundTaskIdentifier gWQKeepAliveTask = 0;   // UIBackgroundTaskInvalid
+
+static void WQRenewBackgroundTask(void);
+
+static void WQEndBackgroundTask(void)
+{
+    if (gWQKeepAliveTask == UIBackgroundTaskInvalid) return;
+    [UIApplication.sharedApplication endBackgroundTask:gWQKeepAliveTask];
+    gWQKeepAliveTask = UIBackgroundTaskInvalid;
+}
+
+static void WQRenewBackgroundTask(void)
+{
+    WQEndBackgroundTask();
+    gWQKeepAliveTask = [UIApplication.sharedApplication beginBackgroundTaskWithName:@"WQ Files server" expirationHandler:^{
+        WQEndBackgroundTask();
+        if (gWQAutostartServer.running) WQRenewBackgroundTask();
+    }];
+}
+
 #pragma mark Silent audio
 
 // A background server needs a reason to stay alive. Audio is the only mode that
@@ -2518,6 +2546,19 @@ static void WQStartSilentAudio(void)
     [player play];
     gWQSilentEngine = engine;
     gWQSilentPlayer = player;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        [NSNotificationCenter.defaultCenter addObserverForName:AVAudioSessionInterruptionNotification
+                                                        object:nil queue:NSOperationQueue.mainQueue
+                                                    usingBlock:^(NSNotification *note) {
+            NSUInteger type = [note.userInfo[AVAudioSessionInterruptionTypeKey] unsignedIntegerValue];
+            if (type != AVAudioSessionInterruptionTypeEnded) return;
+            if (!gWQAutostartServer.running) return;
+            wq_log(@"background: audio interrupted; restarting");
+            WQStopSilentAudio();
+            WQStartSilentAudio();
+        }];
+    });
     wq_log(@"background: silent audio started");
 }
 
@@ -2662,6 +2703,7 @@ static void WQAutostartStart(void)
     if ([server start:&error]) {
         gWQAutostartServer = server;
         WQStartSilentAudio();
+        WQRenewBackgroundTask();
         UIApplication.sharedApplication.idleTimerDisabled = YES;
         WQRefreshStatusPill();
         wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
@@ -2680,6 +2722,7 @@ static void WQAutostartStop(void)
     [gWQAutostartServer stop];
     gWQAutostartServer = nil;
     WQStopSilentAudio();
+    WQEndBackgroundTask();
     UIApplication.sharedApplication.idleTimerDisabled = NO;
     WQRefreshStatusPill();
 }
