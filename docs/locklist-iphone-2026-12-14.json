@@ -1,0 +1,595 @@
+{
+ "device": "iPhone iOS 27",
+ "generated": "2026-12-14",
+ "count": 98,
+ "rules": [
+  {
+   "app": "应用数据 · Epic Games",
+   "key": "3F1D5DF4-998C-40D0-A0E1-2E98BB431451",
+   "rel": "Library/Caches/google-sdks-events/GDTCORFlatFileStorage",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · YouTube",
+   "key": "4D298880-50F4-4C9C-9140-55E4CF1B8944",
+   "rel": "Library/Application Support/Google/Ads",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · com.resilio.sync",
+   "key": "07ABABA7-EA74-4703-AB45-567D6603851B",
+   "rel": "Library/Application Support/Google/Ads",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · com.atebits.Tweetie2",
+   "key": "39DE9D55-DF75-4970-9812-B2E0EFDBA4CE",
+   "rel": "Library/Caches/AdMob",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · com.atebits.Tweetie2",
+   "key": "39DE9D55-DF75-4970-9812-B2E0EFDBA4CE",
+   "rel": "Library/Application Support/GoogleMobileAds",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 游民星空",
+   "key": "65CA40B2-4385-4790-85E3-68E7D752761C",
+   "rel": "Documents/ATADCache/com.anythink.PlacementSettings",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 游民星空",
+   "key": "65CA40B2-4385-4790-85E3-68E7D752761C",
+   "rel": "Documents/ATADCache/com.anythink.FirstPlacementSettings",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · AppRaven",
+   "key": "078F019F-06AF-4AD3-9E65-85C2A5E74BB8",
+   "rel": "Library/Application Support/GoogleMobileAds",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 哔哩哔哩",
+   "key": "86BCCE08-6175-4E1C-90D4-C9D16AC28327",
+   "rel": "Documents/UPER_CENTER_SPLASH_CONFIG",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 哔哩哔哩",
+   "key": "86BCCE08-6175-4E1C-90D4-C9D16AC28327",
+   "rel": "Documents/adReportFail",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 哔哩哔哩",
+   "key": "86BCCE08-6175-4E1C-90D4-C9D16AC28327",
+   "rel": "Documents/BrandSplash",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 哔哩哔哩",
+   "key": "86BCCE08-6175-4E1C-90D4-C9D16AC28327",
+   "rel": "Documents/EffectSplash",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 哔哩哔哩",
+   "key": "86BCCE08-6175-4E1C-90D4-C9D16AC28327",
+   "rel": "Documents/com.bilibili.bcm/report.uploads.fee.ad",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 抖音",
+   "key": "087CCE88-DA4A-4ADE-9B3A-7AA6E33DA37F",
+   "rel": "Documents/TTAdSplashSimpleCache",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 志愿汇",
+   "key": "90DFF15C-ECAD-4AD7-8974-F921EDC4C83C",
+   "rel": "Documents/ATADCache/com.anythink.PlacementSettings",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 志愿汇",
+   "key": "90DFF15C-ECAD-4AD7-8974-F921EDC4C83C",
+   "rel": "Documents/ATADCache/com.anythink.FirstPlacementSettings",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · ntPlayer",
+   "key": "124FAA10-87E0-4CA2-AEA1-7D8798581814",
+   "rel": "Library/com.bytedance.buadsdk.root",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · ntPlayer",
+   "key": "124FAA10-87E0-4CA2-AEA1-7D8798581814",
+   "rel": "Library/po_csj_dt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · ntPlayer",
+   "key": "124FAA10-87E0-4CA2-AEA1-7D8798581814",
+   "rel": "Library/com.bytedance.GroMore",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Documents/com.xiaohongshu.SplashAds",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/Caches/com.xiaohongshu.SplashAds.tmp",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/dsl_template_Directory/splash_ad_eight",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/dsl_template_Directory/new_splash_ad_six",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/dsl_template_Directory/splash_ad_six",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/dsl_template_Directory/ads_image_underbar_poi",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/dsl_template_Directory/ads_image_underbar_note_bar",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/dsl_template_Directory/gd_trade_in_card",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/dsl_template_Directory/ug_gd_toast_coupon_container",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/dsl_template_Directory/new_splash_ad_eight",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/Caches/com.xingin.prefetchres/xyFeedAdsCache",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 小红书",
+   "key": "255ACE83-74D5-448E-A930-74D781C9F11E",
+   "rel": "Library/Application Support/Google/Ads",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · com.tuya.smart",
+   "key": "463A472E-8C3A-4B8F-BBB2-C78926F6FAED",
+   "rel": "Library/Caches/AdMob",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · com.tuya.smart",
+   "key": "463A472E-8C3A-4B8F-BBB2-C78926F6FAED",
+   "rel": "Library/Application Support/GoogleMobileAds",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · com.tuya.smart",
+   "key": "463A472E-8C3A-4B8F-BBB2-C78926F6FAED",
+   "rel": "Library/Caches/google-sdks-events/GDTCORFlatFileStorage",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 酷安",
+   "key": "486BB720-1915-4DD6-972A-58279619E112",
+   "rel": "Library/com.bytedance.buadsdk.root",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 酷安",
+   "key": "486BB720-1915-4DD6-972A-58279619E112",
+   "rel": "Library/po_csj_dt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 酷安",
+   "key": "486BB720-1915-4DD6-972A-58279619E112",
+   "rel": "Library/com.bytedance.GroMore",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 酷安",
+   "key": "486BB720-1915-4DD6-972A-58279619E112",
+   "rel": "Library/tencent_gdtmob",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 酷安",
+   "key": "486BB720-1915-4DD6-972A-58279619E112",
+   "rel": "Library/Caches/buadsdk",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 酷安",
+   "key": "486BB720-1915-4DD6-972A-58279619E112",
+   "rel": "Library/tencent_gdtmob/.gdt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 哔哩哔哩",
+   "key": "605C6B2F-1567-4BDE-AEEE-F03116A55F67",
+   "rel": "Documents/com.bilibili.bcm/ad-report-mma-kntr",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 哔哩哔哩",
+   "key": "605C6B2F-1567-4BDE-AEEE-F03116A55F67",
+   "rel": "Documents/com.bilibili.bcm/ad-report-ui-kntr",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 哔哩哔哩",
+   "key": "605C6B2F-1567-4BDE-AEEE-F03116A55F67",
+   "rel": "Documents/com.bilibili.bcm/ad-report-fee-kntr",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 点淘",
+   "key": "684B425D-C822-4F94-9FAC-1137E9F299A4",
+   "rel": "Documents/Sigmob",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 点淘",
+   "key": "684B425D-C822-4F94-9FAC-1137E9F299A4",
+   "rel": "Library/splash",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 点淘",
+   "key": "684B425D-C822-4F94-9FAC-1137E9F299A4",
+   "rel": "Library/com.bytedance.buadsdk.root",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 点淘",
+   "key": "684B425D-C822-4F94-9FAC-1137E9F299A4",
+   "rel": "Library/po_csj_dt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 点淘",
+   "key": "684B425D-C822-4F94-9FAC-1137E9F299A4",
+   "rel": "Library/tencent_gdtmob",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 点淘",
+   "key": "684B425D-C822-4F94-9FAC-1137E9F299A4",
+   "rel": "Documents/AVFSStorage/TLSplash",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 点淘",
+   "key": "684B425D-C822-4F94-9FAC-1137E9F299A4",
+   "rel": "Library/tencent_gdtmob/.gdt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 京东",
+   "key": "702CF3EF-2A6F-4559-8948-4B972399BDC3",
+   "rel": "Library/Caches/startADImage",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 什么值得买",
+   "key": "945DBDA6-1CAF-4AA5-833A-373B60CB0DE5",
+   "rel": "Documents/LaunchAds",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 什么值得买",
+   "key": "945DBDA6-1CAF-4AA5-833A-373B60CB0DE5",
+   "rel": "Library/com.bytedance.buadsdk.root",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 什么值得买",
+   "key": "945DBDA6-1CAF-4AA5-833A-373B60CB0DE5",
+   "rel": "Library/po_csj_dt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 什么值得买",
+   "key": "945DBDA6-1CAF-4AA5-833A-373B60CB0DE5",
+   "rel": "Library/tencent_gdtmob",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 什么值得买",
+   "key": "945DBDA6-1CAF-4AA5-833A-373B60CB0DE5",
+   "rel": "Library/Caches/CSJLottieResources",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 什么值得买",
+   "key": "945DBDA6-1CAF-4AA5-833A-373B60CB0DE5",
+   "rel": "Library/Caches/GDT",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 什么值得买",
+   "key": "945DBDA6-1CAF-4AA5-833A-373B60CB0DE5",
+   "rel": "Library/Caches/ROIPAdSDK",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 什么值得买",
+   "key": "945DBDA6-1CAF-4AA5-833A-373B60CB0DE5",
+   "rel": "Library/tencent_gdtmob/.gdt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 淘宝特价版",
+   "key": "4481F12B-2DDD-4DFE-8093-209CBF576ADC",
+   "rel": "Documents/TBDocuments/bootImagesDoc",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 豆瓣",
+   "key": "9283E6F4-9A46-41FD-A2A6-281FFB2419EA",
+   "rel": "Library/com.bytedance.buadsdk.root",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 豆瓣",
+   "key": "9283E6F4-9A46-41FD-A2A6-281FFB2419EA",
+   "rel": "Library/Tanx",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 豆瓣",
+   "key": "9283E6F4-9A46-41FD-A2A6-281FFB2419EA",
+   "rel": "Library/po_csj_dt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 豆瓣",
+   "key": "9283E6F4-9A46-41FD-A2A6-281FFB2419EA",
+   "rel": "Library/tencent_gdtmob",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 豆瓣",
+   "key": "9283E6F4-9A46-41FD-A2A6-281FFB2419EA",
+   "rel": "Library/tencent_gdtmob/.gdt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · com.tencent.tim",
+   "key": "416956B4-A968-4651-83A9-03B8C20B50CD",
+   "rel": "Documents/GDT",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · com.tencent.tim",
+   "key": "416956B4-A968-4651-83A9-03B8C20B50CD",
+   "rel": "Library/tencent_gdtmob",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · com.tencent.tim",
+   "key": "416956B4-A968-4651-83A9-03B8C20B50CD",
+   "rel": "Library/Caches/GDTAD",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · com.tencent.tim",
+   "key": "416956B4-A968-4651-83A9-03B8C20B50CD",
+   "rel": "Library/tencent_gdtmob/.gdt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · Amazfit",
+   "key": "430802E4-5201-4F4A-A3D2-763FDE0D72B3",
+   "rel": "Documents/1093292451/launchAdResources",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · Amazfit",
+   "key": "430802E4-5201-4F4A-A3D2-763FDE0D72B3",
+   "rel": "Library/Caches/google-sdks-events/GDTCORFlatFileStorage",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · Janitor",
+   "key": "684608AD-48EB-4768-8B96-C1D4B597E393",
+   "rel": "Library/Caches/google-sdks-events/GDTCORFlatFileStorage",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 邮储银行",
+   "key": "809345C6-6165-41F3-963E-9FC701E21A16",
+   "rel": "Library/XHLaunchAdCache",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · tech.baye.placeholder",
+   "key": "7311893D-016E-45CA-B534-214F8291F371",
+   "rel": "Library/Caches/google-sdks-events/GDTCORFlatFileStorage",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 拼多多",
+   "key": "A7AA7AF1-8FE3-4CF6-A191-7028400B9B28",
+   "rel": "Documents/splashes",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 向日葵",
+   "key": "A936D2F9-2607-4065-A2A4-339640DABF43",
+   "rel": "Documents/Sigmob",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 向日葵",
+   "key": "A936D2F9-2607-4065-A2A4-339640DABF43",
+   "rel": "Library/com.bytedance.buadsdk.root",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 向日葵",
+   "key": "A936D2F9-2607-4065-A2A4-339640DABF43",
+   "rel": "Library/po_csj_dt",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 向日葵",
+   "key": "A936D2F9-2607-4065-A2A4-339640DABF43",
+   "rel": "Library/com.bytedance.GroMore",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 向日葵",
+   "key": "A936D2F9-2607-4065-A2A4-339640DABF43",
+   "rel": "Library/Caches/buadsdk",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 向日葵",
+   "key": "A936D2F9-2607-4065-A2A4-339640DABF43",
+   "rel": "Library/Caches/AdMob",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 向日葵",
+   "key": "A936D2F9-2607-4065-A2A4-339640DABF43",
+   "rel": "Library/Application Support/GoogleMobileAds",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · IT之家",
+   "key": "D18DDB5E-F186-43FF-9A00-090F345D4662",
+   "rel": "Library/XHLaunchAdCache",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · IT之家",
+   "key": "D18DDB5E-F186-43FF-9A00-090F345D4662",
+   "rel": "Documents/tmp/ADInfo/ADImageIphone",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · com.aptoide.ios.store",
+   "key": "DA77EF19-DA06-4AA1-8C10-A734C9490D6A",
+   "rel": "Library/Caches/google-sdks-events/GDTCORFlatFileStorage",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · 云闪付",
+   "key": "DFEA781A-C3EC-4820-A37F-B8FD058CC504",
+   "rel": "Documents/UPWHomeFloorADSCache",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 淘宝",
+   "key": "EEC84921-5065-4885-AB10-AF1A4D56792B",
+   "rel": "Documents/TBDocuments/splashBlurDoc",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 淘宝",
+   "key": "EEC84921-5065-4885-AB10-AF1A4D56792B",
+   "rel": "Documents/TBDocuments/bootImagebiz",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 淘宝",
+   "key": "EEC84921-5065-4885-AB10-AF1A4D56792B",
+   "rel": "Documents/TBDocuments/bootImagesDoc",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 淘宝",
+   "key": "EEC84921-5065-4885-AB10-AF1A4D56792B",
+   "rel": "Documents/AVFSStorage/WeexStroage_SPLASH_DOM_SNAPSHOT",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · 淘宝",
+   "key": "EEC84921-5065-4885-AB10-AF1A4D56792B",
+   "rel": "Library/Caches/tanxmonitorsdk",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · com.xiaomi.mihome",
+   "key": "F3A7A047-F8D3-45B4-9DB1-71311164EF60",
+   "rel": "Documents/misplash_911247116",
+   "tier": "splash"
+  },
+  {
+   "app": "应用数据 · com.xiaomi.mihome",
+   "key": "F3A7A047-F8D3-45B4-9DB1-71311164EF60",
+   "rel": "Library/Caches/com.hackemist.SDImageCache/com.xiaomi.mihome.splashAd",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · 易方达e钱包",
+   "key": "F7AB3294-4FCB-493F-AA4D-EDCC332186D9",
+   "rel": "Documents/ad",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · cn.codeloverme.AgentPhoto",
+   "key": "F80E20F9-5116-4B2D-9FF9-C3678253216E",
+   "rel": "Library/Caches/google-sdks-events/GDTCORFlatFileStorage",
+   "tier": "sdk"
+  },
+  {
+   "app": "应用数据 · LM Mini",
+   "key": "F499B528-C2F3-401C-A975-2254E56AFA4D",
+   "rel": "Library/Application Support/Google/Ads",
+   "tier": "review"
+  },
+  {
+   "app": "应用数据 · 养基宝",
+   "key": "F10095AF-AD2C-4F0E-A6B8-82E9A1EE5913",
+   "rel": "Documents/Sigmob",
+   "tier": "verified"
+  },
+  {
+   "app": "应用数据 · ai.x.GrokApp",
+   "key": "FB98C226-2C29-4C58-ACA2-42C0922E1E92",
+   "rel": "Library/Application Support/Google/Ads",
+   "tier": "review"
+  }
+ ]
+}
