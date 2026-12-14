@@ -1227,8 +1227,14 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
 
     if ([path isEqualToString:@"/api"] || [path isEqualToString:@"/api/help"] ||
         [path isEqualToString:@"/llms.txt"] || [path isEqualToString:@"/api/llms.txt"]) {
-        NSString *guide = WQAPIGuide(wq_wifi_autostart_address(), wq_wifi_autostart_password(),
-                                     wq_wifi_autostart_entry_count());
+        NSString *guide = nil;
+        NSString *customPath = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject
+                                stringByAppendingPathComponent:@"wq-help.md"];
+        if (customPath.length) guide = [NSString stringWithContentsOfFile:customPath encoding:NSUTF8StringEncoding error:NULL];
+        if (!guide.length) {
+            guide = WQAPIGuide(wq_wifi_autostart_address(), wq_wifi_autostart_password(),
+                               wq_wifi_autostart_entry_count());
+        }
         [self respond:fd status:200 type:@"text/markdown; charset=utf-8"
                  body:[guide dataUsingEncoding:NSUTF8StringEncoding] head:NO extra:nil];
         return;
