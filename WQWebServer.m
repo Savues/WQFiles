@@ -1088,10 +1088,13 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         for (NSString *key in [_entries.allKeys sortedArrayUsingSelector:@selector(localizedStandardCompare:)]) {
             WQWebEntry *entry = _entries[key];
             NSString *label = WQContainerName(entry.path) ?: entry.label ?: key;
+            NSString *bundleID = wq_bundle_id_for_container(entry.path) ?: @"";
             if (needle.length && ![label localizedCaseInsensitiveContainsString:needle] &&
-                ![key localizedCaseInsensitiveContainsString:needle]) continue;
+                ![key localizedCaseInsensitiveContainsString:needle] &&
+                ![bundleID localizedCaseInsensitiveContainsString:needle]) continue;
             NSString *category = [label componentsSeparatedByString:@" · "].firstObject ?: @"";
-            [list addObject:@{@"key": key, @"label": label, @"category": category, @"path": entry.path}];
+            [list addObject:@{@"key": key, @"label": label, @"category": category,
+                              @"bundleID": bundleID, @"path": entry.path}];
         }
         send(200, @{@"ok": @YES, @"count": @(list.count), @"containers": list});
         return;
