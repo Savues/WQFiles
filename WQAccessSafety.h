@@ -546,4 +546,25 @@ static inline BOOL WQWorseQueryPatchedBuild(NSString *build)
     return !(number >= 5000 && number < 5049);
 }
 
+static inline NSString *WQSiriClientBundleID(NSString *applicationIdentifier, NSString *signingIdentifier)
+{
+    if (applicationIdentifier.length) {
+        NSRange dot = [applicationIdentifier rangeOfString:@"."];
+        if (dot.location == NSNotFound) return applicationIdentifier;
+        NSString *bundle = [applicationIdentifier substringFromIndex:NSMaxRange(dot)];
+        return bundle.length ? bundle : nil;
+    }
+    return signingIdentifier.length ? signingIdentifier : nil;
+}
+
+// Signulous signs every app under an App ID of its own, "app.<word><digits>.
+// <word><digits>" (seen: app.black2545.jasper7513, issue #95), and keeps the
+// app's own bundle ID unless "Match provisioning identifier" is on. Loose on
+// purpose: only used to name that option in a message.
+static inline BOOL WQSiriIDLooksLikeSignulous(NSString *bundleID)
+{
+    if (!bundleID.length) return NO;
+    NSRegularExpression *pattern = [NSRegularExpression regularExpressionWithPattern:@"^app\\.[a-z]+[0-9]+\\.[a-z]+[0-9]+$" options:0 error:nil];
+    return [pattern firstMatchInString:bundleID options:0 range:NSMakeRange(0, bundleID.length)] != nil;
+}
 #endif

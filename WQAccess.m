@@ -16,6 +16,7 @@
 #import "WQScanJournal.h"
 #import "WQCore.h"
 #import "WQAccessSafety.h"
+#import "WQHotdog.h"
 #import "WQLocalization.h"
 #import <dlfcn.h>
 #import <objc/message.h>
@@ -579,9 +580,16 @@ static BOOL wq_grant_unchecked(NSString *path)
         [gGrantOrder removeObjectAtIndex:0];
     }
     struct stat st;
+    BOOL statDenied = NO;
     if (lstat(key.fileSystemRepresentation, &st) != 0) {
-        [gGrantLock unlock];
-        return NO;  // worse_query needs an existing target
+        statDenied = (errno == EPERM || errno == EACCES);
+        // worse_query needs an existing, statable target; hotd0g does not:
+        // PhotosFileProvider resolves an arbitrary path under /var/mobile and
+        // LocalStorage walks from a reachable ancestor by inode.
+        if (!statDenied || !wq_hotdog_supports(key)) {
+            [gGrantLock unlock];
+            return NO;
+        }
     }
     // iOS 26 needs the alternative query flags; try the likely ones first so
     // a grant costs one query, and the other set only when that fails. A
@@ -633,6 +641,22 @@ static BOOL wq_grant_unchecked(NSString *path)
         preferAlt = usedAlt;
         if (usedAlt != !wq_system_areas_reachable())
             wq_log(@"grant: the %@ query flags work on this device", usedAlt ? @"alternative" : @"standard");
+    }
+    if (handle < 0 && wq_hotdog_supports(key)) {
+        // No worse_query route on this system (iOS 15-18, 27.3b2+) or it
+        // refused: hotd0g hands back a handle with the same release semantics.
+        int64_t hotdog = wq_hotdog_token(key);
+        if (hotdog >= 0) {
+            static BOOL logged;
+            if (!logged) { logged = YES; wq_log(@"grant: using hotd0g for %@", key); }
+            handle = hotdog;
+        } else {
+            static CFAbsoluteTime lastLog;
+            if (CFAbsoluteTimeGetCurrent() - lastLog > 60) {
+                lastLog = CFAbsoluteTimeGetCurrent();
+                wq_log(@"grant: hotd0g refused %@ (%lld)", key, (long long)hotdog);
+            }
+        }
     }
     if (handle >= 0) {  // failures are retried next time
         gGrants[key] = @(handle);

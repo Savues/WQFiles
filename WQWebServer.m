@@ -622,6 +622,10 @@ static void WQAutostartSaveSnapshot(NSString *root, NSString *title, NSArray<WQW
 static NSDictionary *_Nullable WQAutostartLoadSnapshot(void);
 static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString *_Nullable *_Nullable summary);
 static NSArray<NSString *> *WQAppGroupCachedPaths(void);
+static NSString *WQMediaRoot(void);
+static NSString *WQLibraryRoot(void);
+static BOOL WQRootReachable(NSString *path);
+static NSDictionary<NSString *, NSNumber *> *WQRootCapabilities(void);
 
 // Every editing request must carry "X-WQ-Edit: 1". A cross-site HTML form
 // cannot set a custom header, so another page in the browser cannot drive these
@@ -1116,6 +1120,17 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         }
         if (!ok) { send(500, WQAPIError(@"move_failed", error)); return; }
         send(200, @{@"ok": @YES, @"path": to});
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/capabilities"]) {
+        NSMutableArray *rows = [NSMutableArray new];
+        NSDictionary<NSString *, NSNumber *> *snapshot = WQRootCapabilities();
+        for (NSString *root in @[WQMediaRoot(), WQLibraryRoot()]) {
+            BOOL reachable = snapshot[root] ? snapshot[root].boolValue : WQRootReachable(root);
+            [rows addObject:@{@"path": root, @"reachable": @(reachable)}];
+        }
+        send(200, @{@"ok": @YES, @"roots": rows});
         return;
     }
 
@@ -2065,6 +2080,47 @@ static NSArray<NSString *> *WQMCMContainerPaths(uint64_t cls)
 static WQWebServer *gWQAutostartServer;
 static void WQAutostartStart(void);
 
+#pragma mark Root capabilities
+
+// Every root is probed once per launch. A refusal is remembered for the rest of
+// the run: on iOS 18, for example, /var/mobile/Library never opens, and asking
+// again only burns queries and fills the log.
+static NSDictionary<NSString *, NSNumber *> *WQRootCapabilities(void)
+{
+    static NSMutableDictionary *known;
+    static NSLock *lock;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ known = [NSMutableDictionary new]; lock = [NSLock new]; });
+    [lock lock];
+    NSDictionary *snapshot = known.copy;
+    [lock unlock];
+    return snapshot;
+}
+
+static BOOL WQRootReachable(NSString *path)
+{
+    static NSMutableDictionary *known;
+    static NSLock *lock;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ known = [NSMutableDictionary new]; lock = [NSLock new]; });
+    [lock lock];
+    NSNumber *cached = known[path];
+    [lock unlock];
+    if (cached) return cached.boolValue;
+    NSDate *begin = NSDate.date;
+    BOOL ok = wq_grant(path);
+    if (!ok) ok = wq_grant(path.stringByDeletingLastPathComponent);
+    NSTimeInterval spent = -begin.timeIntervalSinceNow;
+    [lock lock];
+    known[path] = @(ok);
+    [lock unlock];
+    wq_log(@"roots: %@ %@ (%.2fs)", path, ok ? @"reachable" : @"refused", spent);
+    return ok;
+}
+
+static NSString *WQMediaRoot(void) { return @"/private/var/mobile/Media"; }
+static NSString *WQLibraryRoot(void) { return @"/private/var/mobile/Library"; }
+
 #pragma mark App Group scan
 
 // MCM only returns the groups the process itself is entitled to (two on a
@@ -2225,6 +2281,18 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
             entry.label = [NSString stringWithFormat:@"%@ · %@", WQContainerPrefix(root), path.lastPathComponent];
             [entries addObject:entry];
         }
+    }
+    // The user-facing roots hotd0g can reach but MCM never lists. Each is
+    // probed once; a refusal is not retried until the next launch.
+    for (NSArray<NSString *> *pair in @[@[WQMediaRoot(), @"媒体"], @[WQLibraryRoot(), @"系统库"]]) {
+        NSString *path = pair[0];
+        if (!WQRootReachable(path)) continue;
+        if ([known containsObject:path]) continue;
+        [known addObject:path];
+        WQWebEntry *entry = [WQWebEntry new];
+        entry.path = path;
+        entry.label = [NSString stringWithFormat:@"%@ · %@", pair[1], path.lastPathComponent];
+        [entries addObject:entry];
     }
     // App Groups: the cached scan first (complete), then whatever MCM is
     // willing to list (usually only the app's own groups).
