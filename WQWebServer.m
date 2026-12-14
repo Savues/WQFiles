@@ -11,6 +11,7 @@
 //
 
 #import "WQWebServer.h"
+#import <AVFoundation/AVFoundation.h>
 #import "WQWebSupport.h"
 #import "WQAccess.h"
 #import "WQArchive.h"
@@ -2487,6 +2488,50 @@ static void WQRefreshStatusPill(void)
 }
 @end
 
+#pragma mark Silent audio
+
+// A background server needs a reason to stay alive. Audio is the only mode that
+// keeps working while another app is in front, so while the server runs we play
+// silence. Mixes with whatever the user is listening to.
+static AVAudioEngine *gWQSilentEngine;
+static AVAudioPlayerNode *gWQSilentPlayer;
+
+static void WQStartSilentAudio(void)
+{
+    if (gWQSilentEngine) return;
+    AVAudioSession *session = AVAudioSession.sharedInstance;
+    [session setCategory:AVAudioSessionCategoryPlayback withOptions:AVAudioSessionCategoryOptionMixWithOthers error:nil];
+    [session setActive:YES error:nil];
+    AVAudioEngine *engine = [AVAudioEngine new];
+    AVAudioPlayerNode *player = [AVAudioPlayerNode new];
+    [engine attachNode:player];
+    AVAudioFormat *format = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:44100 channels:1];
+    [engine connect:player to:engine.mainMixerNode format:format];
+    AVAudioPCMBuffer *buffer = [[AVAudioPCMBuffer alloc] initWithPCMFormat:format frameCapacity:44100];
+    buffer.frameLength = 44100;   // zeroed: silence
+    NSError *error = nil;
+    if (![engine startAndReturnError:&error]) {
+        wq_log(@"background: audio engine failed: %@", error.localizedDescription);
+        return;
+    }
+    [player scheduleBuffer:buffer atTime:nil options:AVAudioPlayerNodeBufferLoops completionHandler:nil];
+    [player play];
+    gWQSilentEngine = engine;
+    gWQSilentPlayer = player;
+    wq_log(@"background: silent audio started");
+}
+
+static void WQStopSilentAudio(void)
+{
+    if (!gWQSilentEngine) return;
+    [gWQSilentPlayer stop];
+    [gWQSilentEngine stop];
+    gWQSilentEngine = nil;
+    gWQSilentPlayer = nil;
+    [AVAudioSession.sharedInstance setActive:NO withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation error:nil];
+    wq_log(@"background: silent audio stopped");
+}
+
 #pragma mark Cache watcher
 
 // The app rewrites wq-container-scan.plist when its App Data page rescans, and
@@ -2616,6 +2661,8 @@ static void WQAutostartStart(void)
     NSString *error = nil;
     if ([server start:&error]) {
         gWQAutostartServer = server;
+        WQStartSilentAudio();
+        UIApplication.sharedApplication.idleTimerDisabled = YES;
         WQRefreshStatusPill();
         wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
         WQNameContainersInBackground(entries);
@@ -2632,6 +2679,8 @@ static void WQAutostartStop(void)
     if (!gWQAutostartServer) return;
     [gWQAutostartServer stop];
     gWQAutostartServer = nil;
+    WQStopSilentAudio();
+    UIApplication.sharedApplication.idleTimerDisabled = NO;
     WQRefreshStatusPill();
 }
 
