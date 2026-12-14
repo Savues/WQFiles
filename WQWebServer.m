@@ -28,6 +28,7 @@ static void WQPostServerStateChanged(void)
 #import <AVFoundation/AVFoundation.h>
 #import <dlfcn.h>
 #import <zlib.h>
+#import <JavaScriptCore/JavaScriptCore.h>
 // CoreLocation is loaded at runtime (see below); linking it against an iOS 26
 // SDK adds _LocationEssentials, which iOS 18 does not have.
 #import "WQWebSupport.h"
@@ -196,6 +197,42 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
 
 @interface WQWebServer ()
 @property (nonatomic, copy) NSString *lastRequestPath;
+@end
+
+@protocol WQJSBridgeExport <JSExport>
+- (NSString *)listJSON:(NSString *)path;
+- (NSDictionary *)stat:(NSString *)path;
+- (NSString *)readText:(NSString *)path max:(NSNumber *)maxBytes;
+- (void)logMessage:(NSString *)message;
+@end
+
+@interface WQJSBridge : NSObject <WQJSBridgeExport>
+@end
+
+@implementation WQJSBridge
+- (NSString *)listJSON:(NSString *)path
+{
+    NSMutableArray *out = [NSMutableArray new];
+    for (NSDictionary *entry in wq_list_typed(path, NULL)) {
+        [out addObject:@{@"name": entry[@"name"] ?: @"", @"kind": entry[@"kind"] ?: @"file"}];
+    }
+    NSData *data = [NSJSONSerialization dataWithJSONObject:out options:0 error:NULL];
+    return data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"[]";
+}
+- (NSDictionary *)stat:(NSString *)path
+{
+    struct stat st;
+    if (!wq_stat(path, &st)) return nil;
+    return @{@"kind": S_ISDIR(st.st_mode) ? @"dir" : @"file",
+             @"size": @((unsigned long long)st.st_size),
+             @"mtime": @((long long)st.st_mtimespec.tv_sec)};
+}
+- (NSString *)readText:(NSString *)path max:(NSNumber *)maxBytes
+{
+    NSData *data = wq_read(path, maxBytes.unsignedIntegerValue ?: (1 << 20), NULL);
+    return data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : nil;
+}
+- (void)logMessage:(NSString *)message { wq_log(@"js: %@", message); }
 @end
 
 @implementation WQWebServer {
@@ -989,7 +1026,8 @@ static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger co
 "    GET /api/find?p=<key>&name=splash&depth=8  name search, no full tree\n"
 "    GET /api/find?p=<key>&match=^Ads?$&kind=dir  regex over names\n"
 "    POST /api/batch {\"paths\":[...],\"kind\":\"dir\",\"depth\":2}  many folders at once\n"
-"    GET /api/stats                     requests, per-endpoint counts, slowest call\n\n"
+"    GET /api/stats                     requests, per-endpoint counts, slowest call\n"
+"    GET /api/grep?p=&pattern=&ext=      content search, served by Documents/wq-api.js\n\n"
 "## Write (off by default)\n\n"
 "    PUT    /api/write?p=<path>      body = bytes, optional If-Match: <version> (409 on conflict)\n"
 "    POST   /api/mkdir?p=<path>\n"
@@ -1002,6 +1040,80 @@ static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger co
 "- Errors: {ok:false, error:<code>, message:<text>} with a matching HTTP status.\n"
 "- The service runs only while WQ Files is alive; keep-alive keeps it reachable in the background.\n",
     address ?: @"<device-ip>:8080", password ?: @"112233", (unsigned long)containers];
+}
+
+
+#pragma mark JS routes
+
+// A small plugin host: Documents/wq-api.js may register a handle(req) that
+// answers /api/* paths the native code does not know. Editing the file and
+// restarting the server is enough — no rebuild.
+static NSString *WQJSAPIPath(void)
+{
+    return [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject
+            stringByAppendingPathComponent:@"wq-api.js"];
+}
+
+static NSString *WQJSDefaultScript(void)
+{
+    return @"// wq-api.js — custom /api routes. Edit, then restart the server.\n"
+            "function handle(req) {\n"
+            "  var p = req.path, q = req.params || {};\n"
+            "  if (p !== \"/api/grep\") return null;\n"
+            "  var root = q.p || q.under;\n"
+            "  if (!root) return {status:400, type:\"application/json\", body:JSON.stringify({ok:false,error:\"p required\"})};\n"
+            "  var re; try { re = new RegExp(q.pattern || \"\", \"i\"); } catch (e) { return {status:400, type:\"application/json\", body:JSON.stringify({ok:false,error:String(e)})}; }\n"
+            "  var exts = (q.ext || \"json,js,plist,html,txt\").split(\",\");\n"
+            "  var maxHits = parseInt(q.max || \"200\", 10), depth = parseInt(q.depth || \"6\", 10), hits = [], scanned = 0;\n"
+            "  function walk(path, level) {\n"
+            "    if (level > depth || hits.length >= maxHits) return;\n"
+            "    var items = JSON.parse(wq.listJSON(path));\n"
+            "    for (var i = 0; i < items.length; i++) {\n"
+            "      var it = items[i], child = path + \"/\" + it.name;\n"
+            "      if (it.kind === \"dir\") { walk(child, level + 1); continue; }\n"
+            "      var ext = it.name.split(\".\").pop().toLowerCase();\n"
+            "      if (exts.indexOf(ext) < 0) continue;\n"
+            "      var st = wq.stat(child); if (!st || st.size > 524288) continue;\n"
+            "      scanned++;\n"
+            "      var text = wq.readText(child, 524288); if (!text) continue;\n"
+            "      var m = text.match(re);\n"
+            "      if (m) hits.push({path: child, match: m[0].slice(0, 120)});\n"
+            "      if (hits.length >= maxHits) return;\n"
+            "    }\n"
+            "  }\n"
+            "  walk(root, 0);\n"
+            "  return {status:200, type:\"application/json\", body:JSON.stringify({ok:true, scanned:scanned, count:hits.length, hits:hits})};\n"
+            "}\n";
+}
+
+static NSDictionary *WQJSDispatch(NSString *path, NSDictionary *params)
+{
+    NSString *scriptPath = WQJSAPIPath();
+    static NSString *cachedScript;
+    static NSDate *cachedDate;
+    NSDate *modified = [NSFileManager.defaultManager attributesOfItemAtPath:scriptPath error:NULL][NSFileModificationDate];
+    if (!cachedScript || ![modified isEqualToDate:cachedDate]) {
+        NSString *script = [NSString stringWithContentsOfFile:scriptPath encoding:NSUTF8StringEncoding error:NULL];
+        if (script.length && [script containsString:@"wq.list("]) {
+            script = WQJSDefaultScript();   // older default bridge API
+            [script writeToFile:scriptPath atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+        }
+        if (!script.length) {
+            [[WQJSDefaultScript() dataUsingEncoding:NSUTF8StringEncoding] writeToFile:scriptPath atomically:YES];
+            script = WQJSDefaultScript();
+        }
+        cachedScript = script;
+        cachedDate = modified ?: NSDate.date;
+    }
+    JSContext *context = [JSContext new];
+    context[@"wq"] = [WQJSBridge new];
+    [context evaluateScript:cachedScript];
+    JSValue *handle = context[@"handle"];
+    if (!handle.isObject) return nil;
+    JSValue *result = [handle callWithArguments:@[@{@"path": path, @"params": params}]];
+    if (!result.isObject) return nil;
+    NSDictionary *out = result.toDictionary;
+    return [out[@"body"] isKindOfClass:NSString.class] ? out : nil;
 }
 
 #pragma mark API
@@ -1059,7 +1171,8 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
              @"kind": S_ISDIR(st.st_mode) ? @"dir" : (S_ISLNK(st.st_mode) ? @"link" : @"file"),
              @"size": @((unsigned long long)st.st_size),
              @"mtime": @((long long)st.st_mtimespec.tv_sec),
-             @"version": [NSString stringWithFormat:@"%lld-%lld", (long long)st.st_mtimespec.tv_sec, (long long)st.st_size]};
+             @"version": [NSString stringWithFormat:@"%lld-%lld", (long long)st.st_mtimespec.tv_sec, (long long)st.st_size],
+             @"mode": @(st.st_mode & 07777)};
 }
 
 - (void)handleAPI:(NSString *)method fd:(int)fd target:(NSString *)target
@@ -1150,6 +1263,26 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         } else {
             send(200, @{@"ok": @YES, @"path": resolved, @"depth": @(depth), @"count": @(items.count), @"items": items});
         }
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/chmod"]) {
+        if (![self editingAllowed:headers]) { send(403, WQAPIError(@"forbidden", @"edits are off")); return; }
+        NSString *error = nil;
+        NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
+        if (!resolved) { send(404, WQAPIError(@"not_found", error)); return; }
+        NSString *modeText = WQAPIParam(target, @"mode") ?: @"0555";
+        unsigned int mode = 0;
+        sscanf(modeText.UTF8String, "%o", &mode);
+        if (mode > 07777) { send(400, WQAPIError(@"bad_mode", @"mode must be octal")); return; }
+        if (!wq_grant(resolved.stringByDeletingLastPathComponent) && !wq_grant(resolved)) {
+            send(403, WQAPIError(@"no_permission", @"no sandbox grant")); return;
+        }
+        if (chmod(resolved.fileSystemRepresentation, (mode_t)mode) != 0) {
+            send(500, WQAPIError(@"chmod_failed", [NSString stringWithUTF8String:strerror(errno)]));
+            return;
+        }
+        send(200, @{@"ok": @YES, @"path": resolved, @"mode": modeText});
         return;
     }
 
@@ -1498,6 +1631,32 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         return;
     }
 
+    {
+        NSMutableDictionary *params = [NSMutableDictionary new];
+        NSRange q = [target rangeOfString:@"?"];
+        if (q.location != NSNotFound) {
+            for (NSString *pair in [[target substringFromIndex:q.location + 1] componentsSeparatedByString:@"&"]) {
+                NSRange eq = [pair rangeOfString:@"="];
+                if (eq.location == NSNotFound) continue;
+                NSString *key = [pair substringToIndex:eq.location];
+                NSString *value = [[pair substringFromIndex:eq.location + 1] stringByRemovingPercentEncoding];
+                params[key] = value ?: @"";
+            }
+        }
+        NSString *rawP = params[@"p"] ?: params[@"under"];
+        if (rawP.length) {
+            NSString *resolved = [self apiPathFrom:rawP error:NULL];
+            if (resolved.length) params[@"p"] = resolved;
+        }
+        NSDictionary *js = WQJSDispatch(path, params);
+        if (js) {
+            NSInteger status = [js[@"status"] integerValue] ?: 200;
+            NSString *type = js[@"type"] ?: @"application/json";
+            NSData *body = [js[@"body"] dataUsingEncoding:NSUTF8StringEncoding];
+            [self respond:fd status:status type:type body:body head:NO extra:nil];
+            return;
+        }
+    }
     send(404, WQAPIError(@"no_route", path));
 }
 
@@ -2867,6 +3026,25 @@ NSTimeInterval wq_wifi_autostart_uptime(void)
     containers.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
     containers.textColor = UIColor.secondaryLabelColor;
     [stack addArrangedSubview:containers];
+
+    UISwitch *writes = [UISwitch new];
+    writes.on = !WQForceReadOnly() && [NSUserDefaults.standardUserDefaults boolForKey:@"WQShareAllowEdits"];
+    [writes addAction:[UIAction actionWithHandler:^(UIAction *action) {
+        BOOL on = ((UISwitch *)action.sender).isOn;
+        [NSUserDefaults.standardUserDefaults setBool:on forKey:@"WQShareAllowEdits"];
+        [NSUserDefaults.standardUserDefaults setBool:!on forKey:@"WQForceReadOnly"];
+        gWQAutostartServer.allowEdits = on;
+        WQPostServerStateChanged();
+    }] forControlEvents:UIControlEventValueChanged];
+    UILabel *writeLabel = [UILabel new];
+    writeLabel.text = WQLocalized(@"Allow writes (locking caches needs this)");
+    writeLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
+    writeLabel.numberOfLines = 0;
+    UIStackView *writeRow = [[UIStackView alloc] initWithArrangedSubviews:@[writeLabel, writes]];
+    writeRow.axis = UILayoutConstraintAxisHorizontal;
+    writeRow.alignment = UIStackViewAlignmentCenter;
+    writeRow.spacing = 8;
+    [stack addArrangedSubview:writeRow];
 
     UIButton *copy = [UIButton buttonWithType:UIButtonTypeSystem];
     [copy setTitle:WQLocalized(@"Copy address and password") forState:UIControlStateNormal];
