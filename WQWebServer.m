@@ -1044,6 +1044,7 @@ static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger co
 "## Read\n\n"
 "    GET /api/ls?p=<key>/Documents&format=text\n"
 "    GET /api/ls?p=<key>&depth=2&kind=dir          two levels, folders only\n"
+"    GET /api/ls?...&stat=0                        name/kind only: no stat, no token, fast\n"
 "    GET /api/stat?p=<key>/Library/Preferences/x.plist\n"
 "    GET /api/read?p=<key>/Documents/db.sqlite          (<= 64 MB, supports Range)\n"
 "    GET /file/<key>/Documents/file.mp4                 (streamed, any size)\n\n"
@@ -1066,7 +1067,8 @@ static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger co
 "- `version` from /api/stat is `<mtime>-<size>`; send it as If-Match when overwriting.\n"
 "- Paths are canonical `/private/var/...`; `/var/...` is accepted.\n"
 "- Errors: {ok:false, error:<code>, message:<text>} with a matching HTTP status.\n"
-"- The service runs only while WQ Files is alive; keep-alive keeps it reachable in the background.\n",
+"- The service runs only while WQ Files is alive; keep-alive keeps it reachable in the background.\n"
+"- Heavy scans: pass stat=0 and keep concurrency <= 4; stat on many paths in parallel can crash the app (docs/bug-concurrency-crash.md).\n",
     address ?: @"<device-ip>:8080", password ?: @"112233", (unsigned long)containers];
 }
 
