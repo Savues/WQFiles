@@ -1010,6 +1010,44 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         return;
     }
 
+    if ([path isEqualToString:@"/api/walk"]) {
+        NSString *raw = WQAPIParam(target, @"p");
+        NSString *error = nil;
+        NSString *root = [self apiPathFrom:raw error:&error];
+        if (!root) { send(404, WQAPIError(@"not_found", error)); return; }
+        NSInteger depth = MAX(0, MIN(12, [WQAPIParam(target, @"depth") integerValue] ?: 3));
+        NSInteger limit = MAX(1, MIN(200000, [WQAPIParam(target, @"max") integerValue] ?: 20000));
+        BOOL filesOnly = [WQAPIParam(target, @"files") isEqualToString:@"1"];
+        NSMutableArray *items = [NSMutableArray new];
+        NSMutableArray *queue = [NSMutableArray arrayWithObject:@[root, @0]];
+        NSUInteger head = 0;
+        BOOL truncated = NO;
+        while (head < queue.count) {
+            @autoreleasepool {
+                NSArray *item = queue[head++];
+                NSString *dir = item[0];
+                NSInteger level = [item[1] integerValue];
+                NSString *listError = nil;
+                NSArray<NSString *> *names = wq_list(dir, &listError);
+                for (NSString *name in names) {
+                    if (items.count >= (NSUInteger)limit) { truncated = YES; break; }
+                    if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
+                    NSString *child = [dir stringByAppendingPathComponent:name];
+                    NSDictionary *info = [self apiInfoFor:child];
+                    if (!info) continue;
+                    BOOL isDir = [info[@"kind"] isEqualToString:@"dir"];
+                    if (!filesOnly || !isDir) {
+                        [items addObject:@{@"path": child, @"kind": info[@"kind"], @"size": info[@"size"], @"mtime": info[@"mtime"]}];
+                    }
+                    if (isDir && level < depth) [queue addObject:@[child, @(level + 1)]];
+                }
+            }
+        }
+        send(200, @{@"ok": @YES, @"root": root, @"depth": @(depth), @"count": @(items.count),
+                    @"truncated": @(truncated), @"items": items});
+        return;
+    }
+
     if ([path isEqualToString:@"/api/read"]) {
         NSString *error = nil;
         NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
