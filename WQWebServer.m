@@ -2454,13 +2454,18 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
 
 #pragma mark Status pill
 
-// A small always-visible indicator on the app's window: whether the autostart
-// server is up, on which port. Tap for the address and the container count.
+// A glass capsule in the top-left corner: a state dot, the address the server
+// is reachable at and the credentials. Tapping expands a card with a QR code
+// and copy button; it collapses on its own.
 @interface WQStatusPillTap : NSObject
 - (void)wqStatusTapped:(UITapGestureRecognizer *)gesture;
 @end
+
 static UIView *gWQStatusPill;
-static UILabel *gWQStatusLabel;
+static UILabel *gWQAddressLabel;
+static UILabel *gWQCredentialLabel;
+static UIView *gWQStatusDot;
+static UIView *gWQStatusCard;
 
 static UIWindow *WQFrontWindow(void)
 {
@@ -2473,13 +2478,142 @@ static UIWindow *WQFrontWindow(void)
     return nil;
 }
 
-static NSString *WQServerStatusText(void)
+static NSString *WQServerAddress(void)
 {
-    if (!gWQAutostartServer.running) return @"Wi-Fi 未启动";
-    NSString *address = gWQAutostartServer.address ?: @"";
-    NSRange colon = [address rangeOfString:@":" options:NSBackwardsSearch];
-    NSString *port = colon.location == NSNotFound ? @"" : [address substringFromIndex:colon.location + 1];
-    return [NSString stringWithFormat:@"Wi-Fi · %@ · %@", port, gWQAutostartServer.password ?: @""];
+    return gWQAutostartServer.running ? (gWQAutostartServer.address ?: @"") : @"";
+}
+
+static UIImage *WQStatusQRCode(NSString *text, CGFloat size)
+{
+    NSData *data = [text dataUsingEncoding:NSUTF8StringEncoding];
+    CIFilter *filter = [CIFilter filterWithName:@"CIQRCodeGenerator"];
+    if (!filter || !data) return nil;
+    [filter setValue:data forKey:@"inputMessage"];
+    [filter setValue:@"M" forKey:@"inputCorrectionLevel"];
+    CIImage *output = filter.outputImage;
+    if (!output) return nil;
+    CGFloat scale = size / output.extent.size.width;
+    CIImage *scaled = [output imageByApplyingTransform:CGAffineTransformMakeScale(scale, scale)];
+    static CIContext *context;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ context = [CIContext contextWithOptions:nil]; });
+    CGImageRef cg = [context createCGImage:scaled fromRect:scaled.extent];
+    UIImage *image = cg ? [UIImage imageWithCGImage:cg] : nil;
+    if (cg) CGImageRelease(cg);
+    return image;
+}
+
+static void WQHideStatusCard(void)
+{
+    if (!gWQStatusCard) return;
+    UIView *card = gWQStatusCard;
+    gWQStatusCard = nil;
+    [UIView animateWithDuration:0.18 animations:^{
+        card.alpha = 0;
+        card.transform = CGAffineTransformMakeScale(0.96, 0.96);
+    } completion:^(BOOL finished) { [card removeFromSuperview]; }];
+}
+
+static void WQShowStatusCard(void)
+{
+    if (gWQStatusCard) { WQHideStatusCard(); return; }
+    UIWindow *window = WQFrontWindow();
+    if (!window) return;
+    NSString *address = WQServerAddress();
+    NSString *url = address.length ? [@"http://" stringByAppendingString:address] : @"";
+    NSString *credentials = [NSString stringWithFormat:@"wq · %@", gWQAutostartServer.password ?: @""];
+
+    UIView *card = [UIView new];
+    card.translatesAutoresizingMaskIntoConstraints = NO;
+    card.alpha = 0;
+    card.transform = CGAffineTransformMakeScale(0.96, 0.96);
+    card.layer.cornerRadius = 20;
+    card.layer.cornerCurve = kCACornerCurveContinuous;
+    card.layer.borderWidth = 0.5;
+    card.layer.borderColor = [UIColor colorWithWhite:1 alpha:0.18].CGColor;
+    card.clipsToBounds = YES;
+    UIVisualEffectView *blur = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThickMaterial]];
+    blur.translatesAutoresizingMaskIntoConstraints = NO;
+    [card addSubview:blur];
+    [NSLayoutConstraint activateConstraints:@[
+        [blur.leadingAnchor constraintEqualToAnchor:card.leadingAnchor],
+        [blur.trailingAnchor constraintEqualToAnchor:card.trailingAnchor],
+        [blur.topAnchor constraintEqualToAnchor:card.topAnchor],
+        [blur.bottomAnchor constraintEqualToAnchor:card.bottomAnchor],
+    ]];
+    UIStackView *stack = [UIStackView new];
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    stack.axis = UILayoutConstraintAxisVertical;
+    stack.spacing = 8;
+    stack.alignment = UIStackViewAlignmentLeading;
+    [blur.contentView addSubview:stack];
+
+    UILabel *title = [UILabel new];
+    title.text = WQLocalized(@"Wi-Fi server");
+    title.font = [UIFont systemFontOfSize:11 weight:UIFontWeightSemibold];
+    title.textColor = UIColor.secondaryLabelColor;
+    [stack addArrangedSubview:title];
+
+    UIImage *qr = WQStatusQRCode(url, 132);
+    if (qr) {
+        UIImageView *qrView = [[UIImageView alloc] initWithImage:qr];
+        qrView.translatesAutoresizingMaskIntoConstraints = NO;
+        qrView.layer.cornerRadius = 8;
+        qrView.backgroundColor = UIColor.whiteColor;
+        qrView.contentMode = UIViewContentModeScaleAspectFit;
+        [NSLayoutConstraint activateConstraints:@[
+            [qrView.widthAnchor constraintEqualToConstant:132],
+            [qrView.heightAnchor constraintEqualToConstant:132],
+        ]];
+        [stack addArrangedSubview:qrView];
+    }
+
+    UILabel *addressLabel = [UILabel new];
+    addressLabel.text = address.length ? address : WQLocalized(@"Not running");
+    addressLabel.font = [UIFont monospacedSystemFontOfSize:13 weight:UIFontWeightSemibold];
+    addressLabel.textColor = UIColor.labelColor;
+    [stack addArrangedSubview:addressLabel];
+
+    UILabel *credentialLabel = [UILabel new];
+    credentialLabel.text = credentials;
+    credentialLabel.font = [UIFont monospacedSystemFontOfSize:11 weight:UIFontWeightRegular];
+    credentialLabel.textColor = UIColor.secondaryLabelColor;
+    [stack addArrangedSubview:credentialLabel];
+
+    UIButton *copy = [UIButton buttonWithType:UIButtonTypeSystem];
+    [copy setTitle:WQLocalized(@"Copy address and password") forState:UIControlStateNormal];
+    copy.titleLabel.font = [UIFont systemFontOfSize:12 weight:UIFontWeightMedium];
+    [copy addAction:[UIAction actionWithHandler:^(UIAction *action) {
+        (void)action;
+        UIPasteboard.generalPasteboard.string = [NSString stringWithFormat:@"%@ %@", url, credentials];
+        UINotificationFeedbackGenerator *feedback = [UINotificationFeedbackGenerator new];
+        [feedback notificationOccurred:UINotificationFeedbackTypeSuccess];
+    }] forControlEvents:UIControlEventTouchUpInside];
+    [stack addArrangedSubview:copy];
+
+    UILabel *count = [UILabel new];
+    count.text = [NSString stringWithFormat:WQLocalized(@"%lu containers"), (unsigned long)gWQAutostartServer.entryCount];
+    count.font = [UIFont systemFontOfSize:11];
+    count.textColor = UIColor.tertiaryLabelColor;
+    [stack addArrangedSubview:count];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.leadingAnchor constraintEqualToAnchor:blur.contentView.leadingAnchor constant:16],
+        [stack.trailingAnchor constraintEqualToAnchor:blur.contentView.trailingAnchor constant:-16],
+        [stack.topAnchor constraintEqualToAnchor:blur.contentView.topAnchor constant:14],
+        [stack.bottomAnchor constraintEqualToAnchor:blur.contentView.bottomAnchor constant:-14],
+        [card.leadingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.leadingAnchor constant:10],
+        [card.topAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.topAnchor constant:6],
+    ]];
+    [window addSubview:card];
+    gWQStatusCard = card;
+    [UIView animateWithDuration:0.22 delay:0 usingSpringWithDamping:0.85 initialSpringVelocity:0.4 options:0 animations:^{
+        card.alpha = 1;
+        card.transform = CGAffineTransformIdentity;
+    } completion:nil];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 8 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        WQHideStatusCard();
+    });
 }
 
 static void WQRefreshStatusPill(void)
@@ -2487,6 +2621,7 @@ static void WQRefreshStatusPill(void)
     dispatch_async(dispatch_get_main_queue(), ^{
         if (!wq_wifi_autostart_enabled()) {
             gWQStatusPill.hidden = YES;
+            WQHideStatusCard();
             return;
         }
         UIWindow *window = WQFrontWindow();
@@ -2494,38 +2629,84 @@ static void WQRefreshStatusPill(void)
         if (!gWQStatusPill) {
             UIView *pill = [UIView new];
             pill.translatesAutoresizingMaskIntoConstraints = NO;
-            pill.backgroundColor = [UIColor colorWithWhite:0 alpha:0.55];
-            pill.layer.cornerRadius = 13;
+            pill.layer.cornerRadius = 16;
             pill.layer.cornerCurve = kCACornerCurveContinuous;
-            pill.userInteractionEnabled = YES;
-            UILabel *label = [UILabel new];
-            label.translatesAutoresizingMaskIntoConstraints = NO;
-            label.font = [UIFont monospacedSystemFontOfSize:11 weight:UIFontWeightSemibold];
-            label.textColor = UIColor.whiteColor;
-            [pill addSubview:label];
+            pill.layer.borderWidth = 0.5;
+            pill.layer.borderColor = [UIColor colorWithWhite:1 alpha:0.16].CGColor;
+            pill.clipsToBounds = YES;
+            UIVisualEffectView *blur = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial]];
+            blur.translatesAutoresizingMaskIntoConstraints = NO;
+            [pill addSubview:blur];
             [NSLayoutConstraint activateConstraints:@[
-                [label.leadingAnchor constraintEqualToAnchor:pill.leadingAnchor constant:9],
-                [label.trailingAnchor constraintEqualToAnchor:pill.trailingAnchor constant:-9],
-                [label.topAnchor constraintEqualToAnchor:pill.topAnchor constant:5],
-                [label.bottomAnchor constraintEqualToAnchor:pill.bottomAnchor constant:-5],
+                [blur.leadingAnchor constraintEqualToAnchor:pill.leadingAnchor],
+                [blur.trailingAnchor constraintEqualToAnchor:pill.trailingAnchor],
+                [blur.topAnchor constraintEqualToAnchor:pill.topAnchor],
+                [blur.bottomAnchor constraintEqualToAnchor:pill.bottomAnchor],
             ]];
-            static WQStatusPillTap *helper;
-            static dispatch_once_t onceToken;
-            dispatch_once(&onceToken, ^{ helper = [WQStatusPillTap new]; });
-            [pill addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:helper action:@selector(wqStatusTapped:)]];
+            UIView *dot = [UIView new];
+            dot.translatesAutoresizingMaskIntoConstraints = NO;
+            dot.layer.cornerRadius = 4;
+            [NSLayoutConstraint activateConstraints:@[
+                [dot.widthAnchor constraintEqualToConstant:8],
+                [dot.heightAnchor constraintEqualToConstant:8],
+            ]];
+            UILabel *address = [UILabel new];
+            address.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightSemibold];
+            UILabel *credentials = [UILabel new];
+            credentials.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightRegular];
+            credentials.textColor = UIColor.secondaryLabelColor;
+            UIStackView *lines = [[UIStackView alloc] initWithArrangedSubviews:@[address, credentials]];
+            lines.axis = UILayoutConstraintAxisVertical;
+            lines.spacing = 0;
+            UIStackView *row = [[UIStackView alloc] initWithArrangedSubviews:@[dot, lines]];
+            row.translatesAutoresizingMaskIntoConstraints = NO;
+            row.axis = UILayoutConstraintAxisHorizontal;
+            row.alignment = UIStackViewAlignmentCenter;
+            row.spacing = 7;
+            [blur.contentView addSubview:row];
+            [NSLayoutConstraint activateConstraints:@[
+                [row.leadingAnchor constraintEqualToAnchor:blur.contentView.leadingAnchor constant:10],
+                [row.trailingAnchor constraintEqualToAnchor:blur.contentView.trailingAnchor constant:-10],
+                [row.topAnchor constraintEqualToAnchor:blur.contentView.topAnchor constant:6],
+                [row.bottomAnchor constraintEqualToAnchor:blur.contentView.bottomAnchor constant:-6],
+            ]];
+            static WQStatusPillTap *tapHelper;
+            static dispatch_once_t tapOnce;
+            dispatch_once(&tapOnce, ^{ tapHelper = [WQStatusPillTap new]; });
+            [pill addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:tapHelper action:@selector(wqStatusTapped:)]];
             [window addSubview:pill];
             [NSLayoutConstraint activateConstraints:@[
                 [pill.leadingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.leadingAnchor constant:10],
                 [pill.topAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.topAnchor constant:6],
             ]];
             gWQStatusPill = pill;
-            gWQStatusLabel = label;
+            gWQStatusDot = dot;
+            gWQAddressLabel = address;
+            gWQCredentialLabel = credentials;
         }
         gWQStatusPill.hidden = NO;
         BOOL up = gWQAutostartServer.running;
-        gWQStatusLabel.text = WQServerStatusText();
-        gWQStatusPill.backgroundColor = up ? [UIColor colorWithRed:0.05 green:0.55 blue:0.25 alpha:0.85]
-                                           : [UIColor colorWithWhite:0 alpha:0.45];
+        NSString *address = WQServerAddress();
+        gWQAddressLabel.text = address.length ? address : WQLocalized(@"Not running");
+        gWQCredentialLabel.text = up ? [NSString stringWithFormat:@"wq · %@", gWQAutostartServer.password ?: @""] : @"";
+        UIColor *colour = up ? [UIColor colorWithRed:0.20 green:0.78 blue:0.45 alpha:1.0]
+                             : [UIColor colorWithWhite:0.6 alpha:1.0];
+        gWQStatusDot.backgroundColor = colour;
+        gWQStatusDot.layer.shadowColor = colour.CGColor;
+        gWQStatusDot.layer.shadowRadius = 4;
+        gWQStatusDot.layer.shadowOpacity = up ? 0.9 : 0;
+        gWQStatusDot.layer.shadowOffset = CGSizeZero;
+        if (up && !gWQStatusDot.layer.animationKeys.count) {
+            CABasicAnimation *pulse = [CABasicAnimation animationWithKeyPath:@"opacity"];
+            pulse.fromValue = @1.0;
+            pulse.toValue = @0.55;
+            pulse.duration = 1.6;
+            pulse.autoreverses = YES;
+            pulse.repeatCount = HUGE_VALF;
+            [gWQStatusDot.layer addAnimation:pulse forKey:@"pulse"];
+        } else if (!up) {
+            [gWQStatusDot.layer removeAllAnimations];
+        }
     });
 }
 
@@ -2533,26 +2714,7 @@ static void WQRefreshStatusPill(void)
 - (void)wqStatusTapped:(UITapGestureRecognizer *)gesture
 {
     (void)gesture;
-    UIViewController *top = nil;
-    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
-        if (![scene isKindOfClass:UIWindowScene.class]) continue;
-        for (UIWindow *w in ((UIWindowScene *)scene).windows) {
-            if (!w.isKeyWindow) continue;
-            UIViewController *root = w.rootViewController;
-            while (root.presentedViewController) root = root.presentedViewController;
-            top = root;
-        }
-    }
-    if (!top) return;
-    NSString *title = gWQAutostartServer.running ? @"Wi-Fi 服务运行中" : @"Wi-Fi 服务未运行";
-    NSString *message = gWQAutostartServer.running
-        ? [NSString stringWithFormat:@"%@\n容器 %lu 个\n用户 wq，密码 %@",
-           gWQAutostartServer.address ?: @"", (unsigned long)gWQAutostartServer.entryCount, gWQAutostartServer.password ?: @""]
-        : @"Start at Launch 已开，但服务未起来（可能没连 Wi-Fi）。";
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:title message:message
-                                                            preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"好" style:UIAlertActionStyleCancel handler:nil]];
-    [top presentViewController:alert animated:YES completion:nil];
+    WQShowStatusCard();
 }
 @end
 
