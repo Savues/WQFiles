@@ -6443,6 +6443,18 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
 @interface WQPrismVaultViewController : UITableViewController
 @end
 
+@interface WQServiceTapGuard : NSObject <UIGestureRecognizerDelegate>
+@property (nonatomic, weak) UIView *excluded;
+@end
+@implementation WQServiceTapGuard
+- (BOOL)gestureRecognizer:(UIGestureRecognizer *)gesture shouldReceiveTouch:(UITouch *)touch
+{
+    (void)gesture;
+    if (!self.excluded) return YES;
+    return ![touch.view isDescendantOfView:self.excluded];
+}
+@end
+
 @implementation WQPrismHomeViewController {
     NSArray<NSArray<NSString *> *> *_locations;
     UIScrollView *_scroll;
@@ -6468,6 +6480,7 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     UIView *_serviceDot;
     UILabel *_serviceLabel;
     UILabel *_serviceCount;
+    UISwitch *_serviceSwitch;
     UIButton *_quickButton;
     NSString *_appGroupName;
     BOOL _checkingAccess;
@@ -6611,12 +6624,13 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
 {
     UIControl *row = [UIControl new];
     row.translatesAutoresizingMaskIntoConstraints = NO;
-    row.layer.cornerRadius = 10;
+    row.layer.cornerRadius = 11;
     row.layer.cornerCurve = kCACornerCurveContinuous;
     row.backgroundColor = [UIColor colorWithWhite:0.5 alpha:0.08];
 
     UIView *dot = [UIView new];
     dot.translatesAutoresizingMaskIntoConstraints = NO;
+    dot.userInteractionEnabled = NO;
     dot.layer.cornerRadius = 3.5;
     [NSLayoutConstraint activateConstraints:@[
         [dot.widthAnchor constraintEqualToConstant:7],
@@ -6630,34 +6644,49 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     UILabel *count = [UILabel new];
     count.font = [UIFont systemFontOfSize:10.5 weight:UIFontWeightRegular];
     count.textColor = UIColor.tertiaryLabelColor;
-    UIImageView *chevron = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"chevron.right"]];
-    chevron.tintColor = UIColor.tertiaryLabelColor;
-    chevron.contentMode = UIViewContentModeScaleAspectFit;
-    [chevron setContentHuggingPriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    [count setContentCompressionResistancePriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+    UIView *spacer = [UIView new];
+    spacer.userInteractionEnabled = NO;
+    [spacer setContentHuggingPriority:UILayoutPriorityDefaultLow forAxis:UILayoutConstraintAxisHorizontal];
+    UISwitch *toggle = [UISwitch new];
+    toggle.onTintColor = UIColor.systemGreenColor;
+    toggle.transform = CGAffineTransformMakeScale(0.8, 0.8);
+    [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
+        wq_wifi_autostart_set_enabled(((UISwitch *)action.sender).isOn);
+    }] forControlEvents:UIControlEventValueChanged];
 
-    UIStackView *inner = [[UIStackView alloc] initWithArrangedSubviews:@[dot, label, count, chevron]];
+    UIStackView *inner = [[UIStackView alloc] initWithArrangedSubviews:@[dot, label, count, spacer, toggle]];
     inner.translatesAutoresizingMaskIntoConstraints = NO;
     inner.axis = UILayoutConstraintAxisHorizontal;
     inner.alignment = UIStackViewAlignmentCenter;
     inner.spacing = 6;
     [row addSubview:inner];
     [NSLayoutConstraint activateConstraints:@[
-        [inner.leadingAnchor constraintEqualToAnchor:row.leadingAnchor constant:9],
-        [inner.trailingAnchor constraintEqualToAnchor:row.trailingAnchor constant:-9],
-        [inner.topAnchor constraintEqualToAnchor:row.topAnchor constant:6],
-        [inner.bottomAnchor constraintEqualToAnchor:row.bottomAnchor constant:-6],
+        [inner.leadingAnchor constraintEqualToAnchor:row.leadingAnchor constant:10],
+        [inner.trailingAnchor constraintEqualToAnchor:row.trailingAnchor constant:-8],
+        [inner.topAnchor constraintEqualToAnchor:row.topAnchor constant:5],
+        [inner.bottomAnchor constraintEqualToAnchor:row.bottomAnchor constant:-5],
+        [row.heightAnchor constraintGreaterThanOrEqualToConstant:40],
     ]];
-    __weak typeof(self) weakSelf = self;
-    [row addAction:[UIAction actionWithHandler:^(UIAction *action) {
-        (void)action;
-        wq_present_server_sheet(weakSelf);
-    }] forControlEvents:UIControlEventTouchUpInside];
+    WQServiceTapGuard *guard = [WQServiceTapGuard new];
+    guard.excluded = toggle;
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(openServerSheet)];
+    tap.delegate = guard;
+    tap.cancelsTouchesInView = NO;
+    [row addGestureRecognizer:tap];
+    objc_setAssociatedObject(row, "wq.service.tap", guard, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     row.accessibilityTraits = UIAccessibilityTraitButton;
     _serviceRow = row;
     _serviceDot = dot;
     _serviceLabel = label;
     _serviceCount = count;
+    _serviceSwitch = toggle;
     return row;
+}
+
+- (void)openServerSheet
+{
+    wq_present_server_sheet(self);
 }
 
 - (void)buildHero
@@ -6730,10 +6759,12 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
     buttons.spacing = 8;
     buttons.alignment = UIStackViewAlignmentCenter;
 
-    UIStackView *text = [[UIStackView alloc] initWithArrangedSubviews:@[_statusPill, title, _heroSubtitle, [self buildServiceRow], buttons]];
+    UIControl *serviceRow = [self buildServiceRow];
+    UIStackView *text = [[UIStackView alloc] initWithArrangedSubviews:@[_statusPill, title, _heroSubtitle, serviceRow, buttons]];
     text.axis = UILayoutConstraintAxisVertical;
     text.alignment = UIStackViewAlignmentLeading;
     text.spacing = 8;
+    [serviceRow.widthAnchor constraintEqualToAnchor:text.widthAnchor].active = YES;
 
     WQPrismIconTile *shield = [[WQPrismIconTile alloc] initWithSymbol:@"checkmark.shield.fill" tone:@"mint" size:58];
     [shield setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
@@ -7533,8 +7564,9 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
         : WQLocalizedNullable(@"Service stopped · Tap to start");
     _serviceLabel.textColor = serviceUp ? UIColor.labelColor : UIColor.secondaryLabelColor;
     _serviceCount.text = serviceUp
-        ? [NSString stringWithFormat:@"· %lu", (unsigned long)wq_wifi_autostart_entry_count()]
+        ? [NSString stringWithFormat:WQLocalizedNullable(@"· %lu containers"), (unsigned long)wq_wifi_autostart_entry_count()]
         : @"";
+    _serviceSwitch.on = serviceUp;
     _serviceRow.accessibilityLabel = [NSString stringWithFormat:@"%@ %@",
         _serviceLabel.text ?: @"", serviceUp ? WQLocalizedNullable(@"Service running") : @""];
     _quickButton.enabled = !_checkingAccess;

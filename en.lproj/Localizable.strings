@@ -1358,3 +1358,5 @@
 "Copy address and password" = "Copy address and password";
 "Running for %@ · %lu requests" = "Running for %@ · %lu requests";
 "Service is not running." = "Service is not running.";
+
+"· %lu containers" = "· %lu containers";

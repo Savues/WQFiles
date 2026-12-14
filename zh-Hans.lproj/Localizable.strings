@@ -1358,3 +1358,5 @@
 "Copy address and password" = "复制地址和密码";
 "Running for %@ · %lu requests" = "已运行 %@ · %lu 次请求";
 "Service is not running." = "服务未运行。";
+
+"· %lu containers" = "· %lu 个容器";
