@@ -2548,7 +2548,10 @@ static NSDictionary *_Nullable WQAutostartLoadSnapshot(void)
 
 BOOL wq_wifi_autostart_enabled(void)
 {
-    return [NSUserDefaults.standardUserDefaults boolForKey:kWQAutostartPref];
+    // This fork exists to serve the device over the LAN, so the switch starts
+    // on. Turning it off once is remembered.
+    NSNumber *stored = [NSUserDefaults.standardUserDefaults objectForKey:kWQAutostartPref];
+    return stored == nil ? YES : stored.boolValue;
 }
 
 NSString *_Nullable wq_wifi_autostart_address(void)
