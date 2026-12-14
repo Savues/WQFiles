@@ -140,7 +140,7 @@ void wq_edit_sharing_password(UIViewController *host, void (^done)(void))
 }
 
 static const NSUInteger kWQWebMaxHeader = 16384;
-static const NSUInteger kWQWebMaxConnections = 12;
+static const NSUInteger kWQWebMaxConnections = 1;   // one request at a time: the sandbox-token path is not reentrant
 static const CFTimeInterval kWQWebHeaderSeconds = 20;
 static const size_t kWQWebChunk = 256 * 1024;
 
@@ -390,7 +390,7 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         struct timeval timeout = {.tv_sec = 30};
         setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof timeout);
         setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof timeout);
-        if (dispatch_semaphore_wait(_slots, DISPATCH_TIME_NOW) != 0) {   // too many at once
+        if (dispatch_semaphore_wait(_slots, dispatch_time(DISPATCH_TIME_NOW, 60LL * NSEC_PER_SEC)) != 0) {   // queue up instead of failing
             static const char busy[] = "HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
             WQWebSend(client, busy, sizeof busy - 1);
             close(client);
