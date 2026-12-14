@@ -626,6 +626,7 @@ static NSString *WQMediaRoot(void);
 static NSString *WQLibraryRoot(void);
 static BOOL WQRootReachable(NSString *path);
 static NSDictionary<NSString *, NSNumber *> *WQRootCapabilities(void);
+static BOOL WQForceReadOnly(void);
 
 // Every editing request must carry "X-WQ-Edit: 1". A cross-site HTML form
 // cannot set a custom header, so another page in the browser cannot drive these
