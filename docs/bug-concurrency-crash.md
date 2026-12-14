@@ -41,3 +41,29 @@
 ## 临时规避
 
 - 服务端连接上限从 12 降到 4，客户端并发 ≤4；可显著降低（不消除）崩溃概率
+
+## 2026-12-15 更新：根因定位与规避
+
+### 决定性实验
+
+| 配置 | 8×600 | 结论 |
+|---|---|---|
+| `route=2` + `nogrant=1`（stat 不触发授权） | ✅ 通过 | 崩溃路径 = `wq_stat` 被拒 → `wq_grant` |
+| `route=2` + `nogrant=0` | ❌ 第 87 次崩 | 同上，且与 hotd0g 无关 |
+| `ls … &stat=0`（遍历完全不 stat） | ✅ 8×600、12×600 通过 | 规避有效 |
+
+### 结论
+
+崩溃位于 **`wq_stat` 的 grant 回退路径**（worse_query 的 `container_query_*` / `sandbox_extension_consume`），
+在持续高并发下破坏内存。与 hotd0g、JS、JSON、grant 淘汰均无关。
+
+### 已采用的规避
+
+- `/api/ls?depth>1&stat=0`：遍历只返回 name/kind/path，不 stat，不触发 grant
+  - 8 并发 ×600、12 并发 ×600 均通过，且更快
+- 默认仍返回完整信息（兼容），只有显式 `stat=0` 才裁剪
+- `walk` / `find` 仍会 stat，重负载扫描建议控制并发 ≤4
+
+### 未解决
+
+`wq_stat → wq_grant` 本身的内存问题未修复；所有需要大量 stat 的功能仍受影响。
