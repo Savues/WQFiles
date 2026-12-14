@@ -38,3 +38,19 @@ LCCertificateTeamId
 - [ ] **默认允许写入**：服务启动时 `WQShareAllowEdits = YES`、`WQForceReadOnly = NO`（用户要求；当前需在 sheet 里手动打开）。
 - [ ] **过滤失效容器**：`/api/containers` 里存在 404 的旧容器（同 App 两个应用数据容器，一个不可访问）。列出时探测一次，失败的标记 `reachable:false` 或直接隐藏。
 - [ ] 小红书 4 个 `splash_ad_*` 广告模板（`bizName=advert`）待用户确认后锁定。
+
+## LC 原地更新：结论（2026-12-14）
+
+**不可行**：直接替换 `Documents/Applications/<bundle>.app` 后，即使走 LC 自带的「Sign / 强制签名」（`patchExecAndSignIfNeed`），启动仍报「已使用最新的证书签名此 App，但其签名仍然无效」。
+
+已试：
+1. 保留 `LCAppInfo.plist` 原样替换 → 失败
+2. 用 LC 的 p12（App Group 里的 `LCCertificateData`）在 Linux 用 zsign 重签 → zsign 需要 provisioning profile，LC 的 App 没有
+3. LC 自己的签名动作 → 仍失败
+
+结论：LC 对 guest app 的签名/校验有额外约束（可能与安装时的 patch、CMS、LCAppInfo 绑定），必须走它自己的安装流程。
+
+**可行的自动化方向**：
+- fork LiveContainer，在它的安装代码上暴露「从 URL/IPA 更新」入口（复用 `installAppFromIPA` + 签名）
+- 或继续用 LC 的导入 UI（手动一步）
+- 或换 SideStore/AltStore 的更新机制
