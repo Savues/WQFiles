@@ -200,7 +200,7 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         atomic_init(&_stopped, false);
         _publishLock = [NSLock new];
         _user = @"wq";
-        _password = wq_sharing_password() ?: [WQWebServer randomPassword];
+        _password = wq_sharing_password() ?: @"112233";   // fixed default for this fork
         _slots = dispatch_semaphore_create(kWQWebMaxConnections);
         NSString *pair = [NSString stringWithFormat:@"%@:%@", _user, _password];
         _expectedAuth = [pair dataUsingEncoding:NSUTF8StringEncoding];
@@ -2410,7 +2410,7 @@ static NSString *WQServerStatusText(void)
     NSString *address = gWQAutostartServer.address ?: @"";
     NSRange colon = [address rangeOfString:@":" options:NSBackwardsSearch];
     NSString *port = colon.location == NSNotFound ? @"" : [address substringFromIndex:colon.location + 1];
-    return [NSString stringWithFormat:@"Wi-Fi · %@", port];
+    return [NSString stringWithFormat:@"Wi-Fi · %@ · %@", port, gWQAutostartServer.password ?: @""];
 }
 
 static void WQRefreshStatusPill(void)
@@ -2477,8 +2477,8 @@ static void WQRefreshStatusPill(void)
     if (!top) return;
     NSString *title = gWQAutostartServer.running ? @"Wi-Fi 服务运行中" : @"Wi-Fi 服务未运行";
     NSString *message = gWQAutostartServer.running
-        ? [NSString stringWithFormat:@"%@\n容器 %lu 个\n用户 wq，密码见 Settings → Sharing Password",
-           gWQAutostartServer.address ?: @"", (unsigned long)gWQAutostartServer.entryCount]
+        ? [NSString stringWithFormat:@"%@\n容器 %lu 个\n用户 wq，密码 %@",
+           gWQAutostartServer.address ?: @"", (unsigned long)gWQAutostartServer.entryCount, gWQAutostartServer.password ?: @""]
         : @"Start at Launch 已开，但服务未起来（可能没连 Wi-Fi）。";
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:title message:message
                                                             preferredStyle:UIAlertControllerStyleAlert];
