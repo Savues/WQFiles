@@ -32,3 +32,9 @@ LCCertificateTeamId
 4. 启动验证；失败则用备份回滚
 
 前提：重签必须使用 LC 当前那本证书，Team ID 一致。
+
+## 下一轮（2026-12-14 锁定实测后）
+
+- [ ] **默认允许写入**：服务启动时 `WQShareAllowEdits = YES`、`WQForceReadOnly = NO`（用户要求；当前需在 sheet 里手动打开）。
+- [ ] **过滤失效容器**：`/api/containers` 里存在 404 的旧容器（同 App 两个应用数据容器，一个不可访问）。列出时探测一次，失败的标记 `reachable:false` 或直接隐藏。
+- [ ] 小红书 4 个 `splash_ad_*` 广告模板（`bizName=advert`）待用户确认后锁定。
