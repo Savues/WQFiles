@@ -398,9 +398,21 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     BOOL isHead = [method isEqualToString:@"HEAD"];
     if (![self authorized:headers[@"authorization"]]) {
         if (headers[@"authorization"]) usleep(800000);   // slows down guessing
+        if ([target hasPrefix:@"/api"] || [target isEqualToString:@"/llms.txt"]) {
+            NSDictionary *body = @{@"ok": @NO, @"error": @"unauthorized",
+                                   @"help": @"/api/help",
+                                   @"message": @"Basic auth: user wq, password from the app"};
+            NSData *data = [NSJSONSerialization dataWithJSONObject:body options:0 error:nil];
+            [self respond:fd status:401 type:@"application/json; charset=utf-8" body:data head:isHead
+                    extra:@{@"WWW-Authenticate": @"Basic realm=\"WQ Files\", charset=\"UTF-8\"",
+                            @"Link": @"</api/help>; rel=\"help\"",
+                            @"X-WQ-Help": @"/api/help"}];
+            return;
+        }
         [self respond:fd status:401 type:@"text/plain; charset=utf-8"
                  body:[WQLocalized(@"WQ Files: password required.") dataUsingEncoding:NSUTF8StringEncoding]
-                 head:isHead extra:@{@"WWW-Authenticate": @"Basic realm=\"WQ Files\", charset=\"UTF-8\""}];
+                 head:isHead extra:@{@"WWW-Authenticate": @"Basic realm=\"WQ Files\", charset=\"UTF-8\"",
+                                     @"X-WQ-Help": @"/api/help"}];
         return;
     }
     tWQGzipAccepted = [[headers[@"accept-encoding"] lowercaseString] containsString:@"gzip"];
@@ -447,6 +459,19 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         return;
     }
     if ([target isEqualToString:@"/"] || [target isEqualToString:@"/browse"]) {
+        NSString *accept = [headers[@"accept"] lowercaseString] ?: @"";
+        NSString *agent = [headers[@"user-agent"] lowercaseString] ?: @"";
+        BOOL wantsGuide = [accept containsString:@"text/markdown"] ||
+            [agent containsString:@"curl"] || [agent containsString:@"python"] ||
+            [agent containsString:@"wget"] || [agent containsString:@"okhttp"] ||
+            [query containsString:@"format=md"];
+        if (wantsGuide) {
+            NSString *guide = WQAPIGuide(wq_wifi_autostart_address(), wq_wifi_autostart_password(),
+                                         wq_wifi_autostart_entry_count());
+            [self respond:fd status:200 type:@"text/markdown; charset=utf-8"
+                     body:[guide dataUsingEncoding:NSUTF8StringEncoding] head:isHead extra:nil];
+            return;
+        }
         [self respond:fd status:302 type:@"text/plain" body:[NSData data] head:isHead extra:@{@"Location": @"/browse/"}];
         return;
     }
@@ -898,6 +923,8 @@ static NSString *WQEditPath(NSString *target, NSDictionary<NSString *, NSString 
 }
 
 static _Thread_local BOOL tWQGzipAccepted;
+static _Thread_local BOOL tWQApiResponse;
+static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger containers);
 
 
 static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger containers)
@@ -1000,6 +1027,7 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
 - (void)handleAPI:(NSString *)method fd:(int)fd target:(NSString *)target
           headers:(NSDictionary<NSString *, NSString *> *)headers early:(NSData *)early
 {
+    tWQApiResponse = YES;
     void (^send)(int, id) = ^(int status, id object) {
         [self replyJSON:fd status:status object:object head:NO];
     };
@@ -1373,6 +1401,10 @@ static NSData *WQWebGzip(NSData *data)
           extra:(nullable NSDictionary<NSString *, NSString *> *)extra
 {
     NSMutableDictionary<NSString *, NSString *> *allExtra = [extra mutableCopy] ?: [NSMutableDictionary new];
+    if (tWQApiResponse) {
+        allExtra[@"X-WQ-Help"] = @"/api/help";
+        allExtra[@"Link"] = @"</api/help>; rel=\"help\"";
+    }
     if (tWQGzipAccepted && body.length > 2048 &&
         ([type hasPrefix:@"application/json"] || [type hasPrefix:@"text/"]) &&
         !allExtra[@"Content-Range"]) {

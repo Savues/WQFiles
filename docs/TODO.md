@@ -2,8 +2,7 @@
 
 ## 下一轮编译
 
-- [ ] **iPhone 上的服务行只保留一行**：`<IP>:<端口>` + 开关，去掉第二行的容器数（用户在 iPhone 上确认：第二行会让行溢出/拥挤）。
-      - 实现建议：按 `traitCollection.horizontalSizeClass == .compact` 隐藏 `_serviceCount`，行高回落到 40；iPad 保持两行。
+- [x] **iPhone 上的服务行只保留一行**：compact 宽度下隐藏 `_serviceCount`（web.18 已实现）。
 
 ## 可选
 

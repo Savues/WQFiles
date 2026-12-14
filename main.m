@@ -7568,6 +7568,7 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
         ? (wq_wifi_autostart_address() ?: @"")
         : WQLocalizedNullable(@"Service stopped · Tap to start");
     _serviceLabel.textColor = serviceUp ? UIColor.labelColor : UIColor.secondaryLabelColor;
+    _serviceCount.hidden = self.traitCollection.horizontalSizeClass == UIUserInterfaceSizeClassCompact;
     _serviceCount.text = serviceUp
         ? [NSString stringWithFormat:WQLocalizedNullable(@"· %lu containers"), (unsigned long)wq_wifi_autostart_entry_count()]
         : @"";
