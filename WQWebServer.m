@@ -12,6 +12,9 @@
 
 #import "WQWebServer.h"
 #import <AVFoundation/AVFoundation.h>
+#import <dlfcn.h>
+// CoreLocation is loaded at runtime (see below); linking it against an iOS 26
+// SDK adds _LocationEssentials, which iOS 18 does not have.
 #import "WQWebSupport.h"
 #import "WQAccess.h"
 #import "WQArchive.h"
@@ -2488,8 +2491,35 @@ static void WQRefreshStatusPill(void)
 }
 @end
 
-static void WQStartSilentAudio(void);
-static void WQStopSilentAudio(void);
+#pragma mark Server log
+
+// Written into the app's own container so a terminal can read it back even
+// when the server itself is down.
+static void WQServerLog(NSString *format, ...)
+{
+    static NSLock *lock;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ lock = [NSLock new]; });
+    va_list args;
+    va_start(args, format);
+    NSString *line = [[NSString alloc] initWithFormat:format arguments:args];
+    va_end(args);
+    NSString *path = [NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject
+                      stringByAppendingPathComponent:@"wq-server.log"];
+    NSDateFormatter *formatter = [NSDateFormatter new];
+    formatter.dateFormat = @"HH:mm:ss";
+    NSString *entry = [NSString stringWithFormat:@"%@ %@\n", [formatter stringFromDate:NSDate.date], line];
+    [lock lock];
+    NSFileHandle *handle = [NSFileHandle fileHandleForWritingAtPath:path];
+    if (!handle) {
+        [entry writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:nil];
+    } else {
+        [handle seekToEndOfFile];
+        [handle writeData:[entry dataUsingEncoding:NSUTF8StringEncoding]];
+        [handle closeFile];
+    }
+    [lock unlock];
+}
 
 #pragma mark Background task
 
@@ -2516,61 +2546,150 @@ static void WQRenewBackgroundTask(void)
     }];
 }
 
+#pragma mark Location keep-alive
+
+// Called through the Objective-C runtime so the binary has no CoreLocation load
+// command: linking against an iOS 26 SDK would add _LocationEssentials, which
+// iOS 18 does not ship.
+@protocol WQLocationManagerLike <NSObject>
+- (void)startUpdatingLocation;
+- (void)stopUpdatingLocation;
+- (void)requestAlwaysAuthorization;
+@end
+@protocol WQBackgroundActivityLike <NSObject>
++ (id)backgroundActivitySession;
+- (void)invalidate;
+@end
+
+@interface WQKeepAliveLocation : NSObject
+@end
+static WQKeepAliveLocation *gWQLocationDelegate;
+static id gWQLocationManager;
+static id gWQBackgroundActivity;
+
+@implementation WQKeepAliveLocation
+- (void)locationManagerDidChangeAuthorization:(id)manager
+{
+    NSInteger status = [[manager valueForKey:@"authorizationStatus"] integerValue];
+    WQServerLog(@"location: authorization %ld", (long)status);
+    if (status == 3 || status == 4)   // authorizedAlways / authorizedWhenInUse
+        [(id<WQLocationManagerLike>)manager startUpdatingLocation];
+}
+- (void)locationManager:(id)manager didUpdateLocations:(id)locations { (void)manager; (void)locations; }
+- (void)locationManager:(id)manager didFailWithError:(id)error
+{
+    (void)manager;
+    WQServerLog(@"location: failed %@", [error localizedDescription]);
+}
+@end
+
+static void WQStartLocationKeepAlive(void)
+{
+    if (gWQLocationManager) return;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        if (!dlopen("/System/Library/Frameworks/CoreLocation.framework/CoreLocation", RTLD_NOW | RTLD_LOCAL))
+            WQServerLog(@"location: dlopen failed %s", dlerror());
+    });
+    Class managerClass = NSClassFromString(@"CLLocationManager");
+    if (!managerClass) { WQServerLog(@"location: CLLocationManager unavailable"); return; }
+    gWQLocationDelegate = [WQKeepAliveLocation new];
+    gWQLocationManager = [[managerClass alloc] init];
+    [(id)gWQLocationManager setValue:gWQLocationDelegate forKey:@"delegate"];
+    [(id)gWQLocationManager setValue:@(3000.0) forKey:@"desiredAccuracy"];
+    [(id)gWQLocationManager setValue:@NO forKey:@"pausesLocationUpdatesAutomatically"];
+    [(id)gWQLocationManager setValue:@NO forKey:@"showsBackgroundLocationIndicator"];
+    @try {
+        [(id)gWQLocationManager setValue:@YES forKey:@"allowsBackgroundLocationUpdates"];
+    } @catch (NSException *exception) {
+        WQServerLog(@"location: background updates refused %@", exception.reason);
+    }
+    Class activityClass = NSClassFromString(@"CLBackgroundActivitySession");
+    if (activityClass)
+        gWQBackgroundActivity = [(id<WQBackgroundActivityLike>)activityClass backgroundActivitySession];
+    NSInteger status = [[(id)gWQLocationManager valueForKey:@"authorizationStatus"] integerValue];
+    WQServerLog(@"location: start, authorization %ld", (long)status);
+    if (status == 0)
+        [(id<WQLocationManagerLike>)gWQLocationManager requestAlwaysAuthorization];
+    else if (status == 3 || status == 4)
+        [(id<WQLocationManagerLike>)gWQLocationManager startUpdatingLocation];
+}
+
+static void WQStopLocationKeepAlive(void)
+{
+    if (!gWQLocationManager) return;
+    [(id<WQLocationManagerLike>)gWQLocationManager stopUpdatingLocation];
+    [(id)gWQLocationManager setValue:nil forKey:@"delegate"];
+    gWQLocationManager = nil;
+    gWQLocationDelegate = nil;
+    if (gWQBackgroundActivity) {
+        [(id<WQBackgroundActivityLike>)gWQBackgroundActivity invalidate];
+        gWQBackgroundActivity = nil;
+    }
+    WQServerLog(@"location: stopped");
+}
+
+#pragma mark Heartbeat
+
+static AVAudioEngine *gWQAudioEngine;
+static dispatch_source_t gWQHeartbeat;
+static void WQStartHeartbeat(void)
+{
+    if (gWQHeartbeat) return;
+    gWQHeartbeat = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+    dispatch_source_set_timer(gWQHeartbeat, dispatch_time(DISPATCH_TIME_NOW, 5 * NSEC_PER_SEC), 5 * NSEC_PER_SEC, 1 * NSEC_PER_SEC);
+    dispatch_source_set_event_handler(gWQHeartbeat, ^{
+        WQServerLog(@"tick server=%d audio=%d app=%ld",
+                    gWQAutostartServer.running ? 1 : 0,
+                    gWQAudioEngine ? 1 : 0,
+                    (long)UIApplication.sharedApplication.applicationState);
+    });
+    dispatch_resume(gWQHeartbeat);
+}
+
 #pragma mark Silent audio
 
-// A background server needs a reason to stay alive. Audio is the only mode that
-// keeps working while another app is in front, so while the server runs we play
-// silence. Mixes with whatever the user is listening to.
-static AVAudioEngine *gWQSilentEngine;
-static AVAudioPlayerNode *gWQSilentPlayer;
+// Minis' silent track: AVAudioEngine + a one-second zero buffer, output volume
+// 0.001, looping. Plays for as long as the server runs.
+static AVAudioEngine *gWQAudioEngine;
+static AVAudioPlayerNode *gWQAudioPlayer;
 
 static void WQStartSilentAudio(void)
 {
-    if (gWQSilentEngine) return;
+    if (gWQAudioEngine) return;
     AVAudioSession *session = AVAudioSession.sharedInstance;
-    [session setCategory:AVAudioSessionCategoryPlayback withOptions:AVAudioSessionCategoryOptionMixWithOthers error:nil];
-    [session setActive:YES error:nil];
+    NSError *error = nil;
+    [session setCategory:AVAudioSessionCategoryPlayback
+             withOptions:AVAudioSessionCategoryOptionMixWithOthers error:&error];
+    [session setActive:YES error:&error];
+    AVAudioFormat *format = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:44100 channels:1];
+    AVAudioPCMBuffer *buffer = [[AVAudioPCMBuffer alloc] initWithPCMFormat:format frameCapacity:44100];
+    if (!buffer) { WQServerLog(@"audio: no buffer"); return; }
+    buffer.frameLength = 44100;
     AVAudioEngine *engine = [AVAudioEngine new];
     AVAudioPlayerNode *player = [AVAudioPlayerNode new];
     [engine attachNode:player];
-    AVAudioFormat *format = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:44100 channels:1];
     [engine connect:player to:engine.mainMixerNode format:format];
-    AVAudioPCMBuffer *buffer = [[AVAudioPCMBuffer alloc] initWithPCMFormat:format frameCapacity:44100];
-    buffer.frameLength = 44100;   // zeroed: silence
-    NSError *error = nil;
+    engine.mainMixerNode.outputVolume = 0.001;
     if (![engine startAndReturnError:&error]) {
-        wq_log(@"background: audio engine failed: %@", error.localizedDescription);
+        WQServerLog(@"audio: engine failed %@", error.localizedDescription);
         return;
     }
     [player scheduleBuffer:buffer atTime:nil options:AVAudioPlayerNodeBufferLoops completionHandler:nil];
     [player play];
-    gWQSilentEngine = engine;
-    gWQSilentPlayer = player;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        [NSNotificationCenter.defaultCenter addObserverForName:AVAudioSessionInterruptionNotification
-                                                        object:nil queue:NSOperationQueue.mainQueue
-                                                    usingBlock:^(NSNotification *note) {
-            NSUInteger type = [note.userInfo[AVAudioSessionInterruptionTypeKey] unsignedIntegerValue];
-            if (type != AVAudioSessionInterruptionTypeEnded) return;
-            if (!gWQAutostartServer.running) return;
-            wq_log(@"background: audio interrupted; restarting");
-            WQStopSilentAudio();
-            WQStartSilentAudio();
-        }];
-    });
-    wq_log(@"background: silent audio started");
+    gWQAudioEngine = engine;
+    gWQAudioPlayer = player;
+    WQServerLog(@"audio: engine running");
 }
 
 static void WQStopSilentAudio(void)
 {
-    if (!gWQSilentEngine) return;
-    [gWQSilentPlayer stop];
-    [gWQSilentEngine stop];
-    gWQSilentEngine = nil;
-    gWQSilentPlayer = nil;
-    [AVAudioSession.sharedInstance setActive:NO withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation error:nil];
-    wq_log(@"background: silent audio stopped");
+    if (!gWQAudioEngine) return;
+    [gWQAudioPlayer stop];
+    [gWQAudioEngine stop];
+    gWQAudioEngine = nil;
+    gWQAudioPlayer = nil;
+    WQServerLog(@"audio: stopped");
 }
 
 #pragma mark Cache watcher
@@ -2703,7 +2822,13 @@ static void WQAutostartStart(void)
     if ([server start:&error]) {
         gWQAutostartServer = server;
         WQStartSilentAudio();
+        WQStartLocationKeepAlive();
+        WQStartHeartbeat();
         WQRenewBackgroundTask();
+        dispatch_source_t renew = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+        dispatch_source_set_timer(renew, dispatch_time(DISPATCH_TIME_NOW, 20 * NSEC_PER_SEC), 20 * NSEC_PER_SEC, 2 * NSEC_PER_SEC);
+        dispatch_source_set_event_handler(renew, ^{ if (gWQAutostartServer.running) WQRenewBackgroundTask(); });
+        dispatch_resume(renew);
         UIApplication.sharedApplication.idleTimerDisabled = YES;
         WQRefreshStatusPill();
         wq_log(@"start at launch: serving %@ at %@ — %@", title, server.address, summary ?: @"fallback");
@@ -2718,10 +2843,12 @@ static void WQAutostartStart(void)
 
 static void WQAutostartStop(void)
 {
+    WQServerLog(@"autostart: stop called from %@", [NSThread.callStackSymbols subarrayWithRange:NSMakeRange(0, MIN(6, NSThread.callStackSymbols.count))]);
     if (!gWQAutostartServer) return;
     [gWQAutostartServer stop];
     gWQAutostartServer = nil;
     WQStopSilentAudio();
+    WQStopLocationKeepAlive();
     WQEndBackgroundTask();
     UIApplication.sharedApplication.idleTimerDisabled = NO;
     WQRefreshStatusPill();
@@ -2729,6 +2856,7 @@ static void WQAutostartStop(void)
 
 void wq_wifi_autostart_set_enabled(BOOL on)
 {
+    WQServerLog(@"autostart: set_enabled(%d) from %@", on, [NSThread.callStackSymbols subarrayWithRange:NSMakeRange(0, MIN(5, NSThread.callStackSymbols.count))]);
     [NSUserDefaults.standardUserDefaults setBool:on forKey:kWQAutostartPref];
     if (on) {
         // Ask for a fixed password: the random one changes on every launch.
@@ -2755,6 +2883,6 @@ void wq_wifi_autostart_install(void)
         (void)note;
         if (wq_wifi_autostart_enabled()) WQAutostartStart();
     }];
-    [center addObserverForName:UIApplicationDidEnterBackgroundNotification object:nil queue:NSOperationQueue.mainQueue
-                    usingBlock:^(NSNotification *note) { (void)note; WQAutostartStop(); }];
+    // The autostart server deliberately keeps running in the background (silent
+    // audio + location); stopping it here was what killed it on every home press.
 }
