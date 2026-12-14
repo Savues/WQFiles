@@ -24,7 +24,7 @@
 | **启动即服务** | App 一启动就在 `:8080` 起 HTTP 服务，不需要手点共享页 |
 | **JSON API** | `/api/containers`、`/api/ls`、`/api/stat`、`/api/read`、`/api/write`、`/api/mkdir`、`/api/rm`、`/api/mv`、`/api/walk`、`/api/capabilities` |
 | **后台保活** | 静音音频 + 后台定位会话 + 每 20 秒续期的 `beginBackgroundTask`，锁屏也不断 |
-| **状态胶囊** | 左上角常驻显示 `Wi-Fi · 端口 · 密码`，点开看地址与容器数 |
+| **主页状态** | hero 卡片显示访问检查结果、服务状态、`IP:端口` 与容器数；点开是二维码 / 凭据 / 启停面板 |
 | **只读锁** | 分享服务默认只读，写接口需要显式关闭开关 |
 | **双逃逸路由** | 26.x / 27.3b1 走 worse_query；15–18 与 27.3b2+ 自动落到 hotd0g |
 | **Linux 构建** | 没有 Mac 也能用 clang + ld64.lld + iPhoneOS SDK + ldid 出未签名 IPA |
@@ -35,7 +35,7 @@
 ## 快速开始
 
 1. 用 SideStore / AltStore / LiveContainer 安装本仓库 Release 里的未签名 IPA
-2. 打开 App，左上角出现绿色胶囊：`Wi-Fi · 8080 · 112233`
+2. 打开 App，主页 hero 卡片会显示 `访问检查已通过 · 服务已启动` 和 `IP:端口 · N 个容器`
 3. 同一局域网内：
 
 ```bash
