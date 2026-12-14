@@ -11,6 +11,10 @@
 //
 
 #import "WQWebServer.h"
+#import "WQHotdog.h"
+#include <dirent.h>
+#include <string.h>
+#include <limits.h>
 #include <stdatomic.h>
 
 NSNotificationName const WQServerStateChangedNotification = @"WQServerStateChangedNotification";
@@ -737,6 +741,30 @@ static NSString *WQMediaRoot(void);
 static NSString *WQLibraryRoot(void);
 static BOOL WQRootReachable(NSString *path);
 static NSDictionary<NSString *, NSNumber *> *WQRootCapabilities(void);
+
+static long long WQRawCountPath(const char *cpath, int depth)
+{
+    DIR *d = opendir(cpath);
+    if (!d) {
+        NSString *p = @(cpath);
+        if (wq_grant(p)) d = opendir(cpath);
+    }
+    if (!d) return 0;
+    long long n = 0;
+    struct dirent *e;
+    while ((e = readdir(d))) {
+        if (!strcmp(e->d_name, ".") || !strcmp(e->d_name, "..")) continue;
+        n++;
+        if (e->d_type == DT_DIR && depth > 1) {
+            char child[4096];
+            int len = snprintf(child, sizeof child, "%s/%s", cpath, e->d_name);
+            if (len > 0 && (size_t)len < sizeof child) n += WQRawCountPath(child, depth - 1);
+        }
+    }
+    closedir(d);
+    return n;
+}
+
 static BOOL WQForceReadOnly(void);
 
 // Every editing request must carry "X-WQ-Edit: 1". A cross-site HTML form
@@ -1166,13 +1194,22 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
 {
     struct stat st;
     if (!wq_stat(path, &st)) return nil;
-    return @{@"path": path,
+    NSDictionary *full = @{@"path": path,
              @"name": path.lastPathComponent ?: @"",
              @"kind": S_ISDIR(st.st_mode) ? @"dir" : (S_ISLNK(st.st_mode) ? @"link" : @"file"),
              @"size": @((unsigned long long)st.st_size),
              @"mtime": @((long long)st.st_mtimespec.tv_sec),
              @"version": [NSString stringWithFormat:@"%lld-%lld", (long long)st.st_mtimespec.tv_sec, (long long)st.st_size],
              @"mode": @(st.st_mode & 07777)};
+    NSString *wanted = [NSUserDefaults.standardUserDefaults stringForKey:@"WQInfoFields"];
+    if (!wanted.length) return full;
+    NSArray *keys = [wanted componentsSeparatedByString:@","];
+    NSMutableDictionary *filtered = [NSMutableDictionary new];
+    for (NSString *key in keys) {
+        NSString *k = [key stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+        if (full[k]) filtered[k] = full[k];
+    }
+    return filtered;
 }
 
 - (void)handleAPI:(NSString *)method fd:(int)fd target:(NSString *)target
@@ -1213,6 +1250,41 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         return;
     }
 
+    if ([path isEqualToString:@"/api/rawcount"]) {
+        NSString *err = nil;
+        NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&err];
+        if (!resolved) { send(400, WQAPIError(@"bad_path", err ?: @"p required")); return; }
+        NSInteger depth = MAX(1, MIN(8, [WQAPIParam(target, @"depth") integerValue] ?: 1));
+        long long n = WQRawCountPath(resolved.fileSystemRepresentation, (int)depth);
+        send(200, @{@"ok": @YES, @"count": @(n), @"depth": @(depth)});
+        return;
+    }
+    if ([path isEqualToString:@"/api/lsmini"]) {
+        NSString *error = nil;
+        NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
+        if (!resolved) { send(404, WQAPIError(@"not_found", error)); return; }
+        NSInteger depth = MAX(1, MIN(6, [WQAPIParam(target, @"depth") integerValue] ?: 1));
+        NSMutableArray *items = [NSMutableArray new];
+        NSMutableArray *queue = [NSMutableArray arrayWithObject:@[resolved, @0]];
+        NSUInteger head = 0;
+        while (head < queue.count) {
+            @autoreleasepool {
+                NSArray *entry = queue[head++];
+                NSString *dir = entry[0];
+                NSInteger level = [entry[1] integerValue];
+                for (NSDictionary *child in wq_list_typed(dir, NULL)) {
+                    NSString *name = child[@"name"];
+                    [items addObject:@{@"name": name}];
+                    if ([child[@"kind"] isEqualToString:@"dir"] && level + 1 < depth) {
+                        [queue addObject:@[[dir stringByAppendingPathComponent:name], @(level + 1)]];
+                    }
+                }
+            }
+        }
+        send(200, @{@"ok": @YES, @"count": @(items.count), @"items": items});
+        return;
+    }
+
     if ([path isEqualToString:@"/api/ls"] || [path isEqualToString:@"/api/stat"]) {
         NSString *error = nil;
         NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
@@ -1224,6 +1296,12 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         NSInteger depth = MAX(1, MIN(6, [WQAPIParam(target, @"depth") integerValue] ?: 1));
         NSString *kindFilter = WQAPIParam(target, @"kind") ?: @"all";
         BOOL text = [WQAPIParam(target, @"format") isEqualToString:@"text"];
+        // Directory traversal does not need sizes; stat (and its grant fallback)
+        // is opt-in so a deep scan does not hammer the sandbox-token path.
+        // Full info by default; a deep scan passes stat=0 to skip sizes (and the
+        // grant fallback behind them), which is much faster and avoids the
+        // sandbox-token path under heavy concurrency.
+        BOOL wantStat = ![WQAPIParam(target, @"stat") isEqualToString:@"0"] || depth == 1;
         NSMutableArray *items = [NSMutableArray new];
         NSMutableString *lines = [NSMutableString new];
         NSMutableArray *queue = [NSMutableArray arrayWithObject:@[resolved, @0]];
@@ -1242,7 +1320,8 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
                                 (isDir && [kindFilter isEqualToString:@"dir"]) ||
                                 (!isDir && [kindFilter isEqualToString:@"file"]);
                     if (keep) {
-                        NSDictionary *ci = [self apiInfoFor:childPath];
+                        NSDictionary *ci = wantStat ? [self apiInfoFor:childPath]
+                            : @{@"name": name, @"kind": child[@"kind"] ?: @"file", @"path": childPath};
                         if (ci) {
                             if (text && depth == 1) {
                                 [lines appendFormat:@"%@ %10llu %@ %@\n",
@@ -1606,6 +1685,37 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         return;
     }
 
+    if ([path isEqualToString:@"/api/tune"]) {
+        NSMutableDictionary *applied = [NSMutableDictionary new];
+        NSString *hotdog = WQAPIParam(target, @"hotdog");
+        if (hotdog) {
+            [NSUserDefaults.standardUserDefaults setObject:@(hotdog.doubleValue) forKey:@"WQHotdogThrottleMs"];
+            applied[@"hotdogThrottleMs"] = @(hotdog.doubleValue);
+        }
+        NSString *fields = WQAPIParam(target, @"fields");
+        if (fields) {
+            [NSUserDefaults.standardUserDefaults setObject:fields forKey:@"WQInfoFields"];
+            applied[@"fields"] = fields;
+        }
+        NSString *clear = WQAPIParam(target, @"clear");
+        if ([clear isEqualToString:@"fields"]) {
+            [NSUserDefaults.standardUserDefaults removeObjectForKey:@"WQInfoFields"];
+            applied[@"fields"] = @"all";
+        }
+        NSString *nogrant = WQAPIParam(target, @"nogrant");
+        if (nogrant) {
+            [NSUserDefaults.standardUserDefaults setBool:nogrant.integerValue != 0 forKey:@"WQStatNoGrant"];
+            applied[@"statNoGrant"] = @(nogrant.integerValue != 0);
+        }
+        NSString *route = WQAPIParam(target, @"route");
+        if (route) {
+            [NSUserDefaults.standardUserDefaults setInteger:route.integerValue forKey:@"WQAccessRoute"];
+            applied[@"route"] = @(route.integerValue);
+        }
+        send(200, @{@"ok": @YES, @"applied": applied});
+        return;
+    }
+
     if ([path isEqualToString:@"/api/stats"]) {
         static dispatch_once_t once;
         dispatch_once(&once, ^{ gWQEndpointCounts = [NSMutableDictionary new]; gWQStatsLock = [NSLock new]; });
@@ -1616,6 +1726,7 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         [gWQStatsLock unlock];
         send(200, @{@"ok": @YES,
                     @"uptime": @((NSUInteger)wq_wifi_autostart_uptime()),
+                    @"hotd0gCalls": @(wq_hotdog_calls()),
                     @"requests": @(atomic_load(&gWQRequestCount)),
                     @"endpoints": endpoints,
                     @"slowest": @{@"path": slowestPath, @"seconds": @(slowest)}});

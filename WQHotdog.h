@@ -41,6 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 // Release the handle with sandbox_extension_release, exactly like a
 // worse_query handle. Paths must be in /private/var/... form.
 int64_t wq_hotdog_token(NSString *path);
+uint64_t wq_hotdog_calls(void);
 
 // The roots hotd0g can reach: /private/var/mobile, .../Containers,
 // .../Media and .../Library. NO for anything else, so callers can skip the

@@ -3949,7 +3949,9 @@ NSArray<NSString *> *wq_enumerate(NSString *dir, int64_t maxInode, WQScanCancell
 
 BOOL wq_stat(NSString *path, struct stat *st)
 {
+    BOOL noGrant = [NSUserDefaults.standardUserDefaults boolForKey:@"WQStatNoGrant"];
     if (lstat(path.fileSystemRepresentation, st) == 0) return YES;
+    if (noGrant) return NO;
     if (!wq_is_denied(errno)) return NO;
     if (wq_grant(path.stringByDeletingLastPathComponent) && lstat(path.fileSystemRepresentation, st) == 0) return YES;
     // A folder extension normally covers its children; a grant for the file

@@ -41,6 +41,22 @@
 #import <sys/stat.h>
 #import <libkern/OSByteOrder.h>
 #import <unistd.h>
+#include <stdatomic.h>
+#include <unistd.h>
+
+// WQ_FIX: hotd0g's XPC connection is thread-affine; pin every call to one serial queue.
+#define wq_hotdog_token wq_hotdog_token_impl
+#define wq_hotdog_supports wq_hotdog_supports_impl
+#define wq_hotdog_available wq_hotdog_available_impl
+#define wq_hotdog_entitled wq_hotdog_entitled_impl
+#define wq_hotdog_status wq_hotdog_status_impl
+#define wq_hotdog_service_refused wq_hotdog_service_refused_impl
+#define wq_hotdog_identity_problem wq_hotdog_identity_problem_impl
+#define wq_hotdog_list_dir wq_hotdog_list_dir_impl
+#define wq_hotdog_set_carrier_url wq_hotdog_set_carrier_url_impl
+#define wq_hotdog_has_carrier wq_hotdog_has_carrier_impl
+#define wq_hotdog_reset wq_hotdog_reset_impl
+#define wq_hotdog_probe_service wq_hotdog_probe_service_impl
 
 // Forward-declared only: we never build a FileProvider object, we read the
 // wrapper the daemon returns by KVC, so the framework need not be linked.
@@ -1700,3 +1716,79 @@ int64_t wq_hotdog_token(NSString *path) { (void)path; return -2; }
 NSArray<NSString *> *wq_hotdog_list_dir(NSString *path) { (void)path; return nil; }
 
 #endif
+
+#undef wq_hotdog_token
+#undef wq_hotdog_supports
+#undef wq_hotdog_available
+#undef wq_hotdog_entitled
+#undef wq_hotdog_status
+#undef wq_hotdog_service_refused
+#undef wq_hotdog_identity_problem
+#undef wq_hotdog_list_dir
+#undef wq_hotdog_set_carrier_url
+#undef wq_hotdog_has_carrier
+#undef wq_hotdog_reset
+#undef wq_hotdog_probe_service
+
+static dispatch_queue_t WQHotdogSerialQueue(void)
+{
+    static dispatch_queue_t q;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        q = dispatch_queue_create("com.wqfiles.hotdog", DISPATCH_QUEUE_SERIAL);
+        dispatch_queue_set_specific(q, (__bridge const void *)q, (void *)1, NULL);
+    });
+    return q;
+}
+static BOOL WQOnHotdogQueue(void)
+{
+    return dispatch_get_specific((__bridge const void *)WQHotdogSerialQueue()) != NULL;
+}
+static _Atomic uint64_t gWQHotdogCalls;
+static CFAbsoluteTime gWQHotdogLastCall;
+static double WQHotdogThrottleMs(void)
+{
+    id v = [NSUserDefaults.standardUserDefaults objectForKey:@"WQHotdogThrottleMs"];
+    return v ? [v doubleValue] : 0.0;
+}   // DIAG: min gap between hotd0g calls
+
+uint64_t wq_hotdog_calls(void) { return atomic_load(&gWQHotdogCalls); }
+
+static void WQHotdogThrottle(void)
+{
+    CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+    double gap = (now - gWQHotdogLastCall) * 1000.0;
+    const double WQ_HD_THROTTLE_MS = WQHotdogThrottleMs();
+    if (gWQHotdogLastCall > 0 && gap < WQ_HD_THROTTLE_MS) {
+        usleep((useconds_t)((WQ_HD_THROTTLE_MS - gap) * 1000.0));
+    }
+    gWQHotdogLastCall = CFAbsoluteTimeGetCurrent();
+    atomic_fetch_add(&gWQHotdogCalls, 1);
+}
+
+#define WQ_HD_SYNC(expr, init) do { if (WQOnHotdogQueue()) return (expr); \
+    __block __typeof__(expr) _r = (init); \
+    dispatch_sync(WQHotdogSerialQueue(), ^{ _r = (expr); }); return _r; } while (0)
+
+int64_t wq_hotdog_token(NSString *path) { if (!WQOnHotdogQueue()) { __block int64_t r = -1; dispatch_sync(WQHotdogSerialQueue(), ^{ WQHotdogThrottle(); r = wq_hotdog_token_impl(path); }); return r; } WQHotdogThrottle(); return wq_hotdog_token_impl(path); }
+BOOL wq_hotdog_supports(NSString *path) { WQ_HD_SYNC(wq_hotdog_supports_impl(path), NO); }
+BOOL wq_hotdog_available(void) { WQ_HD_SYNC(wq_hotdog_available_impl(), NO); }
+BOOL wq_hotdog_entitled(void) { WQ_HD_SYNC(wq_hotdog_entitled_impl(), NO); }
+NSString *wq_hotdog_status(void) { WQ_HD_SYNC(wq_hotdog_status_impl(), (NSString *)nil); }
+BOOL wq_hotdog_service_refused(void) { WQ_HD_SYNC(wq_hotdog_service_refused_impl(), NO); }
+NSString *wq_hotdog_identity_problem(void) { WQ_HD_SYNC(wq_hotdog_identity_problem_impl(), (NSString *)nil); }
+NSArray<NSString *> *wq_hotdog_list_dir(NSString *path) { WQ_HD_SYNC(wq_hotdog_list_dir_impl(path), (NSArray<NSString *> *)nil); }
+BOOL wq_hotdog_set_carrier_url(NSURL *url) { WQ_HD_SYNC(wq_hotdog_set_carrier_url_impl(url), NO); }
+BOOL wq_hotdog_has_carrier(void) { WQ_HD_SYNC(wq_hotdog_has_carrier_impl(), NO); }
+void wq_hotdog_reset(void) { if (WQOnHotdogQueue()) { wq_hotdog_reset_impl(); return; } dispatch_sync(WQHotdogSerialQueue(), ^{ wq_hotdog_reset_impl(); }); }
+WQHotdogServiceState wq_hotdog_probe_service(NSTimeInterval *seconds, NSString **detail)
+{
+    if (WQOnHotdogQueue()) return wq_hotdog_probe_service_impl(seconds, detail);
+    __block WQHotdogServiceState state = (WQHotdogServiceState)0;
+    __block NSString *problem = nil;
+    dispatch_sync(WQHotdogSerialQueue(), ^{
+        state = wq_hotdog_probe_service_impl(seconds, &problem);
+    });
+    if (detail) *detail = problem;
+    return state;
+}
