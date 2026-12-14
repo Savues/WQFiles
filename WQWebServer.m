@@ -2597,15 +2597,15 @@ static void WQShowStatusCard(void)
     count.textColor = UIColor.tertiaryLabelColor;
     [stack addArrangedSubview:count];
 
+    [window addSubview:card];
     [NSLayoutConstraint activateConstraints:@[
         [stack.leadingAnchor constraintEqualToAnchor:blur.contentView.leadingAnchor constant:16],
         [stack.trailingAnchor constraintEqualToAnchor:blur.contentView.trailingAnchor constant:-16],
         [stack.topAnchor constraintEqualToAnchor:blur.contentView.topAnchor constant:14],
         [stack.bottomAnchor constraintEqualToAnchor:blur.contentView.bottomAnchor constant:-14],
-        [card.leadingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.leadingAnchor constant:10],
-        [card.topAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.topAnchor constant:6],
+        [card.leadingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.leadingAnchor constant:12],
+        [card.bottomAnchor constraintEqualToAnchor:gWQStatusPill.topAnchor constant:-10],
     ]];
-    [window addSubview:card];
     gWQStatusCard = card;
     [UIView animateWithDuration:0.22 delay:0 usingSpringWithDamping:0.85 initialSpringVelocity:0.4 options:0 animations:^{
         card.alpha = 1;
@@ -2676,8 +2676,8 @@ static void WQRefreshStatusPill(void)
             [pill addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:tapHelper action:@selector(wqStatusTapped:)]];
             [window addSubview:pill];
             [NSLayoutConstraint activateConstraints:@[
-                [pill.leadingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.leadingAnchor constant:10],
-                [pill.topAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.topAnchor constant:6],
+                [pill.leadingAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.leadingAnchor constant:12],
+                [pill.bottomAnchor constraintEqualToAnchor:window.safeAreaLayoutGuide.bottomAnchor constant:-12],
             ]];
             gWQStatusPill = pill;
             gWQStatusDot = dot;
