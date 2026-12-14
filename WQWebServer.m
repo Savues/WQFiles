@@ -194,6 +194,10 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
 @implementation WQWebItem
 @end
 
+@interface WQWebServer ()
+@property (nonatomic, copy) NSString *lastRequestPath;
+@end
+
 @implementation WQWebServer {
     NSString *_root, *_title;
     NSDictionary<NSString *, WQWebEntry *> *_entries;
@@ -387,7 +391,24 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     NSArray<NSString *> *requestLine = [lines.firstObject componentsSeparatedByString:@" "];
     if (requestLine.count != 3) return;
     atomic_fetch_add_explicit(&gWQRequestCount, 1, memory_order_relaxed);
+    tWQRequestStart = CFAbsoluteTimeGetCurrent();
+    tWQTimed = NO;
     NSString *method = requestLine[0], *target = requestLine[1];
+    self.lastRequestPath = target;
+    {
+        NSString *ep = target;
+        NSRange qq = [ep rangeOfString:@"?"];
+        if (qq.location != NSNotFound) ep = [ep substringToIndex:qq.location];
+        NSMutableArray *parts = [NSMutableArray array];
+        for (NSString *c in [ep componentsSeparatedByString:@"/"]) if (c.length) [parts addObject:c];
+        NSString *key = parts.count ? [NSString stringWithFormat:@"/%@", parts[0]] : @"/";
+        if (parts.count > 1) key = [key stringByAppendingFormat:@"/%@", parts[1]];
+        static dispatch_once_t once;
+        dispatch_once(&once, ^{ gWQEndpointCounts = [NSMutableDictionary new]; gWQStatsLock = [NSLock new]; });
+        [gWQStatsLock lock];
+        gWQEndpointCounts[key] = @([gWQEndpointCounts[key] unsignedLongLongValue] + 1);
+        [gWQStatsLock unlock];
+    }
     NSMutableDictionary<NSString *, NSString *> *headers = [NSMutableDictionary new];
     for (NSUInteger i = 1; i < lines.count; i++) {
         NSRange colon = [lines[i] rangeOfString:@":"];
@@ -427,6 +448,13 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         } else {
             [self handleUpload:fd target:target headers:headers early:early];
         }
+        return;
+    }
+    if ([method isEqualToString:@"POST"] && [target hasPrefix:@"/api/batch"]) {
+        NSUInteger bodyStart = end.location + 4;
+        NSData *earlyBody = buffer.length > bodyStart
+            ? [buffer subdataWithRange:NSMakeRange(bodyStart, buffer.length - bodyStart)] : [NSData data];
+        [self handleAPI:method fd:fd target:target headers:headers early:earlyBody];
         return;
     }
     if ([target hasPrefix:@"/api/"]) {
@@ -924,6 +952,12 @@ static NSString *WQEditPath(NSString *target, NSDictionary<NSString *, NSString 
 
 static _Thread_local BOOL tWQGzipAccepted;
 static _Thread_local BOOL tWQApiResponse;
+static _Thread_local CFAbsoluteTime tWQRequestStart;
+static _Thread_local BOOL tWQTimed;
+static NSMutableDictionary<NSString *, NSNumber *> *gWQEndpointCounts;
+static NSLock *gWQStatsLock;
+static double gWQSlowestSeconds;
+static NSString *gWQSlowestPath;
 static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger containers);
 
 
@@ -944,6 +978,7 @@ static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger co
 "or an absolute path under /private/var/mobile.\n\n"
 "## Read\n\n"
 "    GET /api/ls?p=<key>/Documents&format=text\n"
+"    GET /api/ls?p=<key>&depth=2&kind=dir          two levels, folders only\n"
 "    GET /api/stat?p=<key>/Library/Preferences/x.plist\n"
 "    GET /api/read?p=<key>/Documents/db.sqlite          (<= 64 MB, supports Range)\n"
 "    GET /file/<key>/Documents/file.mp4                 (streamed, any size)\n\n"
@@ -951,7 +986,10 @@ static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger co
 "    GET /api/walk?p=<key>/Library&depth=4&files=1&max=20000\n"
 "    GET /api/walk?...&since=<unix-seconds>     only files changed after that\n"
 "    GET /api/walk?...&format=ndjson            one JSON object per line, streamed\n"
-"    GET /api/find?p=<key>&name=splash&depth=8  name search, no full tree\n\n"
+"    GET /api/find?p=<key>&name=splash&depth=8  name search, no full tree\n"
+"    GET /api/find?p=<key>&match=^Ads?$&kind=dir  regex over names\n"
+"    POST /api/batch {\"paths\":[...],\"kind\":\"dir\",\"depth\":2}  many folders at once\n"
+"    GET /api/stats                     requests, per-endpoint counts, slowest call\n\n"
 "## Write (off by default)\n\n"
 "    PUT    /api/write?p=<path>      body = bytes, optional If-Match: <version> (409 on conflict)\n"
 "    POST   /api/mkdir?p=<path>\n"
@@ -1067,31 +1105,47 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         if (!info) { send(404, WQAPIError(@"not_found", @"stat failed")); return; }
         if ([path isEqualToString:@"/api/stat"]) { send(200, @{@"ok": @YES, @"item": info}); return; }
         if (![info[@"kind"] isEqualToString:@"dir"]) { send(400, WQAPIError(@"not_a_folder", @"p is not a folder")); return; }
-        NSString *listError = nil;
-        NSArray<NSString *> *names = wq_list(resolved, &listError);
-        if (!names) { send(500, WQAPIError(@"list_failed", listError)); return; }
+        NSInteger depth = MAX(1, MIN(6, [WQAPIParam(target, @"depth") integerValue] ?: 1));
+        NSString *kindFilter = WQAPIParam(target, @"kind") ?: @"all";
         BOOL text = [WQAPIParam(target, @"format") isEqualToString:@"text"];
         NSMutableArray *items = [NSMutableArray new];
         NSMutableString *lines = [NSMutableString new];
-        for (NSString *name in names) {
-            if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
-            NSString *child = [resolved stringByAppendingPathComponent:name];
-            NSDictionary *ci = [self apiInfoFor:child];
-            if (!ci) continue;
-            if (text) {
-                [lines appendFormat:@"%@ %10llu %@ %@\n",
-                 [ci[@"kind"] isEqualToString:@"dir"] ? @"d" : ([ci[@"kind"] isEqualToString:@"link"] ? @"l" : @"-"),
-                 [ci[@"size"] unsignedLongLongValue],
-                 ci[@"version"], name];
-            } else {
-                [items addObject:ci];
+        NSMutableArray *queue = [NSMutableArray arrayWithObject:@[resolved, @0]];
+        NSUInteger head = 0;
+        while (head < queue.count) {
+            @autoreleasepool {
+                NSArray *entry = queue[head++];
+                NSString *dir = entry[0];
+                NSInteger level = [entry[1] integerValue];
+                for (NSDictionary<NSString *, NSString *> *child in wq_list_typed(dir, NULL)) {
+                    NSString *name = child[@"name"];
+                    if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
+                    NSString *childPath = [dir stringByAppendingPathComponent:name];
+                    BOOL isDir = [child[@"kind"] isEqualToString:@"dir"];
+                    BOOL keep = [kindFilter isEqualToString:@"all"] ||
+                                (isDir && [kindFilter isEqualToString:@"dir"]) ||
+                                (!isDir && [kindFilter isEqualToString:@"file"]);
+                    if (keep) {
+                        NSDictionary *ci = [self apiInfoFor:childPath];
+                        if (ci) {
+                            if (text && depth == 1) {
+                                [lines appendFormat:@"%@ %10llu %@ %@\n",
+                                 isDir ? @"d" : ([child[@"kind"] isEqualToString:@"link"] ? @"l" : @"-"),
+                                 [ci[@"size"] unsignedLongLongValue], ci[@"version"], name];
+                            } else {
+                                [items addObject:ci];
+                            }
+                        }
+                    }
+                    if (isDir && level + 1 < depth) [queue addObject:@[childPath, @(level + 1)]];
+                }
             }
         }
-        if (text) {
+        if (text && depth == 1) {
             [self respond:fd status:200 type:@"text/plain; charset=utf-8"
                      body:[lines dataUsingEncoding:NSUTF8StringEncoding] head:NO extra:nil];
         } else {
-            send(200, @{@"ok": @YES, @"path": resolved, @"count": @(items.count), @"items": items});
+            send(200, @{@"ok": @YES, @"path": resolved, @"depth": @(depth), @"count": @(items.count), @"items": items});
         }
         return;
     }
@@ -1183,6 +1237,10 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         NSString *root = [self apiPathFrom:WQAPIParam(target, @"p") ?: WQAPIParam(target, @"under") error:&error];
         if (!root) { send(404, WQAPIError(@"not_found", error)); return; }
         NSString *needle = [WQAPIParam(target, @"name") lowercaseString];
+        NSString *pattern = WQAPIParam(target, @"match");
+        NSString *kindFilter = WQAPIParam(target, @"kind") ?: @"file";
+        NSRegularExpression *regex = pattern.length
+            ? [NSRegularExpression regularExpressionWithPattern:pattern options:NSRegularExpressionCaseInsensitive error:NULL] : nil;
         NSInteger depth = MAX(0, MIN(16, [WQAPIParam(target, @"depth") integerValue] ?: 8));
         NSInteger limit = MAX(1, MIN(20000, [WQAPIParam(target, @"max") integerValue] ?: 2000));
         NSMutableArray *items = [NSMutableArray new];
@@ -1190,20 +1248,26 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         NSUInteger head = 0;
         while (head < queue.count && items.count < (NSUInteger)limit) {
             @autoreleasepool {
-                NSArray *item = queue[head++];
-                NSString *dir = item[0];
-                NSInteger level = [item[1] integerValue];
-                for (NSDictionary<NSString *, NSString *> *entry in wq_list_typed(dir, NULL)) {
-                    NSString *name = entry[@"name"];
+                NSArray *entry = queue[head++];
+                NSString *dir = entry[0];
+                NSInteger level = [entry[1] integerValue];
+                for (NSDictionary<NSString *, NSString *> *child in wq_list_typed(dir, NULL)) {
+                    NSString *name = child[@"name"];
                     if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
-                    NSString *child = [dir stringByAppendingPathComponent:name];
-                    if ([entry[@"kind"] isEqualToString:@"dir"]) {
-                        if (level < depth) [queue addObject:@[child, @(level + 1)]];
-                        continue;
+                    NSString *childPath = [dir stringByAppendingPathComponent:name];
+                    BOOL isDir = [child[@"kind"] isEqualToString:@"dir"];
+                    BOOL matched = NO;
+                    if (regex) matched = [regex firstMatchInString:name options:0 range:NSMakeRange(0, name.length)] != nil;
+                    else if (needle.length) matched = [name.lowercaseString containsString:needle];
+                    else matched = YES;
+                    BOOL keepKind = [kindFilter isEqualToString:@"all"] ||
+                                    (isDir && [kindFilter isEqualToString:@"dir"]) ||
+                                    (!isDir && [kindFilter isEqualToString:@"file"]);
+                    if (matched && keepKind) {
+                        NSDictionary *ci = [self apiInfoFor:childPath];
+                        if (ci) [items addObject:ci];
                     }
-                    if (needle.length && ![name.lowercaseString containsString:needle]) continue;
-                    NSDictionary *info = [self apiInfoFor:child];
-                    if (info) [items addObject:info];
+                    if (isDir && level < depth) [queue addObject:@[childPath, @(level + 1)]];
                     if (items.count >= (NSUInteger)limit) break;
                 }
             }
@@ -1358,6 +1422,70 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         return;
     }
 
+    if ([path isEqualToString:@"/api/batch"] && [method isEqualToString:@"POST"]) {
+        long long length = 0;
+        NSString *bodyError = nil;
+        NSString *temp = [self receiveBody:fd headers:headers early:early length:&length error:&bodyError];
+        if (!temp) { send(400, WQAPIError(@"bad_body", bodyError)); return; }
+        NSData *body = [NSData dataWithContentsOfFile:temp];
+        unlink(temp.fileSystemRepresentation);
+        id json = body ? [NSJSONSerialization JSONObjectWithData:body options:0 error:NULL] : nil;
+        NSArray *paths = [json isKindOfClass:[NSDictionary class]] ? json[@"paths"] : nil;
+        if (![paths isKindOfClass:[NSArray class]]) { send(400, WQAPIError(@"bad_request", @"paths[] required")); return; }
+        NSInteger depth = [json[@"depth"] integerValue];
+        if (depth < 1) depth = 1;
+        if (depth > 6) depth = 6;
+        NSString *kindFilter = json[@"kind"] ?: @"dir";
+        NSMutableArray *results = [NSMutableArray new];
+        for (NSString *raw in paths) {
+            if (![raw isKindOfClass:[NSString class]]) continue;
+            NSString *error = nil;
+            NSString *resolved = [self apiPathFrom:raw error:&error];
+            if (!resolved) { [results addObject:@{@"p": raw, @"ok": @NO, @"error": error ?: @"not found"}]; continue; }
+            NSMutableArray *items = [NSMutableArray new];
+            NSMutableArray *queue = [NSMutableArray arrayWithObject:@[resolved, @0]];
+            NSUInteger head = 0;
+            while (head < queue.count && items.count < 2000) {
+                @autoreleasepool {
+                    NSArray *entry = queue[head++];
+                    NSString *dir = entry[0];
+                    NSInteger level = [entry[1] integerValue];
+                    for (NSDictionary<NSString *, NSString *> *child in wq_list_typed(dir, NULL)) {
+                        NSString *name = child[@"name"];
+                        if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
+                        NSString *childPath = [dir stringByAppendingPathComponent:name];
+                        BOOL isDir = [child[@"kind"] isEqualToString:@"dir"];
+                        if ([kindFilter isEqualToString:@"all"] || (isDir && [kindFilter isEqualToString:@"dir"]) ||
+                            (!isDir && [kindFilter isEqualToString:@"file"])) {
+                            NSDictionary *ci = [self apiInfoFor:childPath];
+                            if (ci) [items addObject:ci];
+                        }
+                        if (isDir && level + 1 < depth) [queue addObject:@[childPath, @(level + 1)]];
+                    }
+                }
+            }
+            [results addObject:@{@"p": raw, @"ok": @YES, @"count": @(items.count), @"items": items}];
+        }
+        send(200, @{@"ok": @YES, @"results": results});
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/stats"]) {
+        static dispatch_once_t once;
+        dispatch_once(&once, ^{ gWQEndpointCounts = [NSMutableDictionary new]; gWQStatsLock = [NSLock new]; });
+        [gWQStatsLock lock];
+        NSDictionary *endpoints = gWQEndpointCounts.copy;
+        double slowest = gWQSlowestSeconds;
+        NSString *slowestPath = gWQSlowestPath ?: @"";
+        [gWQStatsLock unlock];
+        send(200, @{@"ok": @YES,
+                    @"uptime": @((NSUInteger)wq_wifi_autostart_uptime()),
+                    @"requests": @(atomic_load(&gWQRequestCount)),
+                    @"endpoints": endpoints,
+                    @"slowest": @{@"path": slowestPath, @"seconds": @(slowest)}});
+        return;
+    }
+
     if ([path isEqualToString:@"/api/refresh"]) {
         NSDictionary *snapshot = WQAutostartLoadSnapshot();
         send(200, @{@"ok": @YES, @"scanCache": @(WQAllContainerEntries(nil).count),
@@ -1400,6 +1528,15 @@ static NSData *WQWebGzip(NSData *data)
 - (void)respond:(int)fd status:(int)status type:(NSString *)type body:(NSData *)body head:(BOOL)head
           extra:(nullable NSDictionary<NSString *, NSString *> *)extra
 {
+    if (!tWQTimed && tWQRequestStart > 0) {
+        tWQTimed = YES;
+        double spent = CFAbsoluteTimeGetCurrent() - tWQRequestStart;
+        static dispatch_once_t statsOnce;
+        dispatch_once(&statsOnce, ^{ gWQEndpointCounts = [NSMutableDictionary new]; gWQStatsLock = [NSLock new]; });
+        [gWQStatsLock lock];
+        if (spent > gWQSlowestSeconds) { gWQSlowestSeconds = spent; gWQSlowestPath = self.lastRequestPath ?: @"?"; }
+        [gWQStatsLock unlock];
+    }
     NSMutableDictionary<NSString *, NSString *> *allExtra = [extra mutableCopy] ?: [NSMutableDictionary new];
     if (tWQApiResponse) {
         allExtra[@"X-WQ-Help"] = @"/api/help";
