@@ -389,7 +389,7 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         // Editing PUTs go to /browse/<path>; the upload form keeps /upload/.
         if ([target hasPrefix:@"/api/"]) {
             [self handleAPI:@"PUT" fd:fd target:target headers:headers early:early];
-        } else if (self.allowEdits && [target hasPrefix:@"/browse/"]) {
+        } else if (!WQForceReadOnly() && self.allowEdits && [target hasPrefix:@"/browse/"]) {
             [self handleWrite:fd target:target headers:headers early:early];
         } else {
             [self handleUpload:fd target:target headers:headers early:early];
@@ -400,7 +400,7 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         [self handleAPI:method fd:fd target:target headers:headers early:[NSData data]];
         return;
     }
-    if (self.allowEdits && ([method isEqualToString:@"DELETE"] || [method isEqualToString:@"MKCOL"] ||
+    if (!WQForceReadOnly() && self.allowEdits && ([method isEqualToString:@"DELETE"] || [method isEqualToString:@"MKCOL"] ||
                             [method isEqualToString:@"MOVE"] || [method isEqualToString:@"COPY"])) {
         [self handleEditMethod:method fd:fd target:target headers:headers];
         return;
@@ -632,7 +632,7 @@ static NSDictionary<NSString *, NSNumber *> *WQRootCapabilities(void);
 // methods with a password the browser has already filled in.
 - (BOOL)editingAllowed:(NSDictionary<NSString *, NSString *> *)headers
 {
-    return self.allowEdits && [headers[@"x-wq-edit"] isEqualToString:@"1"];
+    return !WQForceReadOnly() && self.allowEdits && [headers[@"x-wq-edit"] isEqualToString:@"1"];
 }
 
 static NSString *WQEditPath(NSString *target, NSDictionary<NSString *, NSString *> **queryOut)
@@ -1168,7 +1168,7 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
             BOOL reachable = snapshot[root] ? snapshot[root].boolValue : WQRootReachable(root);
             [rows addObject:@{@"path": root, @"reachable": @(reachable)}];
         }
-        send(200, @{@"ok": @YES, @"roots": rows});
+        send(200, @{@"ok": @YES, @"readOnly": @(WQForceReadOnly()), @"roots": rows});
         return;
     }
 
@@ -2154,6 +2154,12 @@ static BOOL WQRootReachable(NSString *path)
     [lock unlock];
     wq_log(@"roots: %@ %@ (%.2fs)", path, ok ? @"reachable" : @"refused", spent);
     return ok;
+}
+
+static BOOL WQForceReadOnly(void)
+{
+    NSNumber *stored = [NSUserDefaults.standardUserDefaults objectForKey:@"WQForceReadOnly"];
+    return stored == nil ? YES : stored.boolValue;   // default: read-only
 }
 
 static NSString *WQMediaRoot(void) { return @"/private/var/mobile/Media"; }
