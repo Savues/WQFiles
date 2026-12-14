@@ -121,6 +121,13 @@ LDID=ldid ./build-linux.sh
 细节、SDK 获取方式、以及 Linux 构建会缺哪些东西，见
 [`docs/BUILD-LINUX.md`](docs/BUILD-LINUX.md)。
 
+
+### 并发与稳定性
+
+- 目录遍历加 `&stat=0` 只返回 name/kind/path，不 stat、不触发授权，快且稳
+- 重负载扫描请把并发控制在 4 以内；已知 `wq_stat → wq_grant` 在持续高并发下会导致崩溃（详见 `docs/bug-concurrency-crash.md`）
+- `/api/tune?hotdog=<ms>&route=<0|1|2>&nogrant=<0|1>&fields=...` 可运行时调整调试参数
+
 ## 已知限制
 
 - **Linux 构建没有「快捷指令」**：没有 `swiftc`，`WQShortcuts.swift` 不参与编译，App Intents 不生成；其余功能一致。
