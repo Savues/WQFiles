@@ -2327,6 +2327,28 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
             [entries addObject:entry];
         }
     }
+    // Direct listing: with hotd0g the container parents open, so the entries
+    // come from the folders themselves instead of the app's scan cache.
+    NSArray *parents = @[@[@"/private/var/mobile/Containers/Data/Application", @"应用数据"],
+                         @[@"/private/var/mobile/Containers/Data/PluginKitPlugin", @"扩展"],
+                         @[@"/private/var/mobile/Containers/Data/InternalDaemon", @"守护"],
+                         @[@"/private/var/mobile/Containers/Shared/AppGroup", @"应用组"]];
+    for (NSArray *pair in parents) {
+        NSString *parent = pair[0];
+        if (!WQRootReachable(parent)) continue;
+        NSArray<NSString *> *names = wq_list(parent, NULL);
+        for (NSString *name in names) {
+            if (name.length != 36 && ![name containsString:@"."]) continue;
+            NSString *path = [parent stringByAppendingPathComponent:name];
+            if ([known containsObject:path]) continue;
+            [known addObject:path];
+            WQWebEntry *entry = [WQWebEntry new];
+            entry.path = path;
+            entry.label = [NSString stringWithFormat:@"%@ · %@", pair[1], name];
+            [entries addObject:entry];
+        }
+    }
+
     // The user-facing roots hotd0g can reach but MCM never lists. Each is
     // probed once; a refusal is not retried until the next launch.
     for (NSArray<NSString *> *pair in @[@[WQMediaRoot(), @"媒体"], @[WQLibraryRoot(), @"系统库"]]) {
