@@ -71,9 +71,12 @@ curl -u wq:112233 -H 'X-WQ-Edit: 1' -T x.plist \
 | `/api/rm?p=` | DELETE | 删除，默认进回收站，`permanent=1` 直接删 |
 | `/api/mv?from=&to=` | POST | 移动/改名 |
 | `/api/walk?p=&depth=&files=1&max=` | GET | 服务端递归遍历，适合批量扫描 |
+| `/api/find?p=&name=&depth=&max=` | GET | 服务端按文件名查找，不用先拉全树 |
 | `/api/capabilities` | GET | 哪些根目录可达（Media / Library）、是否只读 |
 
 写操作统一要求 `X-WQ-Edit: 1`，且服务未处于只读锁状态。
+
+所有 JSON / 文本响应在客户端声明 `Accept-Encoding: gzip` 时自动压缩（>2 KB），`walk` 这类大列表通常能压到原来的 1/5 左右。
 
 ## 后台保活
 

@@ -13,6 +13,7 @@
 #import "WQWebServer.h"
 #import <AVFoundation/AVFoundation.h>
 #import <dlfcn.h>
+#import <zlib.h>
 // CoreLocation is loaded at runtime (see below); linking it against an iOS 26
 // SDK adds _LocationEssentials, which iOS 18 does not have.
 #import "WQWebSupport.h"
@@ -387,6 +388,7 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
                  head:isHead extra:@{@"WWW-Authenticate": @"Basic realm=\"WQ Files\", charset=\"UTF-8\""}];
         return;
     }
+    tWQGzipAccepted = [[headers[@"accept-encoding"] lowercaseString] containsString:@"gzip"];
     if ([method isEqualToString:@"PUT"]) {
         NSUInteger bodyStart = end.location + 4;
         NSData *early = [buffer subdataWithRange:NSMakeRange(bodyStart, buffer.length - bodyStart)];
@@ -880,6 +882,8 @@ static NSString *WQEditPath(NSString *target, NSDictionary<NSString *, NSString 
     [self replyJSON:fd status:200 object:@{@"path": dst} head:NO];
 }
 
+static _Thread_local BOOL tWQGzipAccepted;
+
 #pragma mark API
 
 // Small JSON API for scripts: the same server, auth and path model as the
@@ -1053,6 +1057,39 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
         return;
     }
 
+    if ([path isEqualToString:@"/api/find"]) {
+        NSString *error = nil;
+        NSString *root = [self apiPathFrom:WQAPIParam(target, @"p") ?: WQAPIParam(target, @"under") error:&error];
+        if (!root) { send(404, WQAPIError(@"not_found", error)); return; }
+        NSString *needle = [WQAPIParam(target, @"name") lowercaseString];
+        NSInteger depth = MAX(0, MIN(16, [WQAPIParam(target, @"depth") integerValue] ?: 8));
+        NSInteger limit = MAX(1, MIN(20000, [WQAPIParam(target, @"max") integerValue] ?: 2000));
+        NSMutableArray *items = [NSMutableArray new];
+        NSMutableArray *queue = [NSMutableArray arrayWithObject:@[root, @0]];
+        NSUInteger head = 0;
+        while (head < queue.count && items.count < (NSUInteger)limit) {
+            @autoreleasepool {
+                NSArray *item = queue[head++];
+                NSString *dir = item[0];
+                NSInteger level = [item[1] integerValue];
+                for (NSString *name in wq_list(dir, NULL)) {
+                    if (items.count >= (NSUInteger)limit) break;
+                    if ([name.lowercaseString hasPrefix:kWQUploadStagePrefix]) continue;
+                    NSString *child = [dir stringByAppendingPathComponent:name];
+                    NSDictionary *info = [self apiInfoFor:child];
+                    if (!info) continue;
+                    BOOL isDir = [info[@"kind"] isEqualToString:@"dir"];
+                    if (!needle.length || [name.lowercaseString containsString:needle]) {
+                        if (!isDir) [items addObject:@{@"path": child, @"kind": info[@"kind"], @"size": info[@"size"], @"mtime": info[@"mtime"]}];
+                    }
+                    if (isDir && level < depth) [queue addObject:@[child, @(level + 1)]];
+                }
+            }
+        }
+        send(200, @{@"ok": @YES, @"root": root, @"count": @(items.count), @"items": items});
+        return;
+    }
+
     if ([path isEqualToString:@"/api/read"]) {
         NSString *error = nil;
         NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
@@ -1191,9 +1228,37 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
 
 #pragma mark Responses
 
+static NSData *WQWebGzip(NSData *data)
+{
+    z_stream stream; memset(&stream, 0, sizeof stream);
+    if (deflateInit2(&stream, Z_DEFAULT_COMPRESSION, Z_DEFLATED, 15 + 16, 8, Z_DEFAULT_STRATEGY) != Z_OK) return nil;
+    stream.next_in = (Bytef *)data.bytes;
+    stream.avail_in = (uInt)data.length;
+    NSMutableData *out = [NSMutableData dataWithLength:compressBound(data.length) + 64];
+    stream.next_out = out.mutableBytes;
+    stream.avail_out = (uInt)out.length;
+    int rc = deflate(&stream, Z_FINISH);
+    if (rc != Z_STREAM_END) { deflateEnd(&stream); return nil; }
+    out.length = stream.total_out;
+    deflateEnd(&stream);
+    return out;
+}
+
 - (void)respond:(int)fd status:(int)status type:(NSString *)type body:(NSData *)body head:(BOOL)head
           extra:(nullable NSDictionary<NSString *, NSString *> *)extra
 {
+    NSMutableDictionary<NSString *, NSString *> *allExtra = [extra mutableCopy] ?: [NSMutableDictionary new];
+    if (tWQGzipAccepted && body.length > 2048 &&
+        ([type hasPrefix:@"application/json"] || [type hasPrefix:@"text/"]) &&
+        !allExtra[@"Content-Range"]) {
+        NSData *packed = WQWebGzip(body);
+        if (packed.length && packed.length < body.length) {
+            body = packed;
+            allExtra[@"Content-Encoding"] = @"gzip";
+            allExtra[@"Vary"] = @"Accept-Encoding";
+        }
+    }
+    extra = allExtra;
     NSDictionary *reasons = @{@200: @"OK", @201: @"Created", @206: @"Partial Content", @411: @"Length Required", @507: @"Insufficient Storage", @302: @"Found", @400: @"Bad Request", @401: @"Unauthorized",
                               @403: @"Forbidden", @404: @"Not Found", @405: @"Method Not Allowed", @416: @"Range Not Satisfiable",
                               @431: @"Request Header Fields Too Large", @500: @"Internal Server Error"};
