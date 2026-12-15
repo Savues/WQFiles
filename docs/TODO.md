@@ -36,7 +36,7 @@ LCCertificateTeamId
 ## 下一轮（2026-12-14 锁定实测后）
 
 - [ ] **默认允许写入**：服务启动时 `WQShareAllowEdits = YES`、`WQForceReadOnly = NO`（用户要求；当前需在 sheet 里手动打开）。
-- [ ] **过滤失效容器**：`/api/containers` 里存在 404 的旧容器（同 App 两个应用数据容器，一个不可访问）。列出时探测一次，失败的标记 `reachable:false` 或直接隐藏。
+- [x] **过滤失效容器**（0.9.71-wqweb.43）：`WQAllContainerEntries` 改为「能 readdir 的根以目录为准」，缓存只用于列不出的根，并逐条 `access()` 剔除 ENOENT。实测 .42 的 2053 条里 209 条是 404 旧路径（扩展 170 / 应用数据 38 / 应用组 1），修复后应为 1844 条。
 - [ ] 小红书 4 个 `splash_ad_*` 广告模板（`bizName=advert`）待用户确认后锁定。
 
 ## LC 原地更新：结论（2026-12-14）

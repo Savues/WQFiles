@@ -1344,3 +1344,66 @@
 "Choose On My iPhone folder" = "Pumili ng Folder sa On My iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "Hindi sumagot ang hotd0g sa takdang oras. Maaaring mabagal o na-stuck ang Siri Shortcuts service: i-restart ang device (o, kung jailbroken, i-kill ang siriactionsd) at subukang muli; tingnan ang Log.";
 "Access Route" = "Paraan ng Access";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Aling primitive ng paglabas sa sandbox ang nakakaabot sa mga file. Gumagamit ang Automatic ng worse_query at bumabalik sa hotd0g; sinusubukan ng Prefer hotd0g ang hotd0g muna; hindi kailanman ginagamit ng worse_query only ito. Sa iOS 16/17/18, wala ang worse_query, kaya palaging ginagamit ang hotd0g (sa iOS 18 kailangan nito ng FileProvider carrier; hindi kailangan ng iOS 16/17). Kung saan gumagana ang worse_query, patuloy na ginagamit ng Prefer hotd0g ang worse_query kung walang carrier ang hotd0g, kaya hindi ito kailanman humihingi ng folder.";
+"hotd0g Can't Connect" = "Hindi Makakonekta ang hotd0g";
+"%@\n\nSee Log for details." = "%@\n\nTingnan ang Log para sa mga detalye.";
+"Using worse_query" = "Ginagamit ang worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "Hindi mailista ng hotd0g ang mga folder nang walang carrier, kaya patuloy na ginagamit ng WQ Files ang worse_query, na gumagana na rito. Para sa mas mabilis na direktang paglista, mag-set up ng folder sa hotd0g Local Setup.";
+"Testing hotd0g" = "Sinusubukan ang hotd0g";
+"Connecting to Siri Shortcuts and listing the app folders…" = "Kumokonekta sa Siri Shortcuts at inililista ang mga folder ng app…";
+"Set Up hotd0g Without iCloud" = "I-set Up ang hotd0g Nang Walang iCloud";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pumili ng anumang folder sa ilalim ng On My iPhone. Sine-save ng WQ Files ang FileProvider bookmark nito para sa hotd0g; hindi binabasa, kinokopya, o binabago ang folder mismo. Kailangan mo lang gawin itong muli kung tumigil sa paggana ang naka-save na bookmark.";
+"Choose Folder" = "Pumili ng Folder";
+"Local Setup Failed" = "Nabigo ang Local Setup";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Hindi nagbigay ng FileProvider bookmark ang napiling item. Pumili ng folder sa ilalim ng On My iPhone o ibang file provider. Tingnan ang Log para sa mga detalye.";
+"hotd0g Still Can't Connect" = "Hindi Pa Rin Makakonekta ang hotd0g";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Na-save na ang carrier, pero hindi mailista ng hotd0g ang isang folder: %@\n\nTingnan ang Log para sa mga detalye.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokal na Setup ng hotd0g: sa iOS 18 at iOS 27 kailangan ng hotd0g ang FileProvider bookmark; hindi kailangan ng iOS 16/17. Kapag naka-off ang iCloud Drive, pumili ng folder sa ilalim ng On My iPhone nang isang beses; hindi binabasa ang napiling folder. Kung saan gumagana na ang worse_query, opsyonal ito — para lang sa mas mabilis na direktang paglista ng hotd0g. Sa iOS 18 at naka-patch na iOS 27.3, inililista ng WQ Files ang mga folder ng app sa pamamagitan ng hotd0g sa halip na i-scan ang lahat ng file.";
+"%@. The previous data was put back.%@" = "%@. Naibalik ang dating data.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, at nabigo rin ang pagbabalik ng dating data (%@). Nasa backup %@ ito; tingnan ang Log.%@";
+"%@ Some selected backups may still exist." = "%@ Maaaring may mga napiling backup pang natitira.";
+"Cannot inspect the backup manifest (errno %d)" = "Hindi masuri ang manifest ng backup (errno %d)";
+"%@ is not a directory" = "Hindi direktoryo ang %@";
+"Could not restore %@" = "Hindi ma-restore ang %@";
+"The restore recovery journal is unreadable" = "Hindi mabasa ang journal ng pag-restore";
+"Cannot create the restore recovery folder" = "Hindi magawa ang folder ng pag-restore";
+"Cannot write the restore recovery journal" = "Hindi masulat ang journal ng pag-restore";
+"Cannot remove the completed restore journal" = "Hindi matanggal ang natapos na journal ng pag-restore";
+"Cannot remove the restore recovery journal" = "Hindi matanggal ang journal ng pag-restore";
+"cleanup failed" = "nabigo ang paglilinis";
+"Flow" = "Daloy";
+"Minimal" = "Minimalista";
+"WQ Files requires iOS 15 or later." = "Kailangan ng WQ Files ang iOS 15 o mas bago.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "walang FileProvider carrier; pumili ng folder sa ilalim ng On My iPhone sa hotd0g Local Setup";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "walang FileProvider carrier, at tinatanggihan ang karaniwang ruta ng bookmark sa bersyong ito ng iOS; pumili ng folder sa ilalim ng On My iPhone sa hotd0g Local Setup";
+"failed" = "nabigo";
+
+/* media errors */
+"the player failed" = "nabigo ang player";
+"The file could not be read" = "Hindi mabasa ang file";
+"read past the end of the file" = "nagbasa nang lampas sa dulo ng file";
+"the file changed while it was playing" = "nagbago ang file habang pinapatugtog";
+"the file is shorter than when it was opened" = "mas maikli ang file kaysa noong binuksan";
+"Locations" = "Mga Lokasyon";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

@@ -1541,38 +1541,41 @@ NSArray<NSDictionary<NSString *, NSString *> *> *wq_excluded_apps(void)
     return apps;
 }
 
+// Read on every row: the ids are cached until the list changes. The cache is
+// cleared where the list is written, before WQExcludedAppsChangedNotification
+// goes out: the Apps list and the Cache Cleaner rebuild their rows from that
+// notification, and an observer that cleared the cache could run after them,
+// so the first Exclude redrew with the old list and seemed to do nothing.
+static NSSet<NSString *> *gExcludedIDs;
+
 BOOL wq_app_excluded(NSString *bundleID)
 {
     if (!bundleID.length) return NO;
-    // Read on every row: cache the ids until the list changes.
-    static NSSet<NSString *> *ids;
-    static NSUInteger generation, seen = NSUIntegerMax;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        [NSNotificationCenter.defaultCenter addObserverForName:WQExcludedAppsChangedNotification object:nil queue:nil
-                                                    usingBlock:^(NSNotification *__unused n) { generation++; }];
-    });
     @synchronized (WQExcludedAppsChangedNotification) {
-        if (seen != generation || !ids) {
+        if (!gExcludedIDs) {
             NSMutableSet *set = [NSMutableSet new];
             for (NSDictionary *entry in wq_excluded_apps()) [set addObject:entry[@"bundleID"]];
-            ids = set;
-            seen = generation;
+            gExcludedIDs = set;
         }
-        return [ids containsObject:bundleID];
+        return [gExcludedIDs containsObject:bundleID];
     }
 }
 
 void wq_set_app_excluded(NSString *bundleID, NSString *name, BOOL excluded)
 {
     if (!bundleID.length) return;
-    NSMutableArray *apps = [wq_excluded_apps() mutableCopy];
-    NSIndexSet *existing = [apps indexesOfObjectsPassingTest:^BOOL(NSDictionary *entry, NSUInteger __unused i, BOOL *__unused stop) {
-        return [entry[@"bundleID"] isEqualToString:bundleID];
-    }];
-    [apps removeObjectsAtIndexes:existing];
-    if (excluded) [apps addObject:@{@"bundleID": bundleID, @"name": name.length ? name : bundleID}];
-    [NSUserDefaults.standardUserDefaults setObject:apps forKey:kWQExcludedAppsPref];
+    // The read, the change and the write are one step: two callers that
+    // interleaved them could lose one exclusion.
+    @synchronized (WQExcludedAppsChangedNotification) {
+        NSMutableArray *apps = [wq_excluded_apps() mutableCopy];
+        NSIndexSet *existing = [apps indexesOfObjectsPassingTest:^BOOL(NSDictionary *entry, NSUInteger __unused i, BOOL *__unused stop) {
+            return [entry[@"bundleID"] isEqualToString:bundleID];
+        }];
+        [apps removeObjectsAtIndexes:existing];
+        if (excluded) [apps addObject:@{@"bundleID": bundleID, @"name": name.length ? name : bundleID}];
+        [NSUserDefaults.standardUserDefaults setObject:apps forKey:kWQExcludedAppsPref];
+        gExcludedIDs = nil;   // before the notification: its observers read the new list
+    }
     wq_log(@"apps: %@ %@", bundleID, excluded ? @"excluded" : @"included again");
     [NSNotificationCenter.defaultCenter postNotificationName:WQExcludedAppsChangedNotification object:nil];
 }

@@ -851,7 +851,7 @@ static BOOL wq_hd_carrier(NSData **outBM, NSString **outBlob)
     }
     BOOL ok = bm.length && blob.length;
     if (!ok) {
-        NSString *reason = @"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup";
+        NSString *reason = WQLocalized(@"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup");
         wq_log(@"hotdog: %@", reason);
         wq_hd_set_status(reason);
     } else if (outBM && outBlob) {
@@ -1663,7 +1663,7 @@ int64_t wq_hotdog_token(NSString *path)
         [lock lock];
         NSUInteger count = ++failedWithoutCarrier;
         [lock unlock];
-        wq_hd_set_status(@"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup");
+        wq_hd_set_status(WQLocalized(@"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup"));
         if (count == 1) wq_log(@"hotdog: %@", detail);
         else if (count % 500 == 0) wq_log(@"hotdog: %lu grants failed without a carrier (latest %@)", (unsigned long)count, canonical);
         return -4;

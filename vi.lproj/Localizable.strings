@@ -1344,3 +1344,66 @@
 "Choose On My iPhone folder" = "Chọn thư mục Trên iPhone của tôi";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g không phản hồi kịp. Dịch vụ Phím tắt Siri có thể chậm hoặc bị treo: hãy khởi động lại thiết bị (hoặc, nếu đã jailbreak, dừng siriactionsd) rồi thử lại; xem Nhật ký.";
 "Access Route" = "Cách truy cập";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Chọn phương thức thoát sandbox để truy cập tệp. Tự động dùng worse_query và chuyển sang hotd0g nếu thất bại; Ưu tiên hotd0g thử hotd0g trước; Chỉ worse_query thì không bao giờ dùng nó. Trên iOS 16/17/18 không có worse_query, nên luôn dùng hotd0g (trên iOS 18 cần carrier FileProvider; iOS 16/17 không cần). Ở nơi worse_query hoạt động, Ưu tiên hotd0g vẫn dùng worse_query nếu hotd0g không có carrier, nên nó không bao giờ hỏi chọn thư mục.";
+"hotd0g Can't Connect" = "hotd0g không thể kết nối";
+"%@\n\nSee Log for details." = "%@\n\nXem Log để biết chi tiết.";
+"Using worse_query" = "Đang dùng worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g không thể liệt kê thư mục khi không có carrier, nên WQ Files tiếp tục dùng worse_query vốn đã hoạt động ở đây. Để có danh sách trực tiếp nhanh hơn, hãy thiết lập một thư mục trong Thiết lập cục bộ của hotd0g.";
+"Testing hotd0g" = "Đang kiểm tra hotd0g";
+"Connecting to Siri Shortcuts and listing the app folders…" = "Đang kết nối với Siri Shortcuts và liệt kê các thư mục ứng dụng…";
+"Set Up hotd0g Without iCloud" = "Thiết lập hotd0g không cần iCloud";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Chọn bất kỳ thư mục nào trong On My iPhone. WQ Files lưu bookmark FileProvider của nó cho hotd0g; bản thân thư mục không bị đọc, sao chép hay thay đổi. Bạn chỉ cần làm lại việc này nếu bookmark đã lưu ngừng hoạt động.";
+"Choose Folder" = "Chọn thư mục";
+"Local Setup Failed" = "Thiết lập cục bộ thất bại";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Mục đã chọn không cung cấp bookmark FileProvider. Hãy chọn một thư mục trong On My iPhone hoặc một nhà cung cấp tệp khác. Xem Log để biết chi tiết.";
+"hotd0g Still Can't Connect" = "hotd0g vẫn không thể kết nối";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Carrier đã được lưu, nhưng hotd0g không thể liệt kê thư mục: %@\n\nXem Log để biết chi tiết.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Thiết lập cục bộ hotd0g: trên iOS 18 và iOS 27, hotd0g cần bookmark FileProvider; iOS 16/17 không cần. Khi iCloud Drive tắt, hãy chọn một thư mục trong On My iPhone một lần; thư mục đã chọn không bị đọc. Ở nơi worse_query đã hoạt động, việc này là tùy chọn — chỉ để hotd0g liệt kê trực tiếp nhanh hơn. Trên iOS 18 và iOS 27.3 đã vá, WQ Files liệt kê các thư mục ứng dụng qua hotd0g thay vì quét mọi tệp.";
+"%@. The previous data was put back.%@" = "%@. Dữ liệu trước đó đã được khôi phục.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, và việc khôi phục dữ liệu trước đó cũng thất bại (%@). Dữ liệu nằm trong bản sao lưu %@; xem Log.%@";
+"%@ Some selected backups may still exist." = "%@ Một số bản sao lưu đã chọn có thể vẫn còn tồn tại.";
+"Cannot inspect the backup manifest (errno %d)" = "Không thể kiểm tra manifest sao lưu (errno %d)";
+"%@ is not a directory" = "%@ không phải là thư mục";
+"Could not restore %@" = "Không thể khôi phục %@";
+"The restore recovery journal is unreadable" = "Không thể đọc nhật ký phục hồi khôi phục";
+"Cannot create the restore recovery folder" = "Không thể tạo thư mục phục hồi khôi phục";
+"Cannot write the restore recovery journal" = "Không thể ghi nhật ký phục hồi khôi phục";
+"Cannot remove the completed restore journal" = "Không thể xóa nhật ký khôi phục đã hoàn tất";
+"Cannot remove the restore recovery journal" = "Không thể xóa nhật ký phục hồi khôi phục";
+"cleanup failed" = "dọn dẹp thất bại";
+"Flow" = "Dòng chảy";
+"Minimal" = "Tối giản";
+"WQ Files requires iOS 15 or later." = "WQ Files yêu cầu iOS 15 trở lên.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "không có carrier FileProvider; chọn một thư mục trong On My iPhone trong Thiết lập cục bộ hotd0g";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "không có carrier FileProvider và tuyến bookmark thông thường bị từ chối trên phiên bản iOS này; chọn một thư mục trong On My iPhone trong Thiết lập cục bộ hotd0g";
+"failed" = "thất bại";
+
+/* media errors */
+"the player failed" = "trình phát gặp lỗi";
+"The file could not be read" = "Không thể đọc tệp";
+"read past the end of the file" = "đọc vượt quá cuối tệp";
+"the file changed while it was playing" = "tệp đã thay đổi trong khi phát";
+"the file is shorter than when it was opened" = "tệp ngắn hơn so với khi mở";
+"Locations" = "Vị trí";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

@@ -1340,3 +1340,66 @@
 "Choose On My iPhone folder" = "اختيار مجلد في «على الـ iPhone»";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "لم يستجب hotd0g في الوقت المحدد. قد تكون خدمة اختصارات Siri بطيئة أو متوقفة: أعد تشغيل الجهاز (أو، على جهاز به جيلبريك، أنهِ siriactionsd) وحاول مرة أخرى؛ راجع السجل.";
 "Access Route" = "مسار الوصول";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "أي بدائي للهروب من العزل يصل إلى الملفات. الوضع التلقائي يستخدم worse_query ثم يعود إلى hotd0g؛ تفضيل hotd0g يجرّب hotd0g أولًا؛ worse_query فقط لا يستخدمه أبدًا. في iOS 16/17/18 لا يوجد worse_query، لذا يُستخدم hotd0g دائمًا (في iOS 18 يحتاج إلى حامل FileProvider؛ iOS 16/17 لا يحتاجان إلى أي حامل). حيث يعمل worse_query، يواصل تفضيل hotd0g استخدام worse_query إذا لم يكن لدى hotd0g حامل، لذا لا يطلب مجلدًا أبدًا.";
+"hotd0g Can't Connect" = "تعذّر اتصال hotd0g";
+"%@\n\nSee Log for details." = "%@\n\nراجع Log للتفاصيل.";
+"Using worse_query" = "يُستخدم worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "تعذّر على hotd0g سرد المجلدات دون حامل، لذا يواصل WQ Files استخدام worse_query الذي يعمل هنا بالفعل. للحصول على السرد المباشر الأسرع، أعدّ مجلدًا في إعداد hotd0g المحلي.";
+"Testing hotd0g" = "جارٍ اختبار hotd0g";
+"Connecting to Siri Shortcuts and listing the app folders…" = "جارٍ الاتصال بـ Siri Shortcuts وسرد مجلدات التطبيق…";
+"Set Up hotd0g Without iCloud" = "إعداد hotd0g دون iCloud";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "اختر أي مجلد ضمن On My iPhone. يحفظ WQ Files إشارته المرجعية FileProvider لـ hotd0g؛ ولا يُقرأ المجلد نفسه ولا يُنسخ ولا يُغيَّر. لا تحتاج إلى تكرار ذلك إلا إذا توقفت الإشارة المرجعية المحفوظة عن العمل.";
+"Choose Folder" = "اختر مجلدًا";
+"Local Setup Failed" = "فشل الإعداد المحلي";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "لم يوفّر العنصر المحدد إشارة مرجعية FileProvider. اختر مجلدًا ضمن On My iPhone أو موفّر ملفات آخر. راجع Log للتفاصيل.";
+"hotd0g Still Can't Connect" = "ما زال hotd0g غير قادر على الاتصال";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "تم حفظ الحامل، لكن hotd0g لم يتمكن من سرد مجلد: %@\n\nراجع Log للتفاصيل.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "إعداد hotd0g المحلي: في iOS 18 وiOS 27 يحتاج hotd0g إلى إشارة مرجعية FileProvider؛ ولا يحتاج iOS 16/17 إلى أي منها. مع إيقاف iCloud Drive، اختر مجلدًا ضمن On My iPhone مرة واحدة؛ ولا يُقرأ المجلد المحدد. حيث يعمل worse_query بالفعل، هذا اختياري — فقط من أجل السرد المباشر الأسرع لدى hotd0g. في iOS 18 وiOS 27.3 المصحّح، يسرد WQ Files مجلدات التطبيقات عبر hotd0g بدلًا من فحص جميع الملفات.";
+"%@. The previous data was put back.%@" = "%@. تمت إعادة البيانات السابقة.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@، وفشلت أيضًا إعادة البيانات السابقة (%@). وهي في النسخة الاحتياطية %@؛ راجع Log.%@";
+"%@ Some selected backups may still exist." = "%@ قد توجد بعض النسخ الاحتياطية المحددة بعد.";
+"Cannot inspect the backup manifest (errno %d)" = "تعذّر فحص بيان النسخة الاحتياطية (errno %d)";
+"%@ is not a directory" = "%@ ليس مجلدًا";
+"Could not restore %@" = "تعذّرت استعادة %@";
+"The restore recovery journal is unreadable" = "سجل استرداد الاستعادة غير قابل للقراءة";
+"Cannot create the restore recovery folder" = "تعذّر إنشاء مجلد استرداد الاستعادة";
+"Cannot write the restore recovery journal" = "تعذّر كتابة سجل استرداد الاستعادة";
+"Cannot remove the completed restore journal" = "تعذّر حذف سجل الاستعادة المكتمل";
+"Cannot remove the restore recovery journal" = "تعذّر حذف سجل استرداد الاستعادة";
+"cleanup failed" = "فشل التنظيف";
+"Flow" = "انسيابي";
+"Minimal" = "بسيط";
+"WQ Files requires iOS 15 or later." = "يتطلب WQ Files نظام iOS 15 أو أحدث.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "لا يوجد حامل FileProvider؛ اختر مجلدًا ضمن On My iPhone في إعداد hotd0g المحلي";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "لا يوجد حامل FileProvider، ومسار الإشارة المرجعية العادي مرفوض في نسخة iOS هذه؛ اختر مجلدًا ضمن On My iPhone في إعداد hotd0g المحلي";
+"failed" = "فشل";
+
+/* media errors */
+"the player failed" = "فشل المشغّل";
+"The file could not be read" = "تعذّرت قراءة الملف";
+"read past the end of the file" = "قراءة تتجاوز نهاية الملف";
+"the file changed while it was playing" = "تغيّر الملف أثناء التشغيل";
+"the file is shorter than when it was opened" = "الملف أقصر مما كان عليه عند فتحه";
+"Locations" = "المواقع";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

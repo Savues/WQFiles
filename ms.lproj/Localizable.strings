@@ -1344,3 +1344,66 @@
 "Choose On My iPhone folder" = "Pilih Folder Pada iPhone Saya";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g tidak menjawab dalam masa. Perkhidmatan Pintasan Siri mungkin perlahan atau tersekat: mulakan semula peranti (atau, jika di-jailbreak, tamatkan siriactionsd) dan cuba lagi; lihat Log.";
 "Access Route" = "Laluan Akses";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Primitif pelepasan sandbox yang manakah mencapai fail. Automatik menggunakan worse_query dan beralih kepada hotd0g; Prefer hotd0g mencuba hotd0g dahulu; worse_query only tidak pernah menggunakannya. Pada iOS 16/17/18, worse_query tidak wujud, jadi hotd0g sentiasa digunakan (pada iOS 18 ia memerlukan pembawa FileProvider; iOS 16/17 tidak memerlukan). Di tempat worse_query berfungsi, Prefer hotd0g kekal menggunakan worse_query jika hotd0g tiada pembawa, jadi ia tidak pernah meminta folder.";
+"hotd0g Can't Connect" = "hotd0g Tidak Dapat Menyambung";
+"%@\n\nSee Log for details." = "%@\n\nLihat Log untuk butiran.";
+"Using worse_query" = "Menggunakan worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g tidak dapat menyenaraikan folder tanpa pembawa, jadi WQ Files kekal menggunakan worse_query, yang sudah berfungsi di sini. Untuk penyenaraian langsung yang lebih pantas, sediakan folder dalam hotd0g Local Setup.";
+"Testing hotd0g" = "Menguji hotd0g";
+"Connecting to Siri Shortcuts and listing the app folders…" = "Menyambung ke Siri Shortcuts dan menyenaraikan folder aplikasi…";
+"Set Up hotd0g Without iCloud" = "Sediakan hotd0g Tanpa iCloud";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pilih mana-mana folder di bawah On My iPhone. WQ Files menyimpan penanda buku FileProvider untuk hotd0g; folder itu sendiri tidak dibaca, disalin atau diubah. Anda hanya perlu melakukan ini semula jika penanda buku yang disimpan tidak lagi berfungsi.";
+"Choose Folder" = "Pilih Folder";
+"Local Setup Failed" = "Persediaan Setempat Gagal";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Item yang dipilih tidak memberikan penanda buku FileProvider. Pilih folder di bawah On My iPhone atau pembekal fail lain. Lihat Log untuk butiran.";
+"hotd0g Still Can't Connect" = "hotd0g Masih Tidak Dapat Menyambung";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Pembawa telah disimpan, tetapi hotd0g tidak dapat menyenaraikan folder: %@\n\nLihat Log untuk butiran.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Persediaan Setempat hotd0g: pada iOS 18 dan iOS 27 hotd0g memerlukan penanda buku FileProvider; iOS 16/17 tidak memerlukan. Dengan iCloud Drive dimatikan, pilih folder di bawah On My iPhone sekali; folder yang dipilih tidak dibaca. Di tempat worse_query sudah berfungsi, ini pilihan — hanya untuk penyenaraian langsung hotd0g yang lebih pantas. Pada iOS 18 dan iOS 27.3 yang ditampal, WQ Files menyenaraikan folder aplikasi melalui hotd0g dan bukannya mengimbas semua fail.";
+"%@. The previous data was put back.%@" = "%@. Data sebelumnya telah dikembalikan.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, dan mengembalikan data sebelumnya juga gagal (%@). Ia ada dalam sandaran %@; lihat Log.%@";
+"%@ Some selected backups may still exist." = "%@ Sesetengah sandaran yang dipilih mungkin masih wujud.";
+"Cannot inspect the backup manifest (errno %d)" = "Tidak dapat memeriksa manifes sandaran (errno %d)";
+"%@ is not a directory" = "%@ bukan direktori";
+"Could not restore %@" = "Tidak dapat memulihkan %@";
+"The restore recovery journal is unreadable" = "Jurnal pemulihan tidak dapat dibaca";
+"Cannot create the restore recovery folder" = "Tidak dapat mencipta folder pemulihan";
+"Cannot write the restore recovery journal" = "Tidak dapat menulis jurnal pemulihan";
+"Cannot remove the completed restore journal" = "Tidak dapat membuang jurnal pemulihan yang selesai";
+"Cannot remove the restore recovery journal" = "Tidak dapat membuang jurnal pemulihan";
+"cleanup failed" = "pembersihan gagal";
+"Flow" = "Aliran";
+"Minimal" = "Minimalis";
+"WQ Files requires iOS 15 or later." = "WQ Files memerlukan iOS 15 atau lebih baru.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "tiada pembawa FileProvider; pilih folder di bawah On My iPhone dalam hotd0g Local Setup";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "tiada pembawa FileProvider, dan laluan penanda buku biasa ditolak pada versi iOS ini; pilih folder di bawah On My iPhone dalam hotd0g Local Setup";
+"failed" = "gagal";
+
+/* media errors */
+"the player failed" = "pemain gagal";
+"The file could not be read" = "Fail tidak dapat dibaca";
+"read past the end of the file" = "membaca melepasi penghujung fail";
+"the file changed while it was playing" = "fail berubah semasa dimainkan";
+"the file is shorter than when it was opened" = "fail lebih pendek daripada semasa dibuka";
+"Locations" = "Lokasi";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

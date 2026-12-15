@@ -16,6 +16,8 @@
 #include <string.h>
 #include <limits.h>
 #include <stdatomic.h>
+#include <errno.h>
+#include <unistd.h>
 
 NSNotificationName const WQServerStateChangedNotification = @"WQServerStateChangedNotification";
 static NSDate *gWQAutostartStartedAt;
@@ -144,6 +146,15 @@ static const NSUInteger kWQWebMaxConnections = 1;   // one request at a time: th
 static const CFTimeInterval kWQWebHeaderSeconds = 20;
 static const size_t kWQWebChunk = 256 * 1024;
 
+// Whether the other end has closed the connection. Looks without taking
+// anything: a request has been read in full when this is asked.
+static BOOL WQWebClientGone(int fd)
+{
+    char byte;
+    ssize_t n = recv(fd, &byte, 1, MSG_PEEK | MSG_DONTWAIT);
+    return n == 0 || (n < 0 && errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR);
+}
+
 static NSString *WQWebEncode(NSString *component)
 {
     static NSCharacterSet *allowed;
@@ -248,6 +259,8 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     NSData *_expectedAuth;
     atomic_bool _stopped;
     NSLock *_publishLock;
+    NSUInteger _authFailures;             // wrong passwords in a row; with _authBlockedUntil under @synchronized(self)
+    CFAbsoluteTime _authBlockedUntil;
 }
 
 - (instancetype)initWithRoot:(NSString *)root title:(NSString *)title rootEntries:(NSArray<WQWebEntry *> *)entries
@@ -458,8 +471,40 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
             [[lines[i] substringFromIndex:colon.location + 1] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
     }
     BOOL isHead = [method isEqualToString:@"HEAD"];
-    if (![self authorized:headers[@"authorization"]]) {
-        if (headers[@"authorization"]) usleep(800000);   // slows down guessing
+    NSTimeInterval blockedFor = 0;
+    BOOL attempt = headers[@"authorization"] != nil;
+    @synchronized (self) { blockedFor = _authBlockedUntil - CFAbsoluteTimeGetCurrent(); }
+    if (attempt && blockedFor > 0) {
+        // Not even looked at: a guess made now must not learn whether it was right.
+        NSDictionary *extra = @{@"Retry-After": [NSString stringWithFormat:@"%.0f", ceil(blockedFor)]};
+        if ([target hasPrefix:@"/api"]) {
+            NSDictionary *body = @{@"ok": @NO, @"error": @"locked", @"retryAfter": @((NSUInteger)ceil(blockedFor))};
+            [self respond:fd status:429 type:@"application/json; charset=utf-8"
+                     body:[NSJSONSerialization dataWithJSONObject:body options:0 error:nil] head:isHead extra:extra];
+        } else {
+            [self respond:fd status:429 type:@"text/plain; charset=utf-8"
+                     body:[WQLocalized(@"WQ Files: password required.") dataUsingEncoding:NSUTF8StringEncoding]
+                     head:isHead extra:extra];
+        }
+        return;
+    }
+    BOOL authorized = [self authorized:headers[@"authorization"]];
+    if (attempt) {
+        @synchronized (self) {
+            if (authorized) {
+                _authFailures = 0;
+            } else {
+                NSTimeInterval lockout = WQWebAuthLockout(++_authFailures);
+                if (lockout > 0) {
+                    _authBlockedUntil = CFAbsoluteTimeGetCurrent() + lockout;
+                    wq_log(@"wifi sharing: %lu wrong passwords in a row; refusing sign-ins for %.0f s",
+                           (unsigned long)_authFailures, lockout);
+                }
+            }
+        }
+    }
+    if (!authorized) {
+        if (attempt) usleep(800000);   // slows down guessing
         if ([target hasPrefix:@"/api"] || [target isEqualToString:@"/llms.txt"]) {
             NSDictionary *body = @{@"ok": @NO, @"error": @"unauthorized",
                                    @"help": @"/api/help",
@@ -1965,10 +2010,28 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
     static dispatch_once_t once;
     dispatch_once(&once, ^{ oneZip = dispatch_semaphore_create(1); });
     while (dispatch_semaphore_wait(oneZip, dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC / 2)) != 0) {
-        if (_stopped) { [NSFileManager.defaultManager removeItemAtPath:dir error:nil]; return; }
+        if (_stopped || WQWebClientGone(fd)) { [NSFileManager.defaultManager removeItemAtPath:dir error:nil]; return; }
     }
-    BOOL ok = wq_zip_write(paths, zip, io, ^BOOL { WQWebServer *me = weakSelf; return !me || me->_stopped; }, nil, NULL, &error);
+    // The archive is built in full before the first byte is sent, so a
+    // browser that left (a closed tab, a reload) went unnoticed until the
+    // end. Looked at four times a second, not for every block written.
+    __block CFAbsoluteTime lastLook = 0;
+    __block BOOL gone = NO;
+    BOOL ok = wq_zip_write(paths, zip, io, ^BOOL {
+        WQWebServer *me = weakSelf;
+        if (!me || me->_stopped || gone) return YES;
+        CFAbsoluteTime now = CFAbsoluteTimeGetCurrent();
+        if (now - lastLook < 0.25) return NO;
+        lastLook = now;
+        gone = WQWebClientGone(fd);
+        return gone;
+    }, nil, NULL, &error);
     dispatch_semaphore_signal(oneZip);
+    if (!ok && gone) {
+        wq_log(@"wifi sharing: the browser left while a ZIP was being built; stopped");
+        [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
+        return;
+    }
     if (!ok) {
         [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
         [self respondError:fd status:500 message:WQLocalizedFormat(@"The ZIP could not be created: %@", error ?: @"?") head:head];
@@ -2221,12 +2284,15 @@ static NSString *WQWebTone(WQWebItem *item)
                       WQWebHTMLEscape(WQLocalized(@"Uploaded.")), WQWebHTMLEscape(WQLocalized(@"Upload failed: %@"))];
         script = @"<script src=\"/app.js\"></script>";
     }
+    NSString *language = WQLanguageInUse();
+    NSString *direction = [NSLocale characterDirectionForLanguage:language] == NSLocaleLanguageDirectionRightToLeft
+        ? @"rtl" : @"ltr";
     return [NSString stringWithFormat:
-        @"<!doctype html><html lang=\"%@\"><head><meta charset=\"utf-8\">"
+        @"<!doctype html><html lang=\"%@\" dir=\"%@\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\">"
         "<title>%@ · WQ Files</title><style>%@</style></head><body%@><div class=\"wrap\">"
         "<div class=\"top\"><div class=\"brand\">WQ FILES · %@</div></div>%@</div>%@</body></html>",
-        WQWebHTMLEscape(NSLocale.preferredLanguages.firstObject ?: @"en"), WQWebHTMLEscape(title), [self styleSheet], attributes,
+        WQWebHTMLEscape(language), direction, WQWebHTMLEscape(title), [self styleSheet], attributes,
         WQWebHTMLEscape(WQLocalized(self.allowEdits ? @"Editable" : (self.allowUploads ? @"Uploads on" : @"Read-only")).uppercaseString), body, script];
 }
 
@@ -2940,39 +3006,27 @@ static NSString *WQContainerPrefix(NSString *root)
     return prefixes[root] ?: root.lastPathComponent;
 }
 
+// Existence test for cache-sourced rows. access(2) needs no sandbox token
+// (unlike wq_stat). A refusal means "we may not look", not "gone", so only a
+// definite ENOENT/ENOTDIR drops a row; EACCES and friends keep it.
+static BOOL WQContainerPathIsDead(NSString *path)
+{
+    if (access(path.fileSystemRepresentation, F_OK) == 0) return NO;
+    return errno == ENOENT || errno == ENOTDIR;
+}
+
 static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
 {
-    NSString *cache = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
-                       stringByAppendingPathComponent:@"wq-container-scan.plist"];
-    NSDictionary *plist = [NSDictionary dictionaryWithContentsOfFile:cache];
-    NSDictionary<NSString *, NSDictionary *> *roots = plist[@"roots"];
     NSMutableArray<WQWebEntry *> *entries = [NSMutableArray new];
-    for (NSString *root in roots) {
-        NSString *prefix = WQContainerPrefix(root);
-        for (NSString *path in roots[root]) {
-            if (!path.length) continue;
-            WQWebEntry *entry = [WQWebEntry new];
-            entry.path = path;
-            entry.label = [NSString stringWithFormat:@"%@ · %@", prefix, path.lastPathComponent];
-            [entries addObject:entry];
-        }
-    }
     NSMutableSet<NSString *> *known = [NSMutableSet set];
-    for (WQWebEntry *entry in entries) [known addObject:entry.path];
-    // Our own refresh (new apps installed since the app last scanned).
-    NSDictionary<NSString *, NSArray<NSString *> *> *refreshed = WQRefreshCachedRoots();
-    for (NSString *root in refreshed) {
-        for (NSString *path in refreshed[root]) {
-            if ([known containsObject:path]) continue;
-            [known addObject:path];
-            WQWebEntry *entry = [WQWebEntry new];
-            entry.path = path;
-            entry.label = [NSString stringWithFormat:@"%@ · %@", WQContainerPrefix(root), path.lastPathComponent];
-            [entries addObject:entry];
-        }
-    }
-    // Direct listing: with hotd0g the container parents open, so the entries
-    // come from the folders themselves instead of the app's scan cache.
+    NSMutableSet<NSString *> *listed = [NSMutableSet set];
+    NSUInteger pruned = 0;
+
+    // Direct listing comes first: when a container parent opens, readdir is
+    // the authority for that root and the caches are skipped for it below.
+    // The old order (cache first, folders only for what is missing) kept
+    // containers deleted since the last scan alive in /api/containers as 404
+    // paths — 209 of 2053 on 0.9.71-wqweb.42.
     NSArray *parents = @[@[@"/private/var/mobile/Containers/Data/Application", @"应用数据"],
                          @[@"/private/var/mobile/Containers/Data/PluginKitPlugin", @"扩展"],
                          @[@"/private/var/mobile/Containers/Data/InternalDaemon", @"守护"],
@@ -2981,6 +3035,8 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
         NSString *parent = pair[0];
         if (!WQRootReachable(parent)) continue;
         NSArray<NSString *> *names = wq_list(parent, NULL);
+        if (!names) continue;   // opened but not listable: keep the caches for it
+        [listed addObject:parent];
         for (NSString *name in names) {
             if (name.length != 36 && ![name containsString:@"."]) continue;
             NSString *path = [parent stringByAppendingPathComponent:name];
@@ -2989,6 +3045,44 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
             WQWebEntry *entry = [WQWebEntry new];
             entry.path = path;
             entry.label = [NSString stringWithFormat:@"%@ · %@", pair[1], name];
+            [entries addObject:entry];
+        }
+    }
+
+    // The app's scan cache: only for roots readdir could not answer (the
+    // System data / System group classes on iOS 27), and never for a row
+    // whose folder is gone.
+    NSString *cache = [NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject
+                       stringByAppendingPathComponent:@"wq-container-scan.plist"];
+    NSDictionary *plist = [NSDictionary dictionaryWithContentsOfFile:cache];
+    NSDictionary<NSString *, NSDictionary *> *roots = plist[@"roots"];
+    for (NSString *root in roots) {
+        if ([listed containsObject:root]) continue;
+        NSString *prefix = WQContainerPrefix(root);
+        for (NSString *path in roots[root]) {
+            if (!path.length) continue;
+            if (WQContainerPathIsDead(path)) { pruned++; continue; }
+            if ([known containsObject:path]) continue;
+            [known addObject:path];
+            WQWebEntry *entry = [WQWebEntry new];
+            entry.path = path;
+            entry.label = [NSString stringWithFormat:@"%@ · %@", prefix, path.lastPathComponent];
+            [entries addObject:entry];
+        }
+    }
+    // Our own refresh (new apps installed since the app last scanned): same
+    // rule, a listed root already carries the truth.
+    NSDictionary<NSString *, NSArray<NSString *> *> *refreshed = WQRefreshCachedRoots();
+    for (NSString *root in refreshed) {
+        if ([listed containsObject:root]) continue;
+        for (NSString *path in refreshed[root]) {
+            if (!path.length) continue;
+            if (WQContainerPathIsDead(path)) { pruned++; continue; }
+            if ([known containsObject:path]) continue;
+            [known addObject:path];
+            WQWebEntry *entry = [WQWebEntry new];
+            entry.path = path;
+            entry.label = [NSString stringWithFormat:@"%@ · %@", WQContainerPrefix(root), path.lastPathComponent];
             [entries addObject:entry];
         }
     }
@@ -3005,24 +3099,30 @@ static NSArray<WQWebEntry *> *WQAllContainerEntries(NSString **summary)
         entry.label = [NSString stringWithFormat:@"%@ · %@", pair[1], path.lastPathComponent];
         [entries addObject:entry];
     }
-    // App Groups: the cached scan first (complete), then whatever MCM is
-    // willing to list (usually only the app's own groups).
-    NSMutableArray<NSString *> *groupPaths = [NSMutableArray arrayWithArray:WQAppGroupCachedPaths()];
-    [groupPaths addObjectsFromArray:WQMCMContainerPaths(7)];
-    for (NSString *path in groupPaths) {
-        if ([known containsObject:path]) continue;
-        [known addObject:path];
-        WQWebEntry *entry = [WQWebEntry new];
-        entry.path = path;
-        entry.label = [NSString stringWithFormat:@"%@ · %@", WQContainerPrefixForPath(path), path.lastPathComponent];
-        [entries addObject:entry];
+    // App Groups: readdir already answered when that root was listable;
+    // otherwise the cached scan first (complete), then MCM.
+    if (![listed containsObject:@"/private/var/mobile/Containers/Shared/AppGroup"]) {
+        NSMutableArray<NSString *> *groupPaths = [NSMutableArray arrayWithArray:WQAppGroupCachedPaths()];
+        [groupPaths addObjectsFromArray:WQMCMContainerPaths(7)];
+        for (NSString *path in groupPaths) {
+            if (!path.length) continue;
+            if (WQContainerPathIsDead(path)) { pruned++; continue; }
+            if ([known containsObject:path]) continue;
+            [known addObject:path];
+            WQWebEntry *entry = [WQWebEntry new];
+            entry.path = path;
+            entry.label = [NSString stringWithFormat:@"%@ · %@", WQContainerPrefixForPath(path), path.lastPathComponent];
+            [entries addObject:entry];
+        }
     }
     [entries sortUsingComparator:^NSComparisonResult(WQWebEntry *a, WQWebEntry *b) {
         return [a.label localizedStandardCompare:b.label];
     }];
+    if (pruned) wq_log(@"containers: skipped %lu stale path(s)", (unsigned long)pruned);
     if (summary) {
-        *summary = [NSString stringWithFormat:@"%lu containers from the scan cache (%@)",
-                    (unsigned long)entries.count, plist[@"fullAt"] ? @"cached" : @"empty"];
+        *summary = [NSString stringWithFormat:@"%lu containers (%lu stale skipped, %@)",
+                    (unsigned long)entries.count, (unsigned long)pruned,
+                    plist[@"fullAt"] ? @"scan cache" : @"no scan cache"];
     }
     return entries;
 }

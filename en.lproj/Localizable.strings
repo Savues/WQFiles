@@ -1360,3 +1360,50 @@
 "Service is not running." = "Service is not running.";
 
 "· %lu containers" = "· %lu containers";
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder.";
+"hotd0g Can't Connect" = "hotd0g Can't Connect";
+"%@\n\nSee Log for details." = "%@\n\nSee Log for details.";
+"Using worse_query" = "Using worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup.";
+"Testing hotd0g" = "Testing hotd0g";
+"Connecting to Siri Shortcuts and listing the app folders…" = "Connecting to Siri Shortcuts and listing the app folders…";
+"Set Up hotd0g Without iCloud" = "Set Up hotd0g Without iCloud";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working.";
+"Choose Folder" = "Choose Folder";
+"Local Setup Failed" = "Local Setup Failed";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details.";
+"hotd0g Still Can't Connect" = "hotd0g Still Can't Connect";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files.";
+"%@. The previous data was put back.%@" = "%@. The previous data was put back.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@";
+"%@ Some selected backups may still exist." = "%@ Some selected backups may still exist.";
+"Cannot inspect the backup manifest (errno %d)" = "Cannot inspect the backup manifest (errno %d)";
+"%@ is not a directory" = "%@ is not a directory";
+"Could not restore %@" = "Could not restore %@";
+"The restore recovery journal is unreadable" = "The restore recovery journal is unreadable";
+"Cannot create the restore recovery folder" = "Cannot create the restore recovery folder";
+"Cannot write the restore recovery journal" = "Cannot write the restore recovery journal";
+"Cannot remove the completed restore journal" = "Cannot remove the completed restore journal";
+"Cannot remove the restore recovery journal" = "Cannot remove the restore recovery journal";
+"cleanup failed" = "cleanup failed";
+"Flow" = "Flow";
+"Minimal" = "Minimal";
+"WQ Files requires iOS 15 or later." = "WQ Files requires iOS 15 or later.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup";
+"failed" = "failed";
+
+/* media errors */
+"the player failed" = "the player failed";
+"The file could not be read" = "The file could not be read";
+"read past the end of the file" = "read past the end of the file";
+"the file changed while it was playing" = "the file changed while it was playing";
+"the file is shorter than when it was opened" = "the file is shorter than when it was opened";
+"Locations" = "Locations";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

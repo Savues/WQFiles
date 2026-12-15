@@ -1344,3 +1344,66 @@
 "Choose On My iPhone folder" = "“எனது iPhone-இல்” கோப்புறையைத் தேர்ந்தெடு";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g உரிய நேரத்தில் பதிலளிக்கவில்லை. Siri Shortcuts சேவை மெதுவாக இருக்கலாம் அல்லது சிக்கியிருக்கலாம்: சாதனத்தை மறுதொடக்கம் செய்து (அல்லது ஜெயில்பிரேக் செய்திருந்தால் siriactionsd-ஐ நிறுத்தி) மீண்டும் முயலவும்; பதிவைப் பார்க்கவும்.";
 "Access Route" = "அணுகல் வழி";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "எந்த சாண்ட்பாக்ஸ்-தப்பிப்பு அடிப்படை முறை கோப்புகளை அடைகிறது. தானியங்கி worse_query-ஐப் பயன்படுத்தி hotd0g-க்கு திரும்புகிறது; hotd0g விருப்பம் முதலில் hotd0g-ஐ முயல்கிறது; worse_query மட்டும் அதை ஒருபோதும் பயன்படுத்தாது. iOS 16/17/18-இல் worse_query இல்லை, எனவே எப்போதும் hotd0g பயன்படுத்தப்படுகிறது (iOS 18-இல் அதற்கு FileProvider கேரியர் தேவை; iOS 16/17-க்கு எதுவும் தேவையில்லை). worse_query வேலை செய்யும் இடத்தில், hotd0g-க்கு கேரியர் இல்லாவிட்டால் hotd0g விருப்பம் worse_query-ஐப் பயன்படுத்துவதைத் தொடர்கிறது, எனவே அது ஒருபோதும் கோப்புறையைக் கேட்காது.";
+"hotd0g Can't Connect" = "hotd0g இணைக்க முடியவில்லை";
+"%@\n\nSee Log for details." = "%@\n\nவிவரங்களுக்கு Log பார்க்கவும்.";
+"Using worse_query" = "worse_query பயன்படுத்தப்படுகிறது";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g கேரியர் இல்லாமல் கோப்புறைகளைப் பட்டியலிட முடியவில்லை, எனவே WQ Files இங்கே ஏற்கனவே வேலை செய்யும் worse_query-ஐப் பயன்படுத்துவதைத் தொடர்கிறது. விரைவான நேரடிப் பட்டியலுக்கு, hotd0g Local Setup-இல் ஒரு கோப்புறையை அமைக்கவும்.";
+"Testing hotd0g" = "hotd0g சோதிக்கப்படுகிறது";
+"Connecting to Siri Shortcuts and listing the app folders…" = "Siri Shortcuts-உடன் இணைந்து ஆப் கோப்புறைகளைப் பட்டியலிடுகிறது…";
+"Set Up hotd0g Without iCloud" = "iCloud இல்லாமல் hotd0g அமைக்கவும்";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "On My iPhone-இன் கீழ் எந்தக் கோப்புறையையும் தேர்ந்தெடுக்கவும். WQ Files hotd0g-க்கான அதன் FileProvider புக்மார்க்கைச் சேமிக்கிறது; கோப்புறை படிக்கப்படவோ நகலெடுக்கப்படவோ மாற்றப்படவோ இல்லை. சேமிக்கப்பட்ட புக்மார்க் வேலை செய்வதை நிறுத்தினால் மட்டுமே இதை மீண்டும் செய்ய வேண்டும்.";
+"Choose Folder" = "கோப்புறையைத் தேர்ந்தெடு";
+"Local Setup Failed" = "உள்ளூர் அமைப்பு தோல்வியடைந்தது";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "தேர்ந்தெடுத்த உருப்படி FileProvider புக்மார்க்கை வழங்கவில்லை. On My iPhone அல்லது வேறு கோப்பு வழங்குநரின் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும். விவரங்களுக்கு Log பார்க்கவும்.";
+"hotd0g Still Can't Connect" = "hotd0g இன்னும் இணைக்க முடியவில்லை";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "கேரியர் சேமிக்கப்பட்டது, ஆனால் hotd0g ஒரு கோப்புறையைப் பட்டியலிட முடியவில்லை: %@\n\nவிவரங்களுக்கு Log பார்க்கவும்.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g உள்ளூர் அமைவு: iOS 18 மற்றும் iOS 27-இல் hotd0g-க்கு FileProvider புக்மார்க் தேவை; iOS 16/17-க்கு எதுவும் தேவையில்லை. iCloud Drive அணைக்கப்பட்டிருந்தால், ஒருமுறை On My iPhone-இன் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்; தேர்ந்தெடுத்த கோப்புறை படிக்கப்படுவதில்லை. worse_query ஏற்கனவே வேலை செய்யும் இடத்தில், இது விருப்பமானது — hotd0g-இன் விரைவான நேரடிப் பட்டியலுக்கு மட்டுமே. iOS 18 மற்றும் இணைப்பு செய்யப்பட்ட iOS 27.3-இல், WQ Files எல்லாக் கோப்புகளையும் ஸ்கேன் செய்வதற்குப் பதிலாக hotd0g வழியாக ஆப் கோப்புறைகளைப் பட்டியலிடுகிறது.";
+"%@. The previous data was put back.%@" = "%@. முந்தைய தரவு மீண்டும் வைக்கப்பட்டது.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, மேலும் முந்தைய தரவை மீண்டும் வைப்பதும் தோல்வியடைந்தது (%@). அது காப்புநகல் %@-இல் உள்ளது; Log பார்க்கவும்.%@";
+"%@ Some selected backups may still exist." = "%@ தேர்ந்தெடுத்த சில காப்புநகல்கள் இன்னும் இருக்கக்கூடும்.";
+"Cannot inspect the backup manifest (errno %d)" = "காப்புநகல் மேனிஃபெஸ்ட்டை ஆய்வு செய்ய முடியவில்லை (errno %d)";
+"%@ is not a directory" = "%@ ஒரு கோப்பகம் அல்ல";
+"Could not restore %@" = "%@-ஐ மீட்டெடுக்க முடியவில்லை";
+"The restore recovery journal is unreadable" = "மீட்டெடுப்பு மீட்பு ஜர்னல் படிக்க முடியாதது";
+"Cannot create the restore recovery folder" = "மீட்டெடுப்பு மீட்பு கோப்புறையை உருவாக்க முடியவில்லை";
+"Cannot write the restore recovery journal" = "மீட்டெடுப்பு மீட்பு ஜர்னலை எழுத முடியவில்லை";
+"Cannot remove the completed restore journal" = "நிறைவடைந்த மீட்டெடுப்பு ஜர்னலை அகற்ற முடியவில்லை";
+"Cannot remove the restore recovery journal" = "மீட்டெடுப்பு மீட்பு ஜர்னலை அகற்ற முடியவில்லை";
+"cleanup failed" = "சுத்தம் செய்தல் தோல்வியடைந்தது";
+"Flow" = "பாய்வு";
+"Minimal" = "குறைந்தபட்ச";
+"WQ Files requires iOS 15 or later." = "WQ Files-க்கு iOS 15 அல்லது அதற்குப் பிந்தையது தேவை.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider கேரியர் இல்லை; hotd0g Local Setup-இல் On My iPhone-இன் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider கேரியர் இல்லை, மேலும் இந்த iOS பதிப்பில் சாதாரண புக்மார்க் வழி நிராகரிக்கப்படுகிறது; hotd0g Local Setup-இல் On My iPhone-இன் கீழ் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்";
+"failed" = "தோல்வி";
+
+/* media errors */
+"the player failed" = "இயக்கி தோல்வியடைந்தது";
+"The file could not be read" = "கோப்பைப் படிக்க முடியவில்லை";
+"read past the end of the file" = "கோப்பின் முடிவுக்கு அப்பால் படிக்கப்பட்டது";
+"the file changed while it was playing" = "இயக்கத்தின் போது கோப்பு மாறியது";
+"the file is shorter than when it was opened" = "திறந்தபோது இருந்ததை விட கோப்பு சிறியது";
+"Locations" = "இருப்பிடங்கள்";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

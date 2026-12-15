@@ -1344,3 +1344,66 @@
 "Choose On My iPhone folder" = "Tria una carpeta d'Al meu iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g no ha respost a temps. Pot ser que el servei de Dreceres de Siri sigui lent o estigui bloquejat: reinicia el dispositiu (o, amb jailbreak, força la sortida de siriactionsd) i torna-ho a provar; consulta el registre.";
 "Access Route" = "Via d'accés";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Quina primitiva d’escapament del sandbox arriba als fitxers. Automàtic usa worse_query i recorre a hotd0g; Preferir hotd0g prova primer hotd0g; només worse_query no l’usa mai. A iOS 16/17/18 worse_query no existeix, així que hotd0g sempre s’utilitza (a iOS 18 necessita un portador de FileProvider; iOS 16/17 no en necessiten cap). On worse_query funciona, Preferir hotd0g continua utilitzant worse_query si hotd0g no té portador, de manera que mai no demana una carpeta.";
+"hotd0g Can't Connect" = "hotd0g no es pot connectar";
+"%@\n\nSee Log for details." = "%@\n\nConsulteu Log per als detalls.";
+"Using worse_query" = "S’està utilitzant worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g no ha pogut llistar les carpetes sense un portador, així que WQ Files continua utilitzant worse_query, que ja funciona aquí. Per a una llista directa més ràpida, configureu una carpeta a la configuració local de hotd0g.";
+"Testing hotd0g" = "S’està provant hotd0g";
+"Connecting to Siri Shortcuts and listing the app folders…" = "S’està connectant amb Siri Shortcuts i llistant les carpetes d’apps…";
+"Set Up hotd0g Without iCloud" = "Configurar hotd0g sense iCloud";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Trieu qualsevol carpeta a On My iPhone. WQ Files desa el seu marcador de FileProvider per a hotd0g; la carpeta en si no es llegeix, no es copia ni es modifica. Només caldrà repetir-ho si el marcador desat deixa de funcionar.";
+"Choose Folder" = "Triar carpeta";
+"Local Setup Failed" = "Ha fallat la configuració local";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "L’element seleccionat no ha proporcionat cap marcador de FileProvider. Trieu una carpeta a On My iPhone o un altre proveïdor de fitxers. Consulteu Log per als detalls.";
+"hotd0g Still Can't Connect" = "hotd0g encara no es pot connectar";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "El portador està desat, però hotd0g no ha pogut llistar cap carpeta: %@\n\nConsulteu Log per als detalls.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configuració local de hotd0g: a iOS 18 i iOS 27, hotd0g necessita un marcador de FileProvider; iOS 16/17 no en necessiten cap. Amb l’iCloud Drive desactivat, trieu una carpeta a On My iPhone una vegada; la carpeta seleccionada no es llegeix. On worse_query ja funciona, això és opcional — només per a la llista directa més ràpida de hotd0g. A iOS 18 i iOS 27.3 pedaçat, WQ Files llista les carpetes d’apps mitjançant hotd0g en lloc d’escanejar tots els fitxers.";
+"%@. The previous data was put back.%@" = "%@. S’han restaurat les dades anteriors.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, i restaurar les dades anteriors també ha fallat (%@). Són a la còpia de seguretat %@; consulteu el Log.%@";
+"%@ Some selected backups may still exist." = "%@ És possible que encara existeixin algunes còpies de seguretat seleccionades.";
+"Cannot inspect the backup manifest (errno %d)" = "No es pot inspeccionar el manifest de la còpia de seguretat (errno %d)";
+"%@ is not a directory" = "%@ no és una carpeta";
+"Could not restore %@" = "No s’ha pogut restaurar %@";
+"The restore recovery journal is unreadable" = "El diari de recuperació de la restauració no es pot llegir";
+"Cannot create the restore recovery folder" = "No es pot crear la carpeta de recuperació de la restauració";
+"Cannot write the restore recovery journal" = "No es pot escriure el diari de recuperació de la restauració";
+"Cannot remove the completed restore journal" = "No es pot eliminar el diari de restauració completat";
+"Cannot remove the restore recovery journal" = "No es pot eliminar el diari de recuperació de la restauració";
+"cleanup failed" = "ha fallat la neteja";
+"Flow" = "Flux";
+"Minimal" = "Mínim";
+"WQ Files requires iOS 15 or later." = "WQ Files requereix iOS 15 o posterior.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "cap portador de FileProvider; trieu una carpeta a On My iPhone a la configuració local de hotd0g";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "cap portador de FileProvider, i la ruta del marcador simple es rebutja en aquesta versió d’iOS; trieu una carpeta a On My iPhone a la configuració local de hotd0g";
+"failed" = "ha fallat";
+
+/* media errors */
+"the player failed" = "el reproductor ha fallat";
+"The file could not be read" = "No s'ha pogut llegir el fitxer";
+"read past the end of the file" = "s'ha llegit més enllà del final del fitxer";
+"the file changed while it was playing" = "el fitxer ha canviat mentre es reproduïa";
+"the file is shorter than when it was opened" = "el fitxer és més curt que quan es va obrir";
+"Locations" = "Ubicacions";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

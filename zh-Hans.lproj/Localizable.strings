@@ -1360,3 +1360,52 @@
 "Service is not running." = "服务未运行。";
 
 "· %lu containers" = "· %lu 个容器";
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "选择用于访问文件的沙盒逃逸方式。自动会使用 worse_query，失败时回退到 hotd0g；优先 hotd0g 会先尝试 hotd0g；仅 worse_query 则从不使用它。在 iOS 16/17/18 上不存在 worse_query，因此始终使用 hotd0g（在 iOS 18 上需要 FileProvider 载体；iOS 16/17 不需要）。在 worse_query 可用的地方，如果 hotd0g 没有载体，优先 hotd0g 会继续使用 worse_query，因此它从不要求选择文件夹。";
+"hotd0g Can't Connect" = "hotd0g 无法连接";
+"%@\n\nSee Log for details." = "%@\n\n详情请查看 Log。";
+"Using worse_query" = "正在使用 worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g 在没有载体的情况下无法列出文件夹，因此 WQ Files 继续使用在此处已经可用的 worse_query。若要使用更快的直接列表，请在 hotd0g 本地设置中设置一个文件夹。";
+"Testing hotd0g" = "正在测试 hotd0g";
+"Connecting to Siri Shortcuts and listing the app folders…" = "正在连接 Siri Shortcuts 并列出应用文件夹…";
+"Set Up hotd0g Without iCloud" = "在不使用 iCloud 的情况下设置 hotd0g";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "在 On My iPhone 下选择任意文件夹。WQ Files 会为其保存 hotd0g 的 FileProvider 书签；该文件夹本身不会被读取、复制或更改。只有当保存的书签失效时，你才需要再次执行此操作。";
+"Choose Folder" = "选择文件夹";
+"Local Setup Failed" = "本地设置失败";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "所选项目未提供 FileProvider 书签。请在 On My iPhone 或其他文件提供程序下选择一个文件夹。详情请查看 Log。";
+"hotd0g Still Can't Connect" = "hotd0g 仍无法连接";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "载体已保存，但 hotd0g 无法列出文件夹：%@\n\n详情请查看 Log。";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g 本地设置：在 iOS 18 和 iOS 27 上，hotd0g 需要 FileProvider 书签；iOS 16/17 不需要。关闭 iCloud 云盘时，请在 On My iPhone 下选择一个文件夹，只需一次；所选文件夹不会被读取。在 worse_query 已可用的地方，这是可选的——仅用于 hotd0g 更快的直接列表。在 iOS 18 和已修补的 iOS 27.3 上，WQ Files 通过 hotd0g 列出应用文件夹，而不是扫描所有文件。";
+"%@. The previous data was put back.%@" = "%@。之前的数据已放回。%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@，并且放回之前的数据也失败了（%@）。它位于备份 %@ 中；请查看 Log。%@";
+"%@ Some selected backups may still exist." = "%@ 部分所选备份可能仍然存在。";
+"Cannot inspect the backup manifest (errno %d)" = "无法检查备份清单（errno %d）";
+"%@ is not a directory" = "%@ 不是目录";
+"Could not restore %@" = "无法恢复 %@";
+"The restore recovery journal is unreadable" = "恢复恢复日志无法读取";
+"Cannot create the restore recovery folder" = "无法创建恢复恢复文件夹";
+"Cannot write the restore recovery journal" = "无法写入恢复恢复日志";
+"Cannot remove the completed restore journal" = "无法移除已完成的恢复日志";
+"Cannot remove the restore recovery journal" = "无法移除恢复恢复日志";
+"cleanup failed" = "清理失败";
+"Flow" = "流式";
+"Minimal" = "极简";
+"WQ Files requires iOS 15 or later." = "WQ Files 需要 iOS 15 或更高版本。";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "没有 FileProvider 载体；请在 hotd0g 本地设置中的 On My iPhone 下选择一个文件夹";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "没有 FileProvider 载体，并且在此 iOS 版本上普通书签途径被拒绝；请在 hotd0g 本地设置中的 On My iPhone 下选择一个文件夹";
+"failed" = "失败";
+
+/* media errors */
+"the player failed" = "播放器运行失败";
+"The file could not be read" = "无法读取该文件";
+"read past the end of the file" = "读取超出文件末尾";
+"the file changed while it was playing" = "播放时文件已更改";
+"the file is shorter than when it was opened" = "文件比打开时更短";
+"Locations" = "位置";
+
+/* LAN server */
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

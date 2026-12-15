@@ -1344,3 +1344,66 @@
 "Choose On My iPhone folder" = "“আমার iPhone-এ” ফোল্ডার বেছে নিন";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g সময়মতো সাড়া দেয়নি। Siri Shortcuts পরিষেবা ধীর বা আটকে থাকতে পারে: ডিভাইস রিস্টার্ট করুন (বা জেলব্রেক করা থাকলে siriactionsd বন্ধ করুন) এবং আবার চেষ্টা করুন; লগ দেখুন।";
 "Access Route" = "অ্যাক্সেস পথ";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "কোন স্যান্ডবক্স-এস্কেপ প্রিমিটিভ ফাইল পর্যন্ত পৌঁছায়। স্বয়ংক্রিয় worse_query ব্যবহার করে এবং hotd0g-এ ফিরে যায়; hotd0g পছন্দ আগে hotd0g চেষ্টা করে; শুধু worse_query কখনও এটি ব্যবহার করে না। iOS 16/17/18-এ worse_query নেই, তাই সবসময় hotd0g ব্যবহৃত হয় (iOS 18-এ এটির জন্য FileProvider ক্যারিয়ার দরকার; iOS 16/17-এর কিছুই দরকার নেই)। যেখানে worse_query কাজ করে, hotd0g-এর ক্যারিয়ার না থাকলে hotd0g পছন্দ worse_query ব্যবহার চালিয়ে যায়, তাই এটি কখনও ফোল্ডার চায় না।";
+"hotd0g Can't Connect" = "hotd0g সংযোগ করতে পারছে না";
+"%@\n\nSee Log for details." = "%@\n\nবিস্তারিতের জন্য Log দেখুন।";
+"Using worse_query" = "worse_query ব্যবহার করা হচ্ছে";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g ক্যারিয়ার ছাড়া ফোল্ডার তালিকাভুক্ত করতে পারেনি, তাই WQ Files worse_query ব্যবহার চালিয়ে যায়, যা এখানে আগেই কাজ করে। দ্রুত সরাসরি তালিকার জন্য, hotd0g Local Setup-এ একটি ফোল্ডার সেট করুন।";
+"Testing hotd0g" = "hotd0g পরীক্ষা করা হচ্ছে";
+"Connecting to Siri Shortcuts and listing the app folders…" = "Siri Shortcuts-এ সংযোগ করা হচ্ছে এবং অ্যাপ ফোল্ডার তালিকাভুক্ত করা হচ্ছে…";
+"Set Up hotd0g Without iCloud" = "iCloud ছাড়া hotd0g সেট আপ করুন";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "On My iPhone-এর অধীনে যেকোনো ফোল্ডার বাছুন। WQ Files hotd0g-এর জন্য তার FileProvider বুকমার্ক সংরক্ষণ করে; ফোল্ডারটি নিজে পড়া, কপি বা পরিবর্তন করা হয় না। সংরক্ষিত বুকমার্ক কাজ করা বন্ধ করলেই কেবল আপনাকে এটি আবার করতে হবে।";
+"Choose Folder" = "ফোল্ডার বাছুন";
+"Local Setup Failed" = "স্থানীয় সেটআপ ব্যর্থ হয়েছে";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "নির্বাচিত আইটেমটি FileProvider বুকমার্ক দেয়নি। On My iPhone বা অন্য ফাইল প্রদানকারীর অধীনে একটি ফোল্ডার বাছুন। বিস্তারিতের জন্য Log দেখুন।";
+"hotd0g Still Can't Connect" = "hotd0g এখনও সংযোগ করতে পারছে না";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "ক্যারিয়ার সংরক্ষিত হয়েছে, কিন্তু hotd0g কোনো ফোল্ডার তালিকাভুক্ত করতে পারেনি: %@\n\nবিস্তারিতের জন্য Log দেখুন।";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g লোকাল সেটআপ: iOS 18 এবং iOS 27-এ hotd0g-এর FileProvider বুকমার্ক দরকার; iOS 16/17-এর কিছুই দরকার নেই। iCloud Drive বন্ধ থাকলে, একবার On My iPhone-এর অধীনে একটি ফোল্ডার বাছুন; নির্বাচিত ফোল্ডার পড়া হয় না। যেখানে worse_query আগেই কাজ করে, এটি ঐচ্ছিক — শুধু hotd0g-এর দ্রুততর সরাসরি তালিকার জন্য। iOS 18 এবং প্যাচ করা iOS 27.3-এ, WQ Files সমস্ত ফাইল স্ক্যান না করে hotd0g-এর মাধ্যমে অ্যাপ ফোল্ডার তালিকাভুক্ত করে।";
+"%@. The previous data was put back.%@" = "%@. আগের ডেটা ফিরিয়ে রাখা হয়েছে।%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, এবং আগের ডেটা ফিরিয়ে রাখাও ব্যর্থ হয়েছে (%@)। এটি ব্যাকআপ %@-এ আছে; Log দেখুন।%@";
+"%@ Some selected backups may still exist." = "%@ নির্বাচিত কিছু ব্যাকআপ এখনও থাকতে পারে।";
+"Cannot inspect the backup manifest (errno %d)" = "ব্যাকআপ ম্যানিফেস্ট পরিদর্শন করা যাচ্ছে না (errno %d)";
+"%@ is not a directory" = "%@ কোনো ডিরেক্টরি নয়";
+"Could not restore %@" = "%@ পুনরুদ্ধার করা যায়নি";
+"The restore recovery journal is unreadable" = "রিস্টোর রিকভারি জার্নাল পড়া যাচ্ছে না";
+"Cannot create the restore recovery folder" = "রিস্টোর রিকভারি ফোল্ডার তৈরি করা যাচ্ছে না";
+"Cannot write the restore recovery journal" = "রিস্টোর রিকভারি জার্নাল লেখা যাচ্ছে না";
+"Cannot remove the completed restore journal" = "সম্পূর্ণ হওয়া রিস্টোর জার্নাল সরানো যাচ্ছে না";
+"Cannot remove the restore recovery journal" = "রিস্টোর রিকভারি জার্নাল সরানো যাচ্ছে না";
+"cleanup failed" = "ক্লিনআপ ব্যর্থ হয়েছে";
+"Flow" = "প্রবাহ";
+"Minimal" = "ন্যূনতম";
+"WQ Files requires iOS 15 or later." = "WQ Files-এর জন্য iOS 15 বা তার পরের সংস্করণ প্রয়োজন।";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "কোনো FileProvider ক্যারিয়ার নেই; hotd0g Local Setup-এ On My iPhone-এর অধীনে একটি ফোল্ডার বাছুন";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "কোনো FileProvider ক্যারিয়ার নেই, এবং এই iOS সংস্করণে সাধারণ বুকমার্ক পথ প্রত্যাখ্যাত হয়; hotd0g Local Setup-এ On My iPhone-এর অধীনে একটি ফোল্ডার বাছুন";
+"failed" = "ব্যর্থ";
+
+/* media errors */
+"the player failed" = "প্লেয়ার ব্যর্থ হয়েছে";
+"The file could not be read" = "ফাইলটি পড়া যায়নি";
+"read past the end of the file" = "ফাইলের শেষের বাইরে পড়া হয়েছে";
+"the file changed while it was playing" = "চলানোর সময় ফাইলটি বদলে গেছে";
+"the file is shorter than when it was opened" = "খোলার সময়ের চেয়ে ফাইলটি ছোট";
+"Locations" = "অবস্থান";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

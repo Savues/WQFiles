@@ -1344,3 +1344,66 @@
 "Choose On My iPhone folder" = "Vali kaust asukohas „Minu iPhone'is”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ei vastanud õigeaegselt. Siri Shortcuts teenus võib olla aeglane või kinni jäänud: taaskäivitage seade (või jailbreak'itud seadmes sulgege siriactionsd) ja proovige uuesti; vaadake logi.";
 "Access Route" = "Juurdepääsutee";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Milline liivakastist väljumise primitiiv jõuab failideni. Automaatne kasutab worse_query-d ja langeb tagasi hotd0g peale; Eelista hotd0g proovib esmalt hotd0g-d; Ainult worse_query ei kasuta seda kunagi. iOS 16/17/18 puhul worse_query puudub, seega kasutatakse alati hotd0g-d (iOS 18 puhul vajab see FileProvider kandjat; iOS 16/17 ei vaja ühtegi). Seal, kus worse_query töötab, jätkab Eelista hotd0g worse_query kasutamist, kui hotd0g-il kandjat pole, seega ei küsita kunagi kausta.";
+"hotd0g Can't Connect" = "hotd0g ei saa ühendust";
+"%@\n\nSee Log for details." = "%@\n\nÜksikasju vt Log.";
+"Using worse_query" = "Kasutusel worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g ei suutnud kaustu ilma kandjata loetleda, seega WQ Files jätkab worse_query kasutamist, mis siin juba töötab. Kiiremaks otseloenduseks seadistage kaust hotd0g kohalikus seadistuses.";
+"Testing hotd0g" = "hotd0g testimine";
+"Connecting to Siri Shortcuts and listing the app folders…" = "Ühendamine Siri Shortcutsiga ja rakenduste kaustade loendamine…";
+"Set Up hotd0g Without iCloud" = "hotd0g seadistamine ilma iCloudita";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Valige ükskõik milline kaust jaotises On My iPhone. WQ Files salvestab hotd0g jaoks FileProvider-i järjehoidja; kausta ennast ei loeta, ei kopeerita ega muudeta. Seda tuleb uuesti teha ainult siis, kui salvestatud järjehoidja lakkab töötamast.";
+"Choose Folder" = "Vali kaust";
+"Local Setup Failed" = "Kohalik seadistamine ebaõnnestus";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valitud üksus ei andnud FileProvider-i järjehoidjat. Valige kaust jaotises On My iPhone või mõne muu failiteenuse pakkuja juures. Üksikasju vt Log.";
+"hotd0g Still Can't Connect" = "hotd0g ei saa endiselt ühendust";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Kandja on salvestatud, kuid hotd0g ei suutnud kausta loetleda: %@\n\nÜksikasju vt Log.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g kohalik seadistus: iOS 18 ja iOS 27 puhul vajab hotd0g FileProvider-i järjehoidjat; iOS 16/17 ei vaja seda. Kui iCloud Drive on väljas, valige üks kord kaust jaotises On My iPhone; valitud kausta ei loeta. Seal, kus worse_query juba töötab, on see valikuline — ainult hotd0g kiirema otseloenduse jaoks. iOS 18 ja parandatud iOS 27.3 puhul loendab WQ Files rakenduste kaustu hotd0g kaudu, mitte ei skaneeri kõiki faile.";
+"%@. The previous data was put back.%@" = "%@. Eelmised andmed taastati.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ja ka eelmiste andmete taastamine ebaõnnestus (%@). Need on varukoopias %@; vt Log.%@";
+"%@ Some selected backups may still exist." = "%@ Mõned valitud varukoopiad võivad veel alles olla.";
+"Cannot inspect the backup manifest (errno %d)" = "Varukoopia manifesti ei saa kontrollida (errno %d)";
+"%@ is not a directory" = "%@ ei ole kaust";
+"Could not restore %@" = "%@ ei õnnestunud taastada";
+"The restore recovery journal is unreadable" = "Taastamise päevik on loetamatu";
+"Cannot create the restore recovery folder" = "Taastamise kausta ei saa luua";
+"Cannot write the restore recovery journal" = "Taastamise päevikut ei saa kirjutada";
+"Cannot remove the completed restore journal" = "Lõpetatud taastamise päevikut ei saa eemaldada";
+"Cannot remove the restore recovery journal" = "Taastamise päevikut ei saa eemaldada";
+"cleanup failed" = "puhastamine ebaõnnestus";
+"Flow" = "Voog";
+"Minimal" = "Minimaalne";
+"WQ Files requires iOS 15 or later." = "WQ Files vajab iOS-i 15 või uhemat.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider-i kandja puudub; valige kaust jaotises On My iPhone hotd0g kohalikus seadistuses";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider-i kandja puudub ja tavaline järjehoidja tee lükatakse selles iOS-i versioonis tagasi; valige kaust jaotises On My iPhone hotd0g kohalikus seadistuses";
+"failed" = "ebaõnnestus";
+
+/* media errors */
+"the player failed" = "esitaja nurjus";
+"The file could not be read" = "Faili ei õnnestunud lugeda";
+"read past the end of the file" = "lugemine üle faili lõpu";
+"the file changed while it was playing" = "fail muutus esitamise ajal";
+"the file is shorter than when it was opened" = "fail on lühem kui avamisel";
+"Locations" = "Asukohad";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

@@ -1344,3 +1344,66 @@
 "Choose On My iPhone folder" = "Odaberi mapu u „Na mom iPhoneu”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g nije odgovorio na vrijeme. Usluga Siri prečaci možda je spora ili je zapela: ponovno pokrenite uređaj (ili, s jailbreakom, prekinite siriactionsd) i pokušajte ponovno; pogledajte Zapisnik.";
 "Access Route" = "Put pristupa";
+
+/* hotd0g dialogs, restore errors and UI labels */
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Koji primitiv za bijeg iz pješčanika doseže datoteke. Automatski koristi worse_query i vraća se na hotd0g; Preferiraj hotd0g prvo pokušava hotd0g; samo worse_query ga nikad ne koristi. U iOS-u 16/17/18 worse_query ne postoji, pa se hotd0g uvijek koristi (na iOS-u 18 potreban mu je nositelj FileProvider; iOS 16/17 ne trebaju nijedan). Gdje worse_query radi, Preferiraj hotd0g nastavlja koristiti worse_query ako hotd0g nema nositelja, pa nikad ne traži mapu.";
+"hotd0g Can't Connect" = "hotd0g se ne može povezati";
+"%@\n\nSee Log for details." = "%@\n\nPojedinosti su u Log.";
+"Using worse_query" = "Koristi se worse_query";
+"hotd0g couldn't list the folders without a carrier, so WQ Files keeps using worse_query, which already works here. For the faster direct listing, set up a folder in hotd0g Local Setup." = "hotd0g nije mogao izlistati mape bez nositelja, pa WQ Files nastavlja koristiti worse_query, koji ovdje već radi. Za brži izravni popis postavite mapu u hotd0g Local Setup.";
+"Testing hotd0g" = "Testiranje hotd0g";
+"Connecting to Siri Shortcuts and listing the app folders…" = "Povezivanje sa Siri Shortcuts i izlistavanje mapa aplikacije…";
+"Set Up hotd0g Without iCloud" = "Postavi hotd0g bez iCloud";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Odaberite bilo koju mapu u On My iPhone. WQ Files sprema oznaku FileProvider za hotd0g; sama mapa se ne čita, ne kopira niti ne mijenja. To morate ponovno učiniti samo ako spremljena oznaka prestane raditi.";
+"Choose Folder" = "Odaberi mapu";
+"Local Setup Failed" = "Lokalno postavljanje nije uspjelo";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Odabrana stavka nije pružila oznaku FileProvider. Odaberite mapu u On My iPhone ili kod drugog pružatelja datoteka. Pojedinosti su u Log.";
+"hotd0g Still Can't Connect" = "hotd0g se još ne može povezati";
+"The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nositelj je spremljen, ali hotd0g nije mogao izlistati mapu: %@\n\nPojedinosti su u Log.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokalno postavljanje hotd0g: u iOS-u 18 i iOS-u 27 hotd0g treba oznaku FileProvider; iOS 16/17 ne trebaju nijednu. Kada je iCloud Drive isključen, jednom odaberite mapu u On My iPhone; odabrana mapa se ne čita. Gdje worse_query već radi, to je neobavezno — samo za hotd0g brži izravni popis. Na iOS-u 18 i u zakrpljenom iOS-u 27.3 WQ Files izlistava mape aplikacija preko hotd0g umjesto skeniranja svih datoteka.";
+"%@. The previous data was put back.%@" = "%@. Prethodni podaci su vraćeni.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, a vraćanje prethodnih podataka također nije uspjelo (%@). Nalaze se u sigurnosnoj kopiji %@; pogledajte Log.%@";
+"%@ Some selected backups may still exist." = "%@ Neke odabrane sigurnosne kopije možda još postoje.";
+"Cannot inspect the backup manifest (errno %d)" = "Nije moguće pregledati manifest sigurnosne kopije (errno %d)";
+"%@ is not a directory" = "%@ nije mapa";
+"Could not restore %@" = "Nije bilo moguće vratiti %@";
+"The restore recovery journal is unreadable" = "Dnevnik oporavka vraćanja nije čitljiv";
+"Cannot create the restore recovery folder" = "Nije moguće stvoriti mapu oporavka vraćanja";
+"Cannot write the restore recovery journal" = "Nije moguće zapisati dnevnik oporavka vraćanja";
+"Cannot remove the completed restore journal" = "Nije moguće ukloniti dovršeni dnevnik vraćanja";
+"Cannot remove the restore recovery journal" = "Nije moguće ukloniti dnevnik oporavka vraćanja";
+"cleanup failed" = "čišćenje nije uspjelo";
+"Flow" = "Tok";
+"Minimal" = "Minimalan";
+"WQ Files requires iOS 15 or later." = "WQ Files zahtijeva iOS 15 ili noviji.";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nema nositelja FileProvider; odaberite mapu u On My iPhone u hotd0g Local Setup";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nema nositelja FileProvider, a uobičajeni put preko oznaka odbijen je u ovoj verziji iOS-a; odaberite mapu u On My iPhone u hotd0g Local Setup";
+"failed" = "nije uspjelo";
+
+/* media errors */
+"the player failed" = "reproduktor je zakazao";
+"The file could not be read" = "Datoteku nije moguće pročitati";
+"read past the end of the file" = "čitanje preko kraja datoteke";
+"the file changed while it was playing" = "datoteka se promijenila tijekom reprodukcije";
+"the file is shorter than when it was opened" = "datoteka je kraća nego pri otvaranju";
+"Locations" = "Lokacije";
+
+/* LAN server */
+"Access check passed · Service running" = "Access check passed · Service running";
+"Access check passed · Service stopped" = "Access check passed · Service stopped";
+"Service stopped · Tap to start" = "Service stopped · Tap to start";
+"Service running" = "Service running";
+"Wi-Fi service" = "Wi-Fi service";
+"Not running" = "Not running";
+"Stop service" = "Stop service";
+"Start service" = "Start service";
+"%lu containers" = "%lu containers";
+"Copy address and password" = "Copy address and password";
+"Running for %@ · %lu requests" = "Running for %@ · %lu requests";
+"Service is not running." = "Service is not running.";
+"· %lu containers" = "· %lu containers";
+"No permission." = "No permission.";
+"Editable" = "Editable";
+"Allow Edits" = "Allow Edits";
+"Start at Launch" = "Start at Launch";
+"Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";

@@ -130,8 +130,10 @@ static NSString *WQCacheCustomPaths(NSArray<WQCacheItem *> *items)
 {
     NSMutableArray *paths = [NSMutableArray new];
     for (WQCacheItem *item in items) {
-        if (item.customRelative)
-            [paths addObject:[NSString stringWithFormat:@"%@ · %@", item.bundleID, item.customRelative]];
+        if (!item.customRelative.length) continue;
+        NSString *owner = item.bundleID.length ? item.bundleID : item.name;
+        [paths addObject:owner.length ? [NSString stringWithFormat:@"%@ · %@", owner, item.customRelative]
+                                      : item.customRelative];
     }
     return [paths componentsJoinedByString:@"\n"];
 }
@@ -552,7 +554,7 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     NSString *_status;   // scan / clean progress, nil when idle
     NSString *_listNote; // what the navigation prompt would say, where the tab bar covers it
     NSString *_result;   // last clean result
-    BOOL _scanning, _cleaning, _scanLimited, _cleanRequiresRescan;
+    BOOL _scanning, _cleaning, _cleanRequiresRescan;
     // A refresh asked for while cleaning runs once the cleaning has ended:
     // a scan must not replace the list (or the Stop button) under it.
     BOOL _refreshAfterClean, _rescanAfterClean;
@@ -737,9 +739,12 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
 {
     for (WQCacheItem *it in _items) {
         if (!it.wasExcluded || it.crashLogs || wq_app_excluded(it.bundleID)) continue;
-        // Included again: selected as a fresh scan would select it.
+        // Included again: selected as a fresh scan would select it, which
+        // keeps a row the user unchecked by hand unchecked (the same rule as
+        // in scanTaskChanged).
         it.wasExcluded = NO;
-        it.selected = !it.limited && (!it.customRelative || it.customAutoSelect);
+        it.selected = !it.limited && (!it.customRelative || it.customAutoSelect) &&
+            ![_handDeselected containsObject:WQCacheSelectionKey(it)];
     }
     [self rebuildVisibleItems];
     [self.tableView reloadData];
@@ -898,7 +903,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     _scanning = YES;
     _scanProgress = 0;
     _scanBytes = 0;
-    _scanLimited = NO;
     _cleanRequiresRescan = NO;
     _result = nil;
     [self updateButtons];
@@ -1308,6 +1312,10 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
     // Not during a scan or clean: the browser would show a tree that changes underneath it.
     if (indexPath.section == 0 || _scanning || _cleaning) return nil;
     WQCacheItem *item = self.visibleItems[(NSUInteger)indexPath.row];
+    // Rows restored from a damaged journal can lack targets; the menu indexes
+    // them without the validation that cleaning does, so refuse it here.
+    if (item.targets.count == 0) return nil;
+    if (!item.customRelative && !item.crashLogs && item.targets.count != 2) return nil;
     __weak typeof(self) weakSelf = self;
     return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil
                                                     actionProvider:^UIMenu *(NSArray<UIMenuElement *> *__unused suggested) {
@@ -1484,7 +1492,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
             dispatch_async(dispatch_get_main_queue(), ^{
                 self->_cleaning = NO;
                 self->_cleanCancellation = nil;
-                self->_scanLimited = YES;
                 self->_cleanRequiresRescan = YES;
                 self->_status = nil;
                 BOOL rescanned = [self rescanAfterClean:NO];
@@ -1538,7 +1545,6 @@ static NSString *WQCacheSelectionKey(WQCacheItem *item)
                 return;
             }
             if (validationFailure) {
-                self->_scanLimited = YES;
                 self->_cleanRequiresRescan = YES;
                 self->_status = nil;
                 BOOL rescanned = [self rescanAfterClean:NO];
