@@ -18,6 +18,7 @@
 #include <stdatomic.h>
 #include <errno.h>
 #include <unistd.h>
+#include <stdlib.h>
 
 NSNotificationName const WQServerStateChangedNotification = @"WQServerStateChangedNotification";
 static NSDate *gWQAutostartStartedAt;
@@ -1091,6 +1092,7 @@ static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger co
 "    GET /api/ls?p=<key>&depth=2&kind=dir          two levels, folders only\n"
 "    GET /api/ls?...&stat=0                        name/kind only: no stat, no token, fast\n"
 "    GET /api/stat?p=<key>/Library/Preferences/x.plist\n"
+"    GET /api/flags?p=<path>                        st_flags: uchg, schg, hidden, …\n"
 "    GET /api/read?p=<key>/Documents/db.sqlite          (<= 64 MB, supports Range)\n"
 "    GET /file/<key>/Documents/file.mp4                 (streamed, any size)\n\n"
 "## Search without downloading everything\n\n"
@@ -1104,6 +1106,7 @@ static NSString *WQAPIGuide(NSString *address, NSString *password, NSUInteger co
 "    GET /api/grep?p=&pattern=&ext=      content search, served by Documents/wq-api.js\n\n"
 "## Write (off by default)\n\n"
 "    PUT    /api/write?p=<path>      body = bytes, optional If-Match: <version> (409 on conflict)\n"
+"    POST   /api/flags?p=<path>&set=uchg,hidden   add flags (also clear=, flags=0x…)\n"
 "    POST   /api/mkdir?p=<path>\n"
 "    POST   /api/mv?from=<path>&to=<path>\n"
 "    DELETE /api/rm?p=<path>&recursive=1[&permanent=1]\n\n"
@@ -1214,6 +1217,133 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
     return nil;
 }
 
+#pragma mark File flags
+
+// st_flags names as ls -lO prints them (BSD). Aliases are accepted on input.
+static NSArray<NSDictionary *> *WQFlagSpecs(void)
+{
+    static NSArray<NSDictionary *> *specs;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        NSMutableArray *list = [NSMutableArray new];
+#define WQ_FLAG_SPEC(name, value) [list addObject:@{@"name": name, @"bit": @((uint32_t)(value))}]
+#ifdef UF_NODUMP
+        WQ_FLAG_SPEC(@"nodump", UF_NODUMP);
+#endif
+#ifdef UF_IMMUTABLE
+        WQ_FLAG_SPEC(@"uchg", UF_IMMUTABLE);
+#endif
+#ifdef UF_APPEND
+        WQ_FLAG_SPEC(@"uappnd", UF_APPEND);
+#endif
+#ifdef UF_OPAQUE
+        WQ_FLAG_SPEC(@"opaque", UF_OPAQUE);
+#endif
+#ifdef UF_COMPRESSED
+        WQ_FLAG_SPEC(@"compressed", UF_COMPRESSED);
+#endif
+#ifdef UF_TRACKED
+        WQ_FLAG_SPEC(@"tracked", UF_TRACKED);
+#endif
+#ifdef UF_DATAVAULT
+        WQ_FLAG_SPEC(@"datavault", UF_DATAVAULT);
+#endif
+#ifdef UF_HIDDEN
+        WQ_FLAG_SPEC(@"hidden", UF_HIDDEN);
+#endif
+#ifdef SF_ARCHIVED
+        WQ_FLAG_SPEC(@"archived", SF_ARCHIVED);
+#endif
+#ifdef SF_IMMUTABLE
+        WQ_FLAG_SPEC(@"schg", SF_IMMUTABLE);
+#endif
+#ifdef SF_APPEND
+        WQ_FLAG_SPEC(@"sappnd", SF_APPEND);
+#endif
+#ifdef SF_RESTRICTED
+        WQ_FLAG_SPEC(@"restricted", SF_RESTRICTED);
+#endif
+#ifdef SF_NOUNLINK
+        WQ_FLAG_SPEC(@"nounlink", SF_NOUNLINK);
+#endif
+#ifdef SF_FIRMLINK
+        WQ_FLAG_SPEC(@"firmlink", SF_FIRMLINK);
+#endif
+#ifdef SF_DATALESS
+        WQ_FLAG_SPEC(@"dataless", SF_DATALESS);
+#endif
+#undef WQ_FLAG_SPEC
+        specs = list.copy;
+    });
+    return specs;
+}
+
+static NSDictionary<NSString *, NSNumber *> *WQFlagLookup(void)
+{
+    static NSDictionary<NSString *, NSNumber *> *lookup;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        NSMutableDictionary *map = [NSMutableDictionary new];
+        for (NSDictionary *spec in WQFlagSpecs()) map[spec[@"name"]] = spec[@"bit"];
+        map[@"immutable"] = map[@"uchg"];
+        map[@"user-immutable"] = map[@"uchg"];
+        map[@"append"] = map[@"uappnd"];
+        map[@"user-append"] = map[@"uappnd"];
+        map[@"system-immutable"] = map[@"schg"];
+        map[@"system-append"] = map[@"sappnd"];
+        lookup = map.copy;
+    });
+    return lookup;
+}
+
+static NSArray<NSString *> *WQFlagNamesFor(uint32_t flags)
+{
+    NSMutableArray<NSString *> *names = [NSMutableArray new];
+    for (NSDictionary *spec in WQFlagSpecs())
+        if (flags & [spec[@"bit"] unsignedIntValue]) [names addObject:spec[@"name"]];
+    return names;
+}
+
+static BOOL WQFlagBitsFromList(NSString *list, uint32_t *bits)
+{
+    NSCharacterSet *separators = [NSCharacterSet characterSetWithCharactersInString:@", +"];
+    for (NSString *raw in [list componentsSeparatedByCharactersInSet:separators]) {
+        NSString *name = [raw stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet].lowercaseString;
+        if (!name.length) continue;
+        NSNumber *bit = WQFlagLookup()[name];
+        if (!bit) return NO;
+        *bits |= bit.unsignedIntValue;
+    }
+    return YES;
+}
+
+static BOOL WQFlagBitsFromNumber(NSString *text, uint32_t *bits)
+{
+    if (!text.length) return NO;
+    const char *text8 = text.UTF8String;
+    char *end = NULL;
+    errno = 0;
+    unsigned long long value = strtoull(text8, &end, 0);   // base 0: 0x2 and 2 both work
+    if (errno || end == text8 || *end) return NO;
+    *bits = (uint32_t)value;
+    return YES;
+}
+
+static NSDictionary *WQFlagInfo(NSString *path, const struct stat *st)
+{
+    uint32_t flags = (uint32_t)st->st_flags;
+    uint32_t known = 0;
+    for (NSDictionary *spec in WQFlagSpecs()) known |= [spec[@"bit"] unsignedIntValue];
+    NSMutableDictionary *out = [@{@"ok": @YES, @"path": path,
+                                  @"flags": @(flags),
+                                  @"hex": [NSString stringWithFormat:@"0x%x", flags],
+                                  @"names": WQFlagNamesFor(flags),
+                                  @"locked": @((flags & (UF_IMMUTABLE | SF_IMMUTABLE)) != 0)} mutableCopy];
+    if (flags & ~known) out[@"unknown"] = [NSString stringWithFormat:@"0x%x", flags & ~known];
+    return out;
+}
+
+
 - (NSString *)apiPathFrom:(NSString *)raw error:(NSString **)error
 {
     if (!raw.length) { if (error) *error = @"missing p"; return nil; }
@@ -1300,6 +1430,64 @@ static NSString *WQAPIParam(NSString *target, NSString *name)
                               @"bundleID": bundleID, @"path": entry.path}];
         }
         send(200, @{@"ok": @YES, @"count": @(list.count), @"containers": list});
+        return;
+    }
+
+    if ([path isEqualToString:@"/api/flags"]) {
+        BOOL writing = [method isEqualToString:@"POST"];
+        if (!writing && ![method isEqualToString:@"GET"] && ![method isEqualToString:@"HEAD"]) {
+            send(405, WQAPIError(@"method", @"use GET or POST"));
+            return;
+        }
+        NSString *error = nil;
+        NSString *resolved = [self apiPathFrom:WQAPIParam(target, @"p") error:&error];
+        if (!resolved) { send(404, WQAPIError(@"not_found", error ?: @"p required")); return; }
+        struct stat st;
+        if (!wq_stat(resolved, &st)) { send(404, WQAPIError(@"not_found", @"stat failed")); return; }
+        if (writing) {
+            if (![self editingAllowed:headers]) { send(403, WQAPIError(@"forbidden", @"edits are off")); return; }
+            // set= / clear= touch only the named bits; flags= replaces the whole
+            // word, which is the only way to clear a flag this build does not
+            // know by name (SF_* on a jailbroken device, for example).
+            uint32_t wanted = (uint32_t)st.st_flags;
+            uint32_t bits = 0;
+            BOOL any = NO;
+            NSString *rawFlags = WQAPIParam(target, @"flags");
+            NSString *rawSet = WQAPIParam(target, @"set");
+            NSString *rawClear = WQAPIParam(target, @"clear");
+            if (rawFlags.length) {
+                if (!WQFlagBitsFromNumber(rawFlags, &wanted)) {
+                    send(400, WQAPIError(@"bad_flags", @"flags= takes 0x… or a decimal number"));
+                    return;
+                }
+                any = YES;
+            }
+            if (rawSet.length) {
+                bits = 0;
+                if (!WQFlagBitsFromList(rawSet, &bits)) { send(400, WQAPIError(@"bad_flags", @"unknown name in set=")); return; }
+                wanted |= bits;
+                any = YES;
+            }
+            if (rawClear.length) {
+                bits = 0;
+                if (!WQFlagBitsFromList(rawClear, &bits)) { send(400, WQAPIError(@"bad_flags", @"unknown name in clear=")); return; }
+                wanted &= ~bits;
+                any = YES;
+            }
+            if (!any) { send(400, WQAPIError(@"bad_flags", @"pass set=, clear= or flags=")); return; }
+            int rc = lchflags(resolved.fileSystemRepresentation, wanted);
+            if (rc != 0 && (errno == EACCES || errno == EPERM) && wq_grant(resolved)) {
+                rc = lchflags(resolved.fileSystemRepresentation, wanted);
+            }
+            if (rc != 0) {
+                int code = errno;
+                send(500, @{@"ok": @NO, @"error": @"chflags_failed", @"errno": @(code),
+                            @"message": [NSString stringWithFormat:@"chflags: %s", strerror(code)]});
+                return;
+            }
+            if (!wq_stat(resolved, &st)) { send(500, WQAPIError(@"chflags_failed", @"stat after chflags failed")); return; }
+        }
+        send(200, WQFlagInfo(resolved, &st));
         return;
     }
 

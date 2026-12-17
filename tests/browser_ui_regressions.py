@@ -123,6 +123,8 @@ require(webserver, "static const NSUInteger kWQWebMaxConnections = 1;",
 # skipped for it; cache rows elsewhere are dropped on ENOENT.
 require(webserver, "if ([listed containsObject:root]) continue;", "a listed container root ignores the scan cache")
 require(webserver, "if (WQContainerPathIsDead(path)) { pruned++; continue; }", "cached containers with a deleted folder are skipped")
+require(webserver, "if ([path isEqualToString:@\"/api/flags\"])", "/api/flags reads and writes st_flags")
+require(webserver, "lchflags(resolved.fileSystemRepresentation, wanted)", "/api/flags clears and sets flags with lchflags")
 for name in ("WQSQLiteViewer.m", "WQSQLiteSave.m"):
     text = (ROOT / name).read_text()
     if "@(sqlite3_errmsg" in text or "@((const char *)" in text:

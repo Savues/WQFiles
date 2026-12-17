@@ -22,7 +22,7 @@
 | 能力 | 说明 |
 |---|---|
 | **启动即服务** | App 一启动就在 `:8080` 起 HTTP 服务，不需要手点共享页 |
-| **JSON API** | `/api/containers`、`/api/ls`、`/api/stat`、`/api/read`、`/api/write`、`/api/mkdir`、`/api/rm`、`/api/mv`、`/api/walk`、`/api/capabilities` |
+| **JSON API** | `/api/containers`、`/api/ls`、`/api/stat`、`/api/flags`、`/api/read`、`/api/write`、`/api/mkdir`、`/api/rm`、`/api/mv`、`/api/walk`、`/api/capabilities` |
 | **后台保活** | 静音音频 + 后台定位会话 + 每 20 秒续期的 `beginBackgroundTask`，锁屏也不断 |
 | **主页状态** | hero 卡片显示访问检查结果、服务状态、`IP:端口` 与容器数；点开是二维码 / 凭据 / 启停面板 |
 | **只读锁** | 分享服务默认只读，写接口需要显式关闭开关 |
@@ -65,6 +65,7 @@ curl -u wq:112233 -H 'X-WQ-Edit: 1' -T x.plist \
 | `/api/containers?q=` | GET | 所有容器（key / label / 类别 / 路径） |
 | `/api/ls?p=&format=text` | GET | 列目录，JSON 或 `ls` 风格文本 |
 | `/api/stat?p=` | GET | 大小、mtime、版本号 |
+| `/api/flags?p=` | GET/POST | 读/写 `st_flags`：`set=uchg,hidden`、`clear=uchg`、`flags=0x2`；写需 `X-WQ-Edit` |
 | `/api/read?p=` | GET | 读文件（≤ 64 MB，更大用 `/file/` 流式接口） |
 | `/api/write?p=` | PUT | 写文件，`If-Match` 冲突返回 409 |
 | `/api/mkdir?p=` | POST | 建目录 |
@@ -75,6 +76,9 @@ curl -u wq:112233 -H 'X-WQ-Edit: 1' -T x.plist \
 | `/api/capabilities` | GET | 哪些根目录可达（Media / Library）、是否只读 |
 
 写操作统一要求 `X-WQ-Edit: 1`，且服务未处于只读锁状态。
+
+`/api/flags` 的完整参数、标志表和解锁 Facet 提示音锁的步骤见
+[`docs/api-flags.md`](docs/api-flags.md)。
 
 所有 JSON / 文本响应在客户端声明 `Accept-Encoding: gzip` 时自动压缩（>2 KB），`walk` 这类大列表通常能压到原来的 1/5 左右。
 
