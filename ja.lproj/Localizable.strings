@@ -25,6 +25,7 @@
 "Backups" = "バックアップ";
 "Log" = "ログ";
 "Home" = "ホーム";
+"Home (Apple’s app)" = "ホーム";
 "Loading…" = "読み込み中…";
 "Open As" = "開く形式";
 "Plist Editor" = "Plist エディタ";
@@ -327,9 +328,9 @@
 "Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "%@ の自動リカバリに失敗しました: %@。安全のためのバックアップは %@ です。ログを参照してください。";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "中断した復元が見つかりましたが、リカバリの状態が不明です。ジャーナルは手動リカバリ用に保持されました。";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "中断した復元が見つかりましたが、リカバリジャーナルが不正です。ジャーナルは手動リカバリ用に保持されました%@。";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "%@ の中断した復元は復旧しましたが、ジャーナルをコミットできませんでした（%@）。次回起動時に再確認されます。";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "%@ の中断した復元を復旧しました。コミット済みのジャーナルは次回起動時にクリーンアップされます（%@）。";
-"An interrupted restore of %@ was recovered from its safety backup." = "%@ の中断した復元を、安全のためのバックアップから復旧しました。";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "%@ の復元が中断されました。データは復元前の状態に戻しましたが、ジャーナルをコミットできませんでした（%@）。次回起動時に再確認されます。";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "%@ の復元が中断されました。データは復元前の状態に戻しました。コミット済みのジャーナルは次回起動時にクリーンアップされます（%@）。";
+"An interrupted restore of %@ was recovered from its safety backup." = "%@ の復元が中断されました。安全のためのバックアップから、データを復元前の状態に戻しました。";
 "The backup is not safe to restore (%@). Nothing was changed." = "このバックアップは安全に復元できません（%@）。何も変更されていません。";
 "%lu of %lu apps" = "%lu / %lu 個のアプリ";
 "%lu apps · %@ of app data" = "%lu 個のアプリ・アプリデータ %@";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@・%@・識別子なし";
 "%@ · %@ · container identity unavailable" = "%@・%@・コンテナの識別情報を取得できません";
 "text" = "テキスト";
-"Home.Button" = "Home.Button";
 "Please wait…" = "お待ちください…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ はその場で上書きされます。現在のバージョンは先にバックアップへ保存されます。";
 "%@, %@" = "%@、%@";
@@ -913,13 +913,16 @@
 "Search Inside Folders…" = "フォルダ内を検索…";
 "Search" = "検索";
 "Search stopped. Results may be incomplete." = "検索を停止しました。結果は不完全な可能性があります。";
-"Search limit reached. Try a smaller folder or a more specific name." = "検索の上限に達しました。より小さいフォルダか、より具体的な名前でお試しください。";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "検索の上限に達しました。⋯ メニューでより大きい検索の上限を選ぶか、より具体的な名前を試してください。";
 "Some items could not be searched." = "一部の項目を検索できませんでした。";
 "No matching names." = "一致する名前はありません。";
 "Searching… %lu items checked, %lu found" = "検索中… %lu 個の項目を確認、%lu 件見つかりました";
 "Largest Files" = "最大のファイル";
 "Measuring… %lu items checked" = "計測中… %lu 個の項目を確認";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "項目の上限に達したため、フォルダの一部のみ計測しました。より小さいフォルダでお試しください。";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "項目数の上限に達しました：フォルダの一部しか計測されていません。⋯ メニューでより大きい検索の上限を選ぶか、より小さいフォルダを試してください。";
+"Search Limit" = "検索の上限";
+"No Limit" = "上限なし";
+"Large folders can take a long time and a lot of memory." = "大きなフォルダでは時間とメモリを多く使う場合があります。";
 "The %lu largest of %lu items checked." = "確認した %lu 個の項目のうち最大の %lu 個。";
 "No files." = "ファイルがありません。";
 "Get Info" = "情報を表示";
@@ -1226,8 +1229,8 @@
 "Back Up App Group" = "Appグループをバックアップ";
 "Back up ${bundleID}" = "アプリデータをバックアップ：${bundleID}";
 "Back up the App Group ${groupID}" = "Appグループをバックアップ：${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Appグループのフォルダをバックアップし、バックアップフォルダを返します。一部のアプリはデータの大半をグループに保存しています。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "アプリの Documents と Library をバックアップし、バックアップフォルダを返します。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Appグループのフォルダをバックアップし、バックアップフォルダを返します。一部のアプリはデータの大半をグループに保存しています。 WQ Filesの設定で「ショートカットによるファイルの読み取りを許可 + ショートカットによるファイルの変更を許可」をオンにする必要があります。";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "アプリの Documents と Library をバックアップし、バックアップフォルダを返します。 WQ Filesの設定で「ショートカットによるファイルの読み取りを許可 + ショートカットによるファイルの変更を許可」をオンにする必要があります。";
 "Backup" = "バックアップ";
 "Clean App Caches" = "アプリのキャッシュを消去";
 "Clean the caches of ${bundleID}" = "アプリのキャッシュを消去：${bundleID}";
@@ -1290,7 +1293,6 @@
 "%@ (line %@)" = "%@（%@ 行目）";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "変更されていません: %@ には、まだ %@ に書き込まれていない同じ SQLite データベースの変更があります。ファイルの一つだけを移動または名前変更すると失われます。";
 "This folder changed while it was being read. Reload the page." = "読み込み中にこのフォルダが変更されました。ページを再読み込みしてください。";
-"%@ (%lu unreadable items left out)" = "%@（読み取れない項目 %lu 個を除外）";
 "Replace Existing Files" = "既存のファイルを置き換える";
 "Replace Existing Files is off. Reload the page." = "「既存のファイルを置き換える」はオフです。ページを再読み込みしてください。";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "ここにファイルをドロップするか「ファイルをアップロード」を使ってください。同じ名前のファイルは置き換えられ、古いファイルはデバイスの「ファイルのバックアップ」に保持されます。";
@@ -1312,7 +1314,7 @@
 "Exclude" = "除外";
 "Include" = "含める";
 "Hide in Apps and the Cache Cleaner" = "アプリとキャッシュクリーナーで非表示";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "除外したアプリはアプリとキャッシュクリーナーに表示されないため、クリーンされることはありません。アプリをタップするかスワイプすると、再び含めます。";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "除外したアプリはアプリとキャッシュクリーナーに表示されず、ショートカットの「すべてのアプリのキャッシュを消去」もスキップします。「アプリのキャッシュを消去」は指定したアプリを引き続きクリーンします。アプリをタップするかスワイプすると、再び含めます。";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "除外したアプリはありません。アプリとキャッシュクリーナーからアプリを外すには、そこでアプリを長押しして「除外」を選びます。";
 
 /* hotd0g */
@@ -1337,12 +1339,13 @@
 "Automatic" = "自動";
 "hotd0g Local Setup" = "hotd0g ローカルセットアップ";
 "Ready" = "準備完了";
+"Not checked yet" = "未確認";
 "Choose On My iPhone folder" = "「このiPhone内」のフォルダを選択";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g が時間内に応答しませんでした。Siri ショートカットのサービスが遅いか停止している可能性があります。端末を再起動して（脱獄済みなら siriactionsd を終了して）もう一度お試しください。ログを参照してください。";
 "Access Route" = "アクセス経路";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "ファイルに到達するサンドボックス回避方式を選択します。自動は worse_query を使用し、失敗時は hotd0g にフォールバックします。hotd0g を優先は hotd0g を先に試します。worse_query のみはそれを使用しません。iOS 16/17/18 では worse_query が存在しないため、常に hotd0g が使用されます（iOS 18 では FileProvider のキャリアが必要、iOS 16/17 では不要）。worse_query が機能する環境では、hotd0g にキャリアがなければ hotd0g を優先は worse_query を使い続けるため、フォルダを求められることはありません。";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "ファイルに到達するサンドボックス回避方式を選択します。自動は worse_query を使用し、失敗時は hotd0g にフォールバックします。hotd0g を優先は hotd0g を先に試します。worse_query のみはそれを使用しません。iOS 15/16/17/18 では worse_query が存在しないため、常に hotd0g が使用されます（iOS 18 では FileProvider のキャリアが必要、iOS 15/16/17 では不要）。worse_query が機能する環境では、hotd0g にキャリアがなければ hotd0g を優先は worse_query を使い続けるため、フォルダを求められることはありません。";
 "hotd0g Can't Connect" = "hotd0g が接続できません";
 "%@\n\nSee Log for details." = "%@\n\n詳細は Log を参照してください。";
 "Using worse_query" = "worse_query を使用中";
@@ -1350,15 +1353,15 @@
 "Testing hotd0g" = "hotd0g をテスト中";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Siri Shortcuts に接続し、アプリのフォルダを一覧表示しています…";
 "Set Up hotd0g Without iCloud" = "iCloud なしで hotd0g を設定";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "On My iPhone 内の任意のフォルダを選択してください。WQ Files は hotd0g 用の FileProvider ブックマークを保存します。フォルダ自体は読み取り、コピー、変更されません。保存されたブックマークが機能しなくなった場合にのみ、再度この操作が必要です。";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "「このiPhone内」 内の任意のフォルダを選択してください。WQ Files は hotd0g 用の FileProvider ブックマークを保存します。フォルダ自体は読み取り、コピー、変更されません。保存されたブックマークが機能しなくなった場合にのみ、再度この操作が必要です。";
 "Choose Folder" = "フォルダを選択";
 "Local Setup Failed" = "ローカル設定に失敗しました";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "選択した項目は FileProvider ブックマークを提供しませんでした。On My iPhone または別のファイルプロバイダ内のフォルダを選択してください。詳細は Log を参照してください。";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "選択した項目は FileProvider ブックマークを提供しませんでした。「このiPhone内」 または別のファイルプロバイダ内のフォルダを選択してください。詳細は Log を参照してください。";
 "hotd0g Still Can't Connect" = "hotd0g がまだ接続できません";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "キャリアは保存されましたが、hotd0g はフォルダを一覧表示できませんでした：%@\n\n詳細は Log を参照してください。";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g のローカル設定：iOS 18 と iOS 27 では hotd0g に FileProvider ブックマークが必要で、iOS 16/17 では不要です。iCloud Drive がオフの場合、On My iPhone 内のフォルダを一度選択してください。選択したフォルダは読み取られません。worse_query が既に機能する環境ではこれは任意で、hotd0g のより高速な直接一覧表示のためだけのものです。iOS 18 およびパッチ適用済みの iOS 27.3 では、WQ Files はすべてのファイルをスキャンする代わりに hotd0g 経由でアプリのフォルダを一覧表示します。";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g のローカル設定：iOS 18 と iOS 27 では hotd0g に FileProvider ブックマークが必要で、iOS 15/16/17 では不要です。iCloud Drive がオフの場合、「このiPhone内」 内のフォルダを一度選択してください。選択したフォルダは読み取られません。worse_query が既に機能する環境ではこれは任意で、hotd0g のより高速な直接一覧表示のためだけのものです。iOS 18 およびパッチ適用済みの iOS 27.3 では、WQ Files はすべてのファイルをスキャンする代わりに hotd0g 経由でアプリのフォルダを一覧表示します。";
 "%@. The previous data was put back.%@" = "%@。以前のデータは元に戻されました。%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@。また、以前のデータを元に戻すことにも失敗しました（%@）。データはバックアップ %@ にあります。Log を参照してください。%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@。また、以前のデータを元に戻すことにも失敗しました（%@）。データはバックアップ %@ にあります。ログを参照してください。%@";
 "%@ Some selected backups may still exist." = "%@ 選択されたバックアップの一部がまだ存在する可能性があります。";
 "Cannot inspect the backup manifest (errno %d)" = "バックアップマニフェストを検査できません（errno %d）";
 "%@ is not a directory" = "%@ はディレクトリではありません";
@@ -1372,8 +1375,8 @@
 "Flow" = "フロー";
 "Minimal" = "ミニマル";
 "WQ Files requires iOS 15 or later." = "WQ Files には iOS 15 以降が必要です。";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider キャリアがありません。hotd0g のローカル設定で On My iPhone 内のフォルダを選択してください";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider キャリアがなく、この iOS バージョンでは通常のブックマーク経路が拒否されます。hotd0g のローカル設定で On My iPhone 内のフォルダを選択してください";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider キャリアがありません。hotd0g のローカル設定で 「このiPhone内」 内のフォルダを選択してください";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider キャリアがなく、この iOS バージョンでは通常のブックマーク経路が拒否されます。hotd0g のローカル設定で 「このiPhone内」 内のフォルダを選択してください";
 "failed" = "失敗しました";
 
 /* media errors */
@@ -1403,3 +1406,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "リスト";
+"Icons" = "アイコン";
+"Thumbnails" = "サムネール";
+"Back up, restore and clear are available when the scan is done." = "バックアップ、復元、消去はスキャンの完了後に使えます。";
+"Share Names" = "名前を共有";
+"Share Paths" = "パスを共有";
+"%@ (%@ on disk)" = "%@（ディスク上 %@）";
+"On Disk" = "ディスク上";
+"Suggestions" = "候補";
+"%lu more: keep typing to narrow them down" = "ほか %lu 件：入力を続けると絞り込めます";
+"Copy %lu items" = "%lu 個の項目をコピー";
+"Copying %lu items" = "%lu 個の項目をコピー中";
+"Items not copied: %lu of %lu.\n\n%@" = "コピーできなかった項目: %lu / %lu。\n\n%@";
+"Only files and folders can be copied." = "コピーできるのはファイルとフォルダだけです。";
+"This Folder" = "このフォルダ";
+"Subfolders" = "サブフォルダ";
+"Search this folder and subfolders" = "このフォルダとサブフォルダを検索";
+"Show in Folder" = "フォルダで表示";
+"Update to WQ Files %@" = "WQ Files %@ にアップデート";
+"Install with TrollStore" = "TrollStoreでインストール";
+"Download in Browser" = "ブラウザでダウンロード";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "「TrollStoreでインストール」には、TrollStoreの設定でURLスキームをオンにする必要があります。オフの場合、iOSは拡大鏡アプリを開きます。「ブラウザでダウンロード」は、TrollStoreで開く.tipaを保存します。";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "コピーしませんでした: %@ には同じ SQLite データベースの、まだ %@ に入っていない変更があり、コピーではそれが欠けます。アプリが保存した後（通常は閉じた後）にもう一度お試しください。";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "コピーしませんでした: %@ は SQLite データベース %@ の一部で、それと一緒にのみコピーされます。";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "中断された復元が見つかりましたが、その復元ジャーナルを読み取れません。新しい復元が再び行えるよう、別の場所に移しました。その復元より前のデータはバックアップに残っています。";
+"(The first %@ of %@ are shown.)" = "（最初の %@ を表示しています。全体は %@ です。）";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "この値は先頭部分のみ表示しています。すべて表示するには、結果を書き出すか、SQLで短い部分を選択してください（例：substr(c, 1, 100000)）。";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "この値は先頭部分のみ表示しています。すべて表示しますか？非常に長いテキストは表示に時間がかかることがあります。";
+"Show Whole Value" = "値をすべて表示";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "この値は大きすぎてここには表示できません。テーブルを書き出すか、SQLで短い部分を選択してください（例：substr(c, 1, 100000)）。";
+"The value could not be read. It may have changed; go back and open the row again." = "値を読み取れませんでした。変更された可能性があります。戻って行をもう一度開いてください。";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "リンクまたは特殊ファイル 1 個は ZIP に含まれていません。ZIP には保存できません。";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "リンクまたは特殊ファイル %lu 個は ZIP に含まれていません。ZIP には保存できません。";
+"%@ (%lu items left out)" = "%@（%lu 項目を除外）";
+"The property list was too large to pass to the script whole; it saw part of it." = "プロパティリストが大きすぎてスクリプトに全体を渡せませんでした。スクリプトはその一部だけを見ました。";
+"No folder needed" = "フォルダは不要です";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "フォルダを選択できません";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOSがフォルダピッカーを開くことを拒否しました。WQ Filesをインストールしたツールがファイルの選択方法を変更しており、その変更はフォルダでは機能しません。そのファイル読み込みオプションなしでWQ Filesをインストールするか、LiveContainerで「Fix File Import」をオンにしてください。";
+"%@ was removed from the Cache Cleaner" = "%@ はキャッシュクリーナーから削除されました";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "読み取り専用：XMLでは日付が秒単位に丸められます。plistエディタで編集してください。";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "削除しませんでした：%1$@ には、SQLiteデータベース %2$@ にまだ反映されていない変更があります。代わりに %3$@ を削除してください。ファイルはまとめて削除され、まとめて復元されます。";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%1$@ は削除しましたが、同じSQLiteデータベースの %2$@ を削除できませんでした：%3$@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "読み込みませんでした：%1$@ は、すでにここにあるSQLiteデータベース %2$@ の一部になってしまいます。データベースと一緒に読み込んでください。";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "置き換えませんでした：%1$@ には、SQLiteデータベース %2$@ にまだ反映されていない変更があり、読み込んだファイルに適用されてしまいます。先に %3$@ を削除して（ファイルはまとめて削除されます）から読み込んでください。";
+"%@ appeared after the scan" = "%@ はスキャン後に現れました";
+"%@ changed after the scan" = "%@ はスキャン後に変更されました";
+"%@ no longer has the scanned container identity" = "%@ はスキャンしたコンテナと一致しなくなりました";
+"%@ has unsafe path ancestry" = "%@ の親パスが安全ではありません";
+"identity changed" = "識別情報が変わりました";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%1$@”は %2$@ の中にあります。キャッシュクリーナーはこれをすべてのAppで空にしています。";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%1$@”は %2$@ と重なっています。%3$@ のキャッシュクリーナーにすでにあります。追加するには先にそちらを削除してください。";
+"Windows" = "ウインドウ";
+"New Window" = "新規ウインドウ";
+"Open in New Window" = "新規ウインドウで開く";
+"Close Window" = "ウインドウを閉じる";
+"Close Other Windows" = "ほかのウインドウを閉じる";
+"Too Many Windows" = "ウインドウが多すぎます";
+"You can have up to %lu windows. Close one to open another." = "ウインドウは最大 %lu 個まで開けます。別のウインドウを開くには、どれかを閉じてください。";
+"Windows with unsaved changes stay open." = "保存していない変更があるウインドウは開いたままになります。";
+"Restore Windows" = "ウインドウを復元";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "ウインドウを復元：WQ Filesを再度起動したときに、開いていたすべてのウインドウが戻ります。オフの場合は前面のウインドウだけが、「前回のフォルダを再度開く」がオンのときにのみ戻ります。";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "読み込みませんでした: %@ は以前の SQLite データベース %@ の残りで、SQLite は読み込んだファイルの一部として読んでしまいます。別の名前で読み込んでください。";
+"Edit Order…" = "順序を編集…";

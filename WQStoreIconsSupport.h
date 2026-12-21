@@ -18,6 +18,36 @@ NS_ASSUME_NONNULL_BEGIN
 
 static NSString *const WQStoreIconsPref = @"WQStoreIcons";
 
+// Set by whoever started an App Store request once its answer is no longer
+// wanted (a newer search, the icon picker closed); the request stops early.
+@interface WQStoreCancel : NSObject
+@property (atomic) BOOL cancelled;
+@end
+
+// Waiting for one request (review Dec 19): the session's 60 s resource
+// timeout should end every request, but the wait has its own limit, a bit
+// longer, so nothing can make it wait forever. Checked in slices, so a
+// cancelled request stops waiting within a quarter second.
+static const NSTimeInterval WQStoreIconsRequestDeadline = 75;
+typedef NS_ENUM(NSInteger, WQStoreWaitResult) {
+    WQStoreWaitDone = 0,
+    WQStoreWaitCancelled,
+    WQStoreWaitTimedOut,
+};
+static inline WQStoreWaitResult WQStoreIconsWait(dispatch_semaphore_t done, NSTimeInterval deadline,
+                                                 WQStoreCancel *_Nullable cancel)
+{
+    CFAbsoluteTime end = CFAbsoluteTimeGetCurrent() + deadline;
+    for (;;) {
+        if (cancel.cancelled) return WQStoreWaitCancelled;
+        NSTimeInterval left = end - CFAbsoluteTimeGetCurrent();
+        if (left <= 0) return WQStoreWaitTimedOut;
+        NSTimeInterval slice = MIN(left, 0.25);
+        if (dispatch_semaphore_wait(done, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(slice * NSEC_PER_SEC))) == 0)
+            return WQStoreWaitDone;
+    }
+}
+
 enum {
     WQStoreIconsBatch = 50,                     // bundle ids per lookup request
     WQStoreIconsMaxResponseBytes = 4 << 20,

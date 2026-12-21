@@ -25,6 +25,7 @@
 "Backups" = "Varnostne kopije";
 "Log" = "Dnevnik";
 "Home" = "Domov";
+"Home (Apple’s app)" = "Home";
 "Loading…" = "Nalaganje…";
 "Open As" = "Odpri kot";
 "Plist Editor" = "Urejevalnik plist";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · brez identifikatorja";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · identiteta vsebnika ni na voljo";
 "text" = "besedilo";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Počakajte…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ bo prepisan na mestu. Trenutna različica se najprej varnostno kopira v Varnostne kopije.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Išči po mapah…";
 "Search" = "Išči";
 "Search stopped. Results may be incomplete." = "Iskanje je ustavljeno. Rezultati so lahko nepopolni.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Dosežena je omejitev iskanja. Poskusite z manjšo mapo ali natančnejšim imenom.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Dosežena je omejitev iskanja. V meniju ⋯ izberite višjo omejitev iskanja ali poskusite natančnejše ime.";
 "Some items could not be searched." = "Nekaterih elementov ni bilo mogoče poiskati.";
 "No matching names." = "Ni ustreznih imen.";
 "Searching… %lu items checked, %lu found" = "Iskanje… preverjenih %lu elementov, najdenih %lu";
 "Largest Files" = "Največje datoteke";
 "Measuring… %lu items checked" = "Merjenje… preverjenih %lu elementov";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Dosežena je omejitev števila elementov: izmerjen je bil samo del mape. Poskusite z manjšo mapo.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Dosežena je omejitev elementov: izmerjen je bil le del mape. V meniju ⋯ izberite višjo omejitev iskanja ali poskusite manjšo mapo.";
+"Search Limit" = "Omejitev iskanja";
+"No Limit" = "Brez omejitve";
+"Large folders can take a long time and a lot of memory." = "Velike mape lahko trajajo dolgo in porabijo veliko pomnilnika.";
 "The %lu largest of %lu items checked." = "%lu največjih od %lu preverjenih elementov.";
 "No files." = "Ni datotek.";
 "Get Info" = "Pridobi informacije";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Varnostno kopiraj skupino aplikacij";
 "Back up ${bundleID}" = "Varnostno kopiraj podatke aplikacije: ${bundleID}";
 "Back up the App Group ${groupID}" = "Varnostno kopiraj skupino aplikacij: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varnostno kopira mapo skupine aplikacij ter vrne mapo kopije. Nekatere aplikacije večino podatkov hranijo v skupini. Zahteva nastavitev »Dovoli Bližnjicam spreminjanje datotek« v WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varnostno kopira Documents in Library aplikacije ter vrne mapo varnostne kopije. Zahteva nastavitev »Dovoli Bližnjicam spreminjanje datotek« v WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Varnostno kopira mapo skupine aplikacij ter vrne mapo kopije. Nekatere aplikacije večino podatkov hranijo v skupini. Zahteva nastavitev »Dovoli Bližnjicam branje datotek + Dovoli Bližnjicam spreminjanje datotek« v WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Varnostno kopira Documents in Library aplikacije ter vrne mapo varnostne kopije. Zahteva nastavitev »Dovoli Bližnjicam branje datotek + Dovoli Bližnjicam spreminjanje datotek« v WQ Files.";
 "Backup" = "Varnostna kopija";
 "Clean App Caches" = "Počisti predpomnilnik aplikacije";
 "Clean the caches of ${bundleID}" = "Počisti predpomnilnik aplikacije: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (vrstica %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ni spremenjeno: %@ vsebuje spremembe iste zbirke podatkov SQLite, ki še niso v %@. Če premaknete ali preimenujete samo eno njeno datoteko, se izgubijo.";
 "This folder changed while it was being read. Reload the page." = "Ta mapa se je med branjem spremenila. Znova naložite stran.";
-"%@ (%lu unreadable items left out)" = "%@ (izpuščeni neberljivi elementi: %lu)";
 "Replace Existing Files" = "Zamenjaj obstoječe datoteke";
 "Replace Existing Files is off. Reload the page." = "»Zamenjaj obstoječe datoteke« je izklopljeno. Znova naložite stran.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Spustite datoteke sem ali uporabite »Naloži datoteke«. Datoteka z enakim imenom se zamenja; stara ostane v »Varnostne kopije datotek« v napravi.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Izključi";
 "Include" = "Vključi";
 "Hide in Apps and the Cache Cleaner" = "Skrij v Aplikacijah in Čistilcu predpomnilnika";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Izključene aplikacije se ne prikažejo v Aplikacijah ali Čistilcu predpomnilnika, zato se nikoli ne očistijo. Tapnite aplikacijo ali podrsajte po njej, da jo znova vključite.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Izključene aplikacije se ne prikažejo v Aplikacijah ne v Čistilniku predpomnilnika, »Počisti predpomnilnike vseh aplikacij« v Bližnjicah pa jih preskoči. »Počisti predpomnilnik aplikacije« še vedno počisti aplikacijo, ki jo navedete. Tapnite aplikacijo ali podrsajte po njej, da jo spet vključite.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ni izključenih aplikacij. Če želite aplikacijo izpustiti iz Aplikacij in Čistilca predpomnilnika, jo tam pridržite in izberite Izključi.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Samodejno";
 "hotd0g Local Setup" = "Lokalna nastavitev hotd0g";
 "Ready" = "Pripravljeno";
+"Not checked yet" = "Še ni preverjeno";
 "Choose On My iPhone folder" = "Izberi mapo v »V mojem iPhonu«";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g se ni pravočasno odzval. Storitev Siri Shortcuts je morda počasna ali zataknjena: znova zaženite napravo (ali z jailbreakom zaustavite siriactionsd) in poskusite znova; oglejte si dnevnik.";
 "Access Route" = "Pot dostopa";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Kateri primitiv za pobeg iz peskovnika doseže datoteke. Samodejno uporablja worse_query in se vrne na hotd0g; Prednostno hotd0g najprej poskusi hotd0g; samo worse_query ga nikoli ne uporabi. V iOS 16/17/18 worse_query ne obstaja, zato se hotd0g vedno uporabi (v iOS 18 potrebuje nosilec FileProvider; iOS 16/17 ne potrebujeta nobenega). Kjer worse_query deluje, Prednostno hotd0g še naprej uporablja worse_query, če hotd0g nima nosilca, zato nikoli ne zahteva mape.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Kateri primitiv za pobeg iz peskovnika doseže datoteke. Samodejno uporablja worse_query in se vrne na hotd0g; Prednostno hotd0g najprej poskusi hotd0g; samo worse_query ga nikoli ne uporabi. V iOS 15/16/17/18 worse_query ne obstaja, zato se hotd0g vedno uporabi (v iOS 18 potrebuje nosilec FileProvider; iOS 15/16/17 ne potrebujeta nobenega). Kjer worse_query deluje, Prednostno hotd0g še naprej uporablja worse_query, če hotd0g nima nosilca, zato nikoli ne zahteva mape.";
 "hotd0g Can't Connect" = "hotd0g se ne more povezati";
 "%@\n\nSee Log for details." = "%@\n\nPodrobnosti so v Log.";
 "Using worse_query" = "Uporablja se worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "Preizkušanje hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Povezovanje s Siri Shortcuts in naštevanje map aplikacije…";
 "Set Up hotd0g Without iCloud" = "Nastavi hotd0g brez iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Izberite poljubno mapo v On My iPhone. WQ Files shrani zaznamek FileProvider za hotd0g; sama mapa se ne bere, ne kopira in ne spreminja. To morate znova narediti le, če shranjeni zaznamek preneha delovati.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Izberite poljubno mapo v »V mojem iPhonu«. WQ Files shrani zaznamek FileProvider za hotd0g; sama mapa se ne bere, ne kopira in ne spreminja. To morate znova narediti le, če shranjeni zaznamek preneha delovati.";
 "Choose Folder" = "Izberi mapo";
 "Local Setup Failed" = "Lokalna nastavitev ni uspela";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Izbrani element ni zagotovil zaznamka FileProvider. Izberite mapo v On My iPhone ali pri drugem ponudniku datotek. Podrobnosti so v Log.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Izbrani element ni zagotovil zaznamka FileProvider. Izberite mapo v »V mojem iPhonu« ali pri drugem ponudniku datotek. Podrobnosti so v Log.";
 "hotd0g Still Can't Connect" = "hotd0g se še vedno ne more povezati";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nosilec je shranjen, vendar hotd0g ni mogel našteti mape: %@\n\nPodrobnosti so v Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokalna nastavitev hotd0g: v iOS 18 in iOS 27 hotd0g potrebuje zaznamek FileProvider; iOS 16/17 ne potrebujeta nobenega. Ko je iCloud Drive izklopljen, enkrat izberite mapo v On My iPhone; izbrana mapa se ne bere. Kjer worse_query že deluje, je to neobvezno — le za hitrejši neposredni seznam hotd0g. V iOS 18 in v popravljenem iOS 27.3 WQ Files našteva mape aplikacij prek hotd0g, namesto da bi pregledal vse datoteke.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokalna nastavitev hotd0g: v iOS 18 in iOS 27 hotd0g potrebuje zaznamek FileProvider; iOS 15/16/17 ne potrebujeta nobenega. Ko je iCloud Drive izklopljen, enkrat izberite mapo v »V mojem iPhonu«; izbrana mapa se ne bere. Kjer worse_query že deluje, je to neobvezno — le za hitrejši neposredni seznam hotd0g. V iOS 18 in v popravljenem iOS 27.3 WQ Files našteva mape aplikacij prek hotd0g, namesto da bi pregledal vse datoteke.";
 "%@. The previous data was put back.%@" = "%@. Prejšnji podatki so bili povrnjeni.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ in tudi povrnitev prejšnjih podatkov ni uspela (%@). Ti so v varnostni kopiji %@; glejte Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ in tudi povrnitev prejšnjih podatkov ni uspela (%@). Ti so v varnostni kopiji %@; glejte Dnevnik.%@";
 "%@ Some selected backups may still exist." = "%@ Nekatere izbrane varnostne kopije morda še obstajajo.";
 "Cannot inspect the backup manifest (errno %d)" = "Ni mogoče pregledati manifesta varnostne kopije (errno %d)";
 "%@ is not a directory" = "%@ ni mapa";
@@ -1376,8 +1379,8 @@
 "Flow" = "Pretok";
 "Minimal" = "Minimalen";
 "WQ Files requires iOS 15 or later." = "WQ Files zahteva iOS 15 ali novejši.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ni nosilca FileProvider; izberite mapo v On My iPhone v hotd0g Local Setup";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ni nosilca FileProvider in običajna pot prek zaznamkov je v tej različici iOS zavrnjena; izberite mapo v On My iPhone v hotd0g Local Setup";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ni nosilca FileProvider; izberite mapo v »V mojem iPhonu« v hotd0g Local Setup";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ni nosilca FileProvider in običajna pot prek zaznamkov je v tej različici iOS zavrnjena; izberite mapo v »V mojem iPhonu« v hotd0g Local Setup";
 "failed" = "ni uspelo";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Seznam";
+"Icons" = "Ikone";
+"Thumbnails" = "Sličice";
+"Back up, restore and clear are available when the scan is done." = "Varnostno kopiranje, obnovitev in brisanje bodo na voljo, ko se pregled konča.";
+"Share Names" = "Deli imena";
+"Share Paths" = "Deli poti";
+"%@ (%@ on disk)" = "%@ (%@ na disku)";
+"On Disk" = "Na disku";
+"Suggestions" = "Predlogi";
+"%lu more: keep typing to narrow them down" = "Še %lu: tipkajte naprej, da jih zožite";
+"Copy %lu items" = "Kopiraj %lu elementov";
+"Copying %lu items" = "Kopiranje %lu elementov";
+"Items not copied: %lu of %lu.\n\n%@" = "Ni kopirano: %lu od %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopirati je mogoče samo datoteke in mape.";
+"This Folder" = "Ta mapa";
+"Subfolders" = "Podmape";
+"Search this folder and subfolders" = "Išči v tej mapi in podmapah";
+"Show in Folder" = "Pokaži v mapi";
+"Update to WQ Files %@" = "Posodobi na WQ Files %@";
+"Install with TrollStore" = "Namesti s TrollStore";
+"Download in Browser" = "Prenesi v brskalniku";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "»Namesti s TrollStore« zahteva vklopljeno shemo URL v nastavitvah TrollStore; sicer iOS odpre aplikacijo Povečevalno steklo. »Prenesi v brskalniku« shrani datoteko .tipa za odpiranje v TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ni kopirano: %@ vsebuje spremembe iste zbirke podatkov SQLite, ki še niso v %@, zato bi jih v kopiji manjkalo. Poskusite znova, ko jih aplikacija shrani, običajno po zaprtju.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ni kopirano: %@ spada k zbirki podatkov SQLite %@ in se kopira le skupaj z njo.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Najdena je bila prekinjena obnovitev, vendar njenega dnevnika obnovitve ni mogoče prebrati. Odložen je bil na stran, da nove obnovitve spet delujejo. Podatki izpred te obnovitve ostanejo v Varnostnih kopijah.";
+"(The first %@ of %@ are shown.)" = "(Prikazanih je prvih %@ od %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Prikazan je le začetek te vrednosti. Če jo želite videti v celoti, izvozite rezultat ali s SQL izberite krajši del, na primer substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Prikazan je le začetek te vrednosti. Želite prikazati vse? Zelo dolgo besedilo se lahko prikaže z zamikom.";
+"Show Whole Value" = "Prikaži celotno vrednost";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ta vrednost je prevelika za prikaz tukaj. Izvozite tabelo ali s SQL izberite krajši del, na primer substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Vrednosti ni bilo mogoče prebrati. Morda se je spremenila; vrnite se in znova odprite vrstico.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 povezava ali posebna datoteka ni v ZIP-u; ZIP je ne more vsebovati.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu povezav ali posebnih datotek ni v ZIP-u; ZIP jih ne more vsebovati.";
+"%@ (%lu items left out)" = "%@ (izpuščenih elementov: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Seznam lastnosti je bil prevelik, da bi ga skripti predali v celoti; videla je le del.";
+"No folder needed" = "Mapa ni potrebna";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Mape ni mogoče izbrati";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS je zavrnil odprtje izbirnika map: orodje, s katerim je bil nameščen WQ Files, spremeni način izbire datotek, ta sprememba pa ne deluje za mape. Namestite WQ Files brez te možnosti uvoza datotek ali v LiveContainerju vklopite Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ je bilo odstranjeno iz Čistilca predpomnilnika";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Samo za branje: XML bi datume zaokrožil na sekundo. Uredite ga v urejevalniku plist.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Ni izbrisano: %@ vsebuje spremembe zbirke podatkov SQLite %@, ki še niso v njej. Namesto tega izbrišite %@: njene datoteke se izbrišejo in obnovijo skupaj.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ je izbrisano, vendar %@ iste zbirke podatkov SQLite ni bilo mogoče izbrisati: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Ni uvoženo: %@ bi postal del zbirke podatkov SQLite %@, ki je že tukaj. Uvozite ga skupaj z njegovo zbirko podatkov.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Ni zamenjano: %@ vsebuje spremembe zbirke podatkov SQLite %@, ki še niso v njej, in bile bi uporabljene na uvoženi datoteki. Najprej izbrišite %@ (njene datoteke se izbrišejo skupaj), nato uvozite.";
+"%@ appeared after the scan" = "%@ se je pojavilo po pregledu";
+"%@ changed after the scan" = "%@ se je po pregledu spremenilo";
+"%@ no longer has the scanned container identity" = "%@ nima več pregledane identitete vsebnika";
+"%@ has unsafe path ancestry" = "%@ ima nevarno nadrejeno pot";
+"identity changed" = "identiteta se je spremenila";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "»%@« je v %@, ki ga Čistilec predpomnilnika že prazni za vsako aplikacijo.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "»%@« se prekriva z %@, ki je že v Čistilcu predpomnilnika za %@. Najprej ga odstranite, da dodate tega.";
+"Windows" = "Okna";
+"New Window" = "Novo okno";
+"Open in New Window" = "Odpri v novem oknu";
+"Close Window" = "Zapri okno";
+"Close Other Windows" = "Zapri druga okna";
+"Too Many Windows" = "Preveč oken";
+"You can have up to %lu windows. Close one to open another." = "Odprtih imate lahko največ %lu oken. Zaprite eno, da odprete drugo.";
+"Windows with unsaved changes stay open." = "Okna z neshranjenimi spremembami ostanejo odprta.";
+"Restore Windows" = "Obnovi okna";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Obnovi okna: vsa odprta okna se vrnejo, ko se WQ Files znova zažene. Ko je izklopljeno, se vrne samo sprednje okno, in to samo z vklopljenim »Znova odpri zadnjo mapo«.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Ni uvoženo: %@ je tu ostal od prejšnje zbirke podatkov SQLite z imenom %@, in SQLite bi ga bral kot del uvožene datoteke. Uvozite datoteko pod drugim imenom.";
+"Edit Order…" = "Uredi vrstni red…";

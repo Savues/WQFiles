@@ -192,6 +192,26 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(set(english), set(chinese))
         self.assertGreater(len(chinese), 600)
 
+    def test_messages_name_screens_by_their_translated_title(self):
+        # A message that sends the user to a screen ("send the Log", "see the
+        # Log") must use that screen's title in the same language: messages
+        # kept the English "Log", or another word than the Log screen's title
+        # (review Dec 19). The title's first letters are matched, so case
+        # endings (журнале, lokissa) still pass.
+        english = read_table(ROOT / "en.lproj/Localizable.strings")
+        pointing = re.compile(r"\bthe Log\b|\bLog\b(?= (screen|button|in))|Send the Log|send the Log")
+        keys = [key for key in english if pointing.search(key)]
+        self.assertGreaterEqual(len(keys), 5)
+        for language in LANGUAGES:
+            table = read_table(ROOT / f"{language}.lproj/Localizable.strings")
+            title = table["Log"]
+            stem = title.lower()[:max(3, min(5, len(title) - 1))] if len(title) > 3 else title.lower()
+            for key in keys:
+                value = table[key]
+                self.assertIn(stem, value.lower(), f"{language}: {key!r} doesn't name the Log screen ({title})")
+                if title != "Log":
+                    self.assertIsNone(re.search(r"\bLog\b", value), f"{language}: {key!r} keeps the English Log")
+
     def test_placeholders_are_preserved(self):
         chinese = read_table(ROOT / "zh-Hans.lproj/Localizable.strings")
         for key, value in chinese.items():
@@ -313,6 +333,52 @@ class LocalizationTests(unittest.TestCase):
         theme = (ROOT / "WQTheme.m").read_text(encoding="utf-8")
         self.assertIn('WQLocalized(@"Flow")', theme)
         self.assertIn('WQLocalized(@"Minimal")', theme)
+
+    def test_version_lists_match_english(self):
+        # "iOS 15/16/17/18": a translation lists the same versions (review
+        # de650ed: Croatian and Serbian had dropped iOS 15).
+        versions = re.compile(r"(?<!\d)\d+(?:/\d+)+(?!\d)")
+        english = read_table(ROOT / "en.lproj/Localizable.strings")
+        lists = {key: sorted(versions.findall(key)) for key in english if versions.search(key)}
+        self.assertTrue(lists)
+        for language in LANGUAGES:
+            table = read_table(ROOT / f"{language}.lproj/Localizable.strings")
+            for key, expected in lists.items():
+                if key in table:
+                    self.assertEqual(expected, sorted(versions.findall(table[key])), f"{language}: {key[:60]}")
+
+    def test_plural_tables(self):
+        """Localizable.stringsdict (review de650ed): every entry replaces a
+        key of Localizable.strings, keeps its arguments, and has the forms
+        its language's plural rules ask for (whole numbers)."""
+        required = {"zero one two few many other": {"ar"}, "one few many other": {"ru", "uk", "pl", "cs", "sk", "lt"},
+                    "one few other": {"hr", "sr", "ro"}, "one two few other": {"sl"}, "one two other": {"he"},
+                    "zero one other": {"lv"}}
+        english = read_table(ROOT / "en.lproj/Localizable.strings")
+        tables = sorted(ROOT.glob("*.lproj/Localizable.stringsdict"))
+        self.assertIn(ROOT / "en.lproj/Localizable.stringsdict", tables)
+        for path in tables:
+            language = path.parent.stem
+            needed = next((set(c.split()) for c, langs in required.items() if language in langs), {"one", "other"})
+            with path.open("rb") as handle:
+                table = plistlib.load(handle)
+            for key, entry in table.items():
+                where = f"{language}: {key}"
+                self.assertIn(key, english, where)
+                fmt, variable = entry["NSStringLocalizedFormatKey"], entry["n"]
+                self.assertEqual(set(entry), {"NSStringLocalizedFormatKey", "n"}, where)
+                self.assertEqual(fmt.count("%#@"), 1, where)
+                self.assertEqual(variable["NSStringFormatSpecTypeKey"], "NSStringPluralRuleType", where)
+                spec = variable["NSStringFormatValueTypeKey"]
+                self.assertIn("%" + spec, key, where)
+                self.assertEqual(argument_types(fmt.replace("%#@n@", "%" + spec), where), PLACEHOLDER.findall(key), where)
+                forms = {k: v for k, v in variable.items() if not k.startswith("NSString")}
+                self.assertLessEqual(set(forms), {"zero", "one", "two", "few", "many", "other"}, where)
+                self.assertLessEqual(needed, set(forms), where)
+                for category, form in forms.items():
+                    self.assertEqual([p for p in PLACEHOLDER.findall(form) if p != "%" + spec], [], f"{where} [{category}]")
+                    self.assertLessEqual(form.count("%" + spec), 1, f"{where} [{category}]")
+                    self.assertIsNone(BIDI_CONTROLS.search(form), f"{where} [{category}]")
 
     def test_bundle_and_build_declare_localizations(self):
         info = plistlib.loads((ROOT / "Info.plist").read_bytes())

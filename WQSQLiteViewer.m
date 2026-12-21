@@ -32,6 +32,9 @@ static long long wq_sqlite_total_changes(sqlite3 *db)
 }
 
 static const NSUInteger kWQSQLiteResultBudget = 8 * 1024 * 1024;
+// Previews of table rows kept in memory while scrolling (about 100,000 rows
+// of a few short columns).
+static const NSUInteger kWQSQLiteTableBudget = 48 * 1024 * 1024;
 static const NSUInteger kWQSQLitePage = 100;
 static const NSUInteger kWQSQLiteQueryLimit = 1000;
 
@@ -320,13 +323,77 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     c.textProperties.font = [UIFont monospacedSystemFontOfSize:14 weight:UIFontWeightRegular];
     c.textProperties.numberOfLines = 0;
     cell.contentConfiguration = c;
-    cell.selectionStyle = self.editable ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
+    BOOL cut = _fullLoaded && _types[(NSUInteger)indexPath.section].intValue == WQSQLiteTextCut;
+    cell.selectionStyle = self.editable || cut ? UITableViewCellSelectionStyleDefault : UITableViewCellSelectionStyleNone;
     return cell;
+}
+
+// A value cut for display (kWQSQLiteDetailCap): read whole on request, up to
+// kWQSQLiteWholeLimit; then it can be edited like any text.
+static const int kWQSQLiteWholeLimit = 8 * 1024 * 1024;
+
+- (void)offerWholeValue:(NSUInteger)column
+{
+    if (!_table || !_alias) {
+        wq_alert(self, @"Value too large", @"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000).");
+        return;
+    }
+    UIAlertController *sheet = wq_alert_controller(@"Value too large", @"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear.", UIAlertControllerStyleAlert);
+    [sheet addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
+    [sheet addAction:wq_alert_action(@"Show Whole Value", UIAlertActionStyleDefault, ^(UIAlertAction *__unused a) {
+        [self loadWholeColumn:column];
+    })];
+    [self presentViewController:sheet animated:YES completion:nil];
+}
+
+- (void)loadWholeColumn:(NSUInteger)column
+{
+    WQSQLiteSnapshot *snapshot = _snapshot;
+    NSString *sql = [NSString stringWithFormat:@"SELECT %@ FROM %@ WHERE %@ = ?", wq_sqlite_quote_identifier(_columns[column]),
+                     wq_sqlite_quote_identifier(_table), _alias];
+    long long rowid = _rowid;
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(snapshot.queue, ^{
+        NSString *value = nil;
+        int kind = 0;
+        BOOL tooLarge = NO;
+        sqlite3_stmt *stmt = NULL;
+        if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) == SQLITE_OK) {
+            sqlite3_bind_int64(stmt, 1, rowid);
+            if (sqlite3_step(stmt) == SQLITE_ROW) {
+                if (sqlite3_column_bytes(stmt, 0) > kWQSQLiteWholeLimit) tooLarge = YES;
+                else value = wq_sqlite_value_capped(stmt, 0, YES, 0, &kind);
+            }
+        }
+        sqlite3_finalize(stmt);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) strongSelf = weakSelf;
+            if (!strongSelf) return;
+            if (!value) {
+                wq_alert(strongSelf, @"Value too large", tooLarge
+                    ? @"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)."
+                    : @"The value could not be read. It may have changed; go back and open the row again.");
+                return;
+            }
+            NSMutableArray *values = [strongSelf->_values mutableCopy];
+            NSMutableArray *types = [strongSelf->_types mutableCopy];
+            if (column >= values.count) return;
+            values[column] = value;
+            types[column] = @(kind);
+            strongSelf->_values = values;
+            strongSelf->_types = types;
+            [strongSelf.tableView reloadSections:[NSIndexSet indexSetWithIndex:column] withRowAnimation:UITableViewRowAnimationNone];
+        });
+    });
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (_types[(NSUInteger)indexPath.section].intValue == WQSQLiteTextCut && _fullLoaded) {
+        [self offerWholeValue:(NSUInteger)indexPath.section];
+        return;
+    }
     if (!self.editable) return;
     NSUInteger column = (NSUInteger)indexPath.section;
     int type = _types[column].intValue;
@@ -449,6 +516,8 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 
 #pragma mark - Rows (a table, a view or a query)
 
+static int wq_sqlite_cancel_query(void *context);
+
 @interface WQSQLiteRowsViewController : UITableViewController <WQUnsavedEditing>
 - (instancetype)initWithSnapshot:(WQSQLiteSnapshot *)snapshot sql:(NSString *)sql title:(NSString *)title
                      exportName:(nullable NSString *)exportName limit:(NSUInteger)limit;
@@ -471,12 +540,18 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSUInteger _generation;
     NSUInteger _loadEpoch;            // bumps when the shown rows are thrown away
     BOOL _loading, _done, _budgetReached;
+    BOOL _pageStopped;   // the last page was stopped: no page starts by itself until the list is moved or shown again
     NSUInteger _resultCost;
     NSUInteger _restoreRows;          // after a reload: read this many rows again, then
     CGPoint _restoreOffset;           // scroll back to where the list was
     NSString *_error;
     NSMutableArray<NSString *> *_exportDirs;
     BOOL _exporting;
+    // A page or a CSV export that runs: Stop (shown after a second) and
+    // leaving the screen end it, also inside one long sqlite3_step (review
+    // de650ed: a slow SELECT held the database queue for counts and saves).
+    WQScanCancellation *_pageCancel, *_exportCancel;
+    UIBarButtonItem *_csvItem;
 }
 
 - (void)dealloc
@@ -499,11 +574,72 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     else proceed();
 }
 
+- (void)viewWillDisappear:(BOOL)animated
+{
+    [super viewWillDisappear:animated];
+    if (self.isMovingFromParentViewController || self.navigationController.isBeingDismissed) [self stopWork];
+}
+
+- (void)stopWork
+{
+    [_pageCancel cancel];
+    [_exportCancel cancel];
+}
+
+// Stop replaces CSV while a page or an export takes longer than a second.
+- (void)showStopAfterDelay
+{
+    __weak typeof(self) weakSelf = self;
+    WQScanCancellation *page = _pageCancel, *export = _exportCancel;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        typeof(self) strongSelf = weakSelf;
+        if (!strongSelf) return;   // the table was closed: no ivars to read
+        // Still the same page or export: nil == nil is not "the same export".
+        BOOL samePage = page && strongSelf->_pageCancel == page, sameExport = export && strongSelf->_exportCancel == export;
+        if ((!samePage && !sameExport) ||
+            (!strongSelf->_loading && !strongSelf->_exporting)) return;
+        strongSelf.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"Stop")
+            style:UIBarButtonItemStylePlain target:strongSelf action:@selector(stopWork)];
+    });
+}
+
+- (void)workEnded
+{
+    if (_loading || _exporting) return;
+    _pageCancel = nil;
+    _exportCancel = nil;
+    self.navigationItem.rightBarButtonItem = _csvItem;
+}
+
 - (void)viewWillAppear:(BOOL)animated
 {
     [super viewWillAppear:animated];
     // Changed through SQL (or another screen) since these rows were read.
     if (_generation != _snapshot.generation && (_rows.count || _done)) [self reloadAllRows];
+    // Stopped on the way out (a back swipe that was let go again), or by hand
+    // before another screen was opened: back here, the list goes on.
+    else if (_pageStopped) [self resumeAfterStop];
+}
+
+- (void)resumeAfterStop
+{
+    if (!_pageStopped) return;
+    _pageStopped = NO;
+    if (_error) [self reloadAllRows];   // no row had arrived yet
+    else [self loadMore];
+}
+
+- (void)scrollViewWillBeginDragging:(UIScrollView *)scrollView
+{
+    // Rows that scroll in ask for the next page again.
+    if (_pageStopped && !_error) _pageStopped = NO;
+}
+
+- (void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL)decelerate
+{
+    // Pulled at the end of the list, where no new row scrolls in.
+    if (_done || _error) return;
+    if (scrollView.contentOffset.y + scrollView.bounds.size.height >= scrollView.contentSize.height - 200) [self loadMore];
 }
 
 - (void)reloadAllRows
@@ -523,6 +659,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     _resultCost = 0;
     _budgetReached = NO;
     _error = nil;
+    _pageStopped = NO;
     _columns = nil;
     [self.tableView reloadData];
     [self loadMore];
@@ -549,8 +686,9 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 {
     [super viewDidLoad];
     if (_exportName) {
-        self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"CSV") style:UIBarButtonItemStylePlain
-                                                                                 target:self action:@selector(exportCSV:)];
+        _csvItem = [[UIBarButtonItem alloc] initWithTitle:WQLocalizedNullable(@"CSV") style:UIBarButtonItemStylePlain
+                                                   target:self action:@selector(exportCSV:)];
+        self.navigationItem.rightBarButtonItem = _csvItem;
     }
     [self loadMore];
 }
@@ -559,6 +697,9 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 {
     if (_loading || _done) return;
     _loading = YES;
+    WQScanCancellation *cancellation = [WQScanCancellation new];
+    _pageCancel = cancellation;
+    [self showStopAfterDelay];
     NSUInteger offset = _rows.count;
     NSUInteger previousCost = _resultCost;
     NSUInteger page = _limit ? _limit
@@ -605,6 +746,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         NSMutableArray *rows = [NSMutableArray new], *types = [NSMutableArray new], *rowids = [NSMutableArray new];
         NSString *error = nil;
         sqlite3_stmt *stmt = NULL;
+        sqlite3_progress_handler(snapshot.db, 1000, wq_sqlite_cancel_query, (__bridge void *)cancellation);
         if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) != SQLITE_OK) {
             error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         } else if (!sqlite3_stmt_readonly(stmt)) {
@@ -623,7 +765,19 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                         int type = sqlite3_column_type(stmt, i);
                         NSUInteger bytes = (NSUInteger)sqlite3_column_bytes(stmt, i);
                         // UTF-16 text, bounded blob hex, plus per-cell bookkeeping.
-                        cost += 128 + (type == SQLITE_BLOB ? 6 * MIN(bytes, (NSUInteger)512) : 2 * bytes);
+                        cost += 128 + (type == SQLITE_BLOB ? 6 * MIN(bytes, (NSUInteger)512) : 2 * MIN(bytes, (NSUInteger)kWQSQLiteDetailCap));
+                    }
+                    if (cost > remaining) { budgetReached = YES; break; }
+                    resultCost += cost;
+                } else {
+                    // Table rows keep previews, but a table of millions of
+                    // rows scrolled far still piles them up: past the
+                    // budget the list stops, and says so (first N rows).
+                    NSUInteger remaining = kWQSQLiteTableBudget > resultCost ? kWQSQLiteTableBudget - resultCost : 0;
+                    NSUInteger cost = 64;
+                    for (int i = first; i < count; i++) {
+                        NSUInteger bytes = (NSUInteger)sqlite3_column_bytes(stmt, i);
+                        cost += 96 + 2 * MIN(bytes, (NSUInteger)kWQSQLitePreviewBytes);
                     }
                     if (cost > remaining) { budgetReached = YES; break; }
                     resultCost += cost;
@@ -645,8 +799,12 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             if (!budgetReached && rows.count < page && rc != SQLITE_DONE) error = WQSQLiteString(sqlite3_errmsg(snapshot.db));
         }
         sqlite3_finalize(stmt);
+        sqlite3_progress_handler(snapshot.db, 0, NULL, NULL);
+        BOOL stopped = cancellation.isCancelled;
+        if (stopped) error = WQLocalized(@"Stopped");
         dispatch_async(dispatch_get_main_queue(), ^{
             self->_loading = NO;
+            [self workEnded];
             if (epoch != self->_loadEpoch || generation != self->_generation || snapshot != self->_snapshot) {
                 [self loadMore];
                 return;
@@ -654,6 +812,15 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
             if (!self->_aliasResolved) self->_deletesAreLocal = local;
             self->_alias = alias;
             self->_aliasResolved = YES;
+            if (stopped) {
+                // The rows already shown stay. Only a list with none says so,
+                // and a tap on that line starts again.
+                self->_pageStopped = YES;
+                self->_restoreRows = 0;
+                if (!self->_rows.count) { self->_error = error; self->_done = YES; }
+                [self.tableView reloadData];
+                return;
+            }
             if (error) { self->_error = error; self->_done = YES; self->_restoreRows = 0; [self.tableView reloadData]; return; }
             self->_resultCost = resultCost;
             self->_budgetReached = budgetReached;
@@ -716,13 +883,14 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     c.secondaryTextProperties.color = UIColor.secondaryLabelColor;
     cell.contentConfiguration = c;
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-    if ((NSUInteger)indexPath.row + 20 >= _rows.count) [self loadMore];
+    if ((NSUInteger)indexPath.row + 20 >= _rows.count && !_pageStopped) [self loadMore];
     return cell;
 }
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    if (_pageStopped && _error) { [self resumeAfterStop]; return; }
     if (_error || (NSUInteger)indexPath.row >= _rows.count) return;
     NSUInteger row = (NSUInteger)indexPath.row;
     BOOL hasRowid = row < _rowids.count;
@@ -797,17 +965,22 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSString *out = [dir stringByAppendingPathComponent:name];
     _exporting = YES;
     sender.enabled = NO;
+    WQScanCancellation *cancellation = [WQScanCancellation new];
+    _exportCancel = cancellation;
+    [self showStopAfterDelay];
     __weak typeof(self) weakSelf = self;
     dispatch_async(snapshot.queue, ^{
         NSString *error = nil;
-        // Leaving the screen stops the export.
-        BOOL ok = wq_sqlite_export_csv(snapshot.db, sql, out, ^BOOL { return weakSelf == nil; }, &error);
+        // Stop, or leaving the screen, ends the export.
+        BOOL ok = wq_sqlite_export_csv(snapshot.db, sql, out, ^BOOL { return cancellation.isCancelled || weakSelf == nil; }, &error);
         dispatch_async(dispatch_get_main_queue(), ^{
             typeof(self) strongSelf = weakSelf;
             if (!ok) [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
             if (!strongSelf) return;
             strongSelf->_exporting = NO;
             sender.enabled = YES;
+            [strongSelf workEnded];
+            if (!ok && cancellation.isCancelled) return;   // stopped on purpose
             if (!ok) { wq_alert(strongSelf, @"Cannot export", error ?: @"?"); return; }
             wq_share(strongSelf, out, nil);
         });
@@ -1044,6 +1217,9 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
     [super viewWillAppear:animated];
     // Tables may have been created, dropped or filled through SQL.
     if (_snapshot && _shownGeneration != _snapshot.generation) [self loadTables];
+    // Counting stopped when a table or SQL was opened: the tables without a
+    // count get theirs now.
+    else if (_snapshot && _tables.count && !_loading && (!_counting || _counting.isCancelled)) [self countRows];
     [self updateButtons];
 }
 
@@ -1217,7 +1393,13 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
     NSArray *tables = _tables;
     NSUInteger generation = _shownGeneration;
     // Counts belong to one listing: a newer listing (after a change) stops
-    // this one, and late results of an older one are dropped.
+    // this one, and late results of an older one are dropped. Tables that
+    // already have their count are not counted again.
+    NSSet<NSString *> *counted = [NSSet setWithArray:_counts.allKeys];
+    BOOL missing = NO;
+    for (NSDictionary *table in tables)
+        missing = missing || ([table[@"type"] isEqualToString:@"table"] && ![counted containsObject:table[@"name"]]);
+    if (!missing) return;
     [_counting cancel];
     WQScanCancellation *counting = [WQScanCancellation new];
     _counting = counting;
@@ -1227,7 +1409,7 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
         sqlite3_progress_handler(snapshot.db, 20000, wq_sqlite_cancel_query, (__bridge void *)counting);
         for (NSDictionary *table in tables) {
             if (!weakSelf || counting.isCancelled) break;
-            if (![table[@"type"] isEqualToString:@"table"]) continue;
+            if (![table[@"type"] isEqualToString:@"table"] || [counted containsObject:table[@"name"]]) continue;
             NSString *sql = [@"SELECT count(*) FROM " stringByAppendingString:wq_sqlite_quote_identifier(table[@"name"])];
             sqlite3_stmt *stmt = NULL;
             long long count = -1;
@@ -1250,6 +1432,7 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
 - (void)openQuery
 {
     if (!_snapshot) return;
+    [_counting cancel];   // as when a table is opened
     [self.navigationController pushViewController:[[WQSQLiteQueryViewController alloc] initWithSnapshot:_snapshot] animated:YES];
 }
 
@@ -1310,6 +1493,10 @@ static int wq_sqlite_edit_authorizer(void *__unused context, int action, const c
         ? [[WQSQLiteRowsViewController alloc] initWithSnapshot:_snapshot table:name]
         : [[WQSQLiteRowsViewController alloc] initWithSnapshot:_snapshot sql:[@"SELECT * FROM " stringByAppendingString:wq_sqlite_quote_identifier(name)]
                                                          title:name exportName:name limit:0];
+    // The database has one queue: the table's first rows would wait for
+    // count(*) over every remaining table. Counting goes on when this
+    // screen is shown again.
+    [_counting cancel];
     [self.navigationController pushViewController:rows animated:YES];
 }
 

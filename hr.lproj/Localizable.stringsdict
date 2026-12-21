@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%ld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld stavke</string>
+			<key>one</key>
+			<string>%ld stavka</string>
+			<key>other</key>
+			<string>%ld stavki</string>
+		</dict>
+	</dict>
+	<key>%lu apps and extensions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu aplikacije i proširenja</string>
+			<key>one</key>
+			<string>%lu aplikacija ili proširenje</string>
+			<key>other</key>
+			<string>%lu aplikacija i proširenja</string>
+		</dict>
+	</dict>
+	<key>%lu apps · %@ of app data</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · %@ podataka aplikacije</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu aplikacije</string>
+			<key>one</key>
+			<string>%lu aplikacija</string>
+			<key>other</key>
+			<string>%lu aplikacija</string>
+		</dict>
+	</dict>
+	<key>%lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu stavke</string>
+			<key>one</key>
+			<string>%lu stavka</string>
+			<key>other</key>
+			<string>%lu stavki</string>
+		</dict>
+	</dict>
+	<key>%lu items · read-only</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · samo za čitanje</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu stavke</string>
+			<key>one</key>
+			<string>%lu stavka</string>
+			<key>other</key>
+			<string>%lu stavki</string>
+		</dict>
+	</dict>
+	<key>%lu keys</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu ključa</string>
+			<key>one</key>
+			<string>%lu ključ</string>
+			<key>other</key>
+			<string>%lu ključeva</string>
+		</dict>
+	</dict>
+	<key>Copy %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopiraj %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu stavke</string>
+			<key>one</key>
+			<string>%lu stavku</string>
+			<key>other</key>
+			<string>%lu stavki</string>
+		</dict>
+	</dict>
+	<key>Copying %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>Kopiraju se %lu stavke</string>
+			<key>one</key>
+			<string>Kopira se %lu stavka</string>
+			<key>other</key>
+			<string>Kopira se %lu stavki</string>
+		</dict>
+	</dict>
+	<key>Delete %lu items?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Izbrisati %#@n@?</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu stavke</string>
+			<key>one</key>
+			<string>%lu stavku</string>
+			<key>other</key>
+			<string>%lu stavki</string>
+		</dict>
+	</dict>
+	<key>Move %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Premjesti %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu stavke</string>
+			<key>one</key>
+			<string>%lu stavku</string>
+			<key>other</key>
+			<string>%lu stavki</string>
+		</dict>
+	</dict>
+	<key>Moving %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Premještanje %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu stavki</string>
+			<key>one</key>
+			<string>%lu stavke</string>
+			<key>other</key>
+			<string>%lu stavki</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

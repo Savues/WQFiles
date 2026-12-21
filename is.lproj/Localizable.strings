@@ -25,6 +25,7 @@
 "Backups" = "Afrit";
 "Log" = "Atvikaskrá";
 "Home" = "Heim";
+"Home (Apple’s app)" = "Home";
 "Loading…" = "Hleð…";
 "Open As" = "Opna sem";
 "Plist Editor" = "Plist-ritill";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · ekkert auðkenni";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · auðkenni gáms ekki tiltækt";
 "text" = "texti";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Bíddu…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "Skrifað verður yfir %@ á sama stað. Núverandi útgáfa er fyrst afrituð í Afrit.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Leita inni í möppum…";
 "Search" = "Leita";
 "Search stopped. Results may be incomplete." = "Leit stöðvuð. Niðurstöður kunna að vera ófullkomnar.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Leitarmörkum náð. Prófaðu minni möppu eða nákvæmara heiti.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Leitarmörkum náð. Veldu hærri leitarmörk í ⋯-valmyndinni eða prófaðu nákvæmara nafn.";
 "Some items could not be searched." = "Ekki tókst að leita að sumum atriðum.";
 "No matching names." = "Engin samsvarandi heiti.";
 "Searching… %lu items checked, %lu found" = "Leitar… %lu atriði athuguð, %lu fundust";
 "Largest Files" = "Stærstu skrár";
 "Measuring… %lu items checked" = "Mælir… %lu atriði athuguð";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Atriðamörkum náð: aðeins hluti möppunnar var mældur. Prófaðu minni möppu.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Mörkum atriða náð: aðeins hluti möppunnar var mældur. Veldu hærri leitarmörk í ⋯-valmyndinni eða prófaðu minni möppu.";
+"Search Limit" = "Leitarmörk";
+"No Limit" = "Engin mörk";
+"Large folders can take a long time and a lot of memory." = "Stórar möppur geta tekið langan tíma og mikið minni.";
 "The %lu largest of %lu items checked." = "%lu stærstu af %lu athuguðum atriðum.";
 "No files." = "Engar skrár.";
 "Get Info" = "Fá upplýsingar";
@@ -1188,7 +1191,7 @@
 "Release Notes" = "Útgáfuupplýsingar";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Forritið hélt áfram að breyta skrám meðan þær voru afritaðar. Lokaðu forritinu með því að strjúka því burt í forritaskiptinum, bíddu aðeins og reyndu aftur.";
 "WQ Files Quit Unexpectedly" = "WQ Files lokaðist óvænt";
-"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "WQ Files hrundi síðast þegar það var keyrt. Hrunskýrslan er í annálnum. Hengdu hana við villutilkynningu á GitHub til að hjálpa til við að laga orsökina.";
+"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "WQ Files hrundi síðast þegar það var keyrt. Hrunskýrslan er í atvikaskránni. Hengdu hana við villutilkynningu á GitHub til að hjálpa til við að laga orsökina.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Veldu öryggisafrit af forritahópi sem var deilt úr WQ Files: ZIP-skrána eða afþjöppuðu möppuna.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Hér eru nokkur öryggisafrit af forritahópum (%@). Veldu eina af þessum möppum.";
 "No App Group backup made by WQ Files was found in it." = "Ekkert öryggisafrit af forritahópi sem var búið til í WQ Files fannst hér.";
@@ -1207,7 +1210,7 @@
 "A restore brings these back." = "Endurheimt færir þessar skrár til baka.";
 "A restore removes these." = "Endurheimt fjarlægir þessar skrár.";
 "These files have the same size as in the backup, but could not be read to compare them." = "Skrárnar eru jafnstórar og í öryggisafritinu en ekki tókst að lesa þær til samanburðar.";
-"The first %lu are shown; the Log lists all of them." = "Fyrstu %lu eru sýnd. Allur listinn er í annálnum.";
+"The first %lu are shown; the Log lists all of them." = "Fyrstu %lu eru sýnd. Allur listinn er í atvikaskránni.";
 "Compare with Current Data…" = "Bera saman við núverandi gögn…";
 "Comparing %@ with the backup…" = "Ber %@ saman við öryggisafritið…";
 "Comparing %@: %lu of %lu…" = "Ber saman %@: %lu af %lu…";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Taka öryggisafrit af forritahópi";
 "Back up ${bundleID}" = "Taka öryggisafrit af forritsgögnum: ${bundleID}";
 "Back up the App Group ${groupID}" = "Taka öryggisafrit af forritahópi: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Tekur öryggisafrit af möppu forritahóps og skilar möppu afritsins. Sum forrit geyma megnið af gögnum sínum í hópi. Krefst „Leyfa Flýtileiðum að breyta skrám“ í stillingum WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Tekur öryggisafrit af Documents og Library forrits og skilar möppu afritsins. Krefst „Leyfa Flýtileiðum að breyta skrám“ í stillingum WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Tekur öryggisafrit af möppu forritahóps og skilar möppu afritsins. Sum forrit geyma megnið af gögnum sínum í hópi. Krefst „Leyfa Flýtileiðum að lesa skrár + Leyfa Flýtileiðum að breyta skrám“ í stillingum WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Tekur öryggisafrit af Documents og Library forrits og skilar möppu afritsins. Krefst „Leyfa Flýtileiðum að lesa skrár + Leyfa Flýtileiðum að breyta skrám“ í stillingum WQ Files.";
 "Backup" = "Öryggisafrit";
 "Clean App Caches" = "Hreinsa skyndiminni forrits";
 "Clean the caches of ${bundleID}" = "Hreinsa skyndiminni forrits: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (lína %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Óbreytt: %@ geymir breytingar á sama SQLite-gagnagrunni sem eru ekki enn í %@. Ef aðeins ein skráa hans er færð eða endurnefnd tapast þær.";
 "This folder changed while it was being read. Reload the page." = "Þessi mappa breyttist meðan hún var lesin. Endurhlaðið síðunni.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu ólæsilegum atriðum sleppt)";
 "Replace Existing Files" = "Skipta út skrám sem fyrir eru";
 "Replace Existing Files is off. Reload the page." = "„Skipta út skrám sem fyrir eru“ er óvirkt. Endurhladdu síðuna.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Slepptu skrám hér eða notaðu „Hlaða upp skrám“. Skrá með sama nafni er skipt út; sú gamla er geymd í „Skráaafrit“ á tækinu.";
@@ -1302,7 +1304,7 @@
 "The app containers can't be listed on this device" = "Ekki er hægt að birta lista yfir gáma forrita í þessu tæki";
 "Clean All App Caches" = "Hreinsa skyndiminni allra forrita";
 "Clean the caches of all apps" = "Hreinsa skyndiminni allra forrita";
-"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Hreinsar Library/Caches og tmp í öllum forritum og viðbótum og skilar fjölda bæta sem losnuðu. Forritum sem ekki er hægt að hreinsa er sleppt (sjá annál). Krefst „Leyfa Flýtileiðum að breyta skrám“ og „Leyfa eyðingu“ í stillingum WQ Files.";
+"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Hreinsar Library/Caches og tmp í öllum forritum og viðbótum og skilar fjölda bæta sem losnuðu. Forritum sem ekki er hægt að hreinsa er sleppt (sjá atvikaskrá). Krefst „Leyfa Flýtileiðum að breyta skrám“ og „Leyfa eyðingu“ í stillingum WQ Files.";
 "From Photos" = "Úr Myndum";
 "From Files" = "Úr Skrám";
 "This image can't be used as an icon." = "Ekki er hægt að nota þessa mynd sem tákn.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Útiloka";
 "Include" = "Taka með";
 "Hide in Apps and the Cache Cleaner" = "Fela í Forritum og Skyndiminnishreinsi";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Útilokuð forrit birtast hvorki í Forritum né Skyndiminnishreinsi og eru því aldrei hreinsuð. Ýttu á forrit eða strjúktu yfir það til að taka það með aftur.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Útilokuð forrit birtast hvorki í Forritum né Skyndiminnishreinsun, og „Hreinsa skyndiminni allra forrita“ í Flýtileiðum sleppir þeim. „Hreinsa skyndiminni forrits“ hreinsar samt forrit sem þú nefnir. Ýttu á forrit eða strjúktu yfir það til að taka það aftur með.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Engin útilokuð forrit. Til að halda forriti utan Forrita og Skyndiminnishreinsis skaltu halda fingri á því þar og velja Útiloka.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Sjálfvirkt";
 "hotd0g Local Setup" = "hotd0g staðbundin uppsetning";
 "Ready" = "Tilbúið";
+"Not checked yet" = "Ekki athugað enn";
 "Choose On My iPhone folder" = "Velja möppu í „Á iPhone-símanum mínum“";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g svaraði ekki í tæka tíð. Siri Shortcuts-þjónustan gæti verið hæg eða föst: endurræstu tækið (eða, með jailbreak, stöðvaðu siriactionsd) og reyndu aftur; skoðaðu atvikaskrá.";
 "Access Route" = "Aðgangsleið";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Hvaða sandbox-escape-primitive nær í skrár. Sjálfvirkt notar worse_query og fellur aftur á hotd0g; Velja hotd0g reynir hotd0g fyrst; aðeins worse_query notar það aldrei. Á iOS 16/17/18 er worse_query ekki til, svo hotd0g er alltaf notað (á iOS 18 þarf það FileProvider-bera; iOS 16/17 þurfa engan). Þar sem worse_query virkar heldur Velja hotd0g áfram að nota worse_query ef hotd0g hefur engan bera, svo það biður aldrei um möppu.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Hvaða sandbox-escape-primitive nær í skrár. Sjálfvirkt notar worse_query og fellur aftur á hotd0g; Velja hotd0g reynir hotd0g fyrst; aðeins worse_query notar það aldrei. Á iOS 15/16/17/18 er worse_query ekki til, svo hotd0g er alltaf notað (á iOS 18 þarf það FileProvider-bera; iOS 15/16/17 þurfa engan). Þar sem worse_query virkar heldur Velja hotd0g áfram að nota worse_query ef hotd0g hefur engan bera, svo það biður aldrei um möppu.";
 "hotd0g Can't Connect" = "hotd0g getur ekki tengst";
 "%@\n\nSee Log for details." = "%@\n\nSjá Annál fyrir upplýsingar.";
 "Using worse_query" = "worse_query er notað";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "Prófar hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Tengist Siri Shortcuts og listar appmöppurnar…";
 "Set Up hotd0g Without iCloud" = "Setja upp hotd0g án iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Veldu hvaða möppu sem er undir On My iPhone. WQ Files vistar FileProvider-bókamerkið sitt fyrir hotd0g; mappan sjálf er hvorki lesin, afrituð né breytt. Þú þarft aðeins að gera þetta aftur ef vistaða bókamerkið hættir að virka.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Veldu hvaða möppu sem er undir „Á iPhone-símanum mínum“. WQ Files vistar FileProvider-bókamerkið sitt fyrir hotd0g; mappan sjálf er hvorki lesin, afrituð né breytt. Þú þarft aðeins að gera þetta aftur ef vistaða bókamerkið hættir að virka.";
 "Choose Folder" = "Velja möppu";
 "Local Setup Failed" = "Staðbundin uppsetning mistókst";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valið atriði gaf ekki FileProvider-bókamerki. Veldu möppu undir On My iPhone eða annan skráveitanda. Sjá Annál fyrir upplýsingar.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valið atriði gaf ekki FileProvider-bókamerki. Veldu möppu undir „Á iPhone-símanum mínum“ eða annan skráveitanda. Sjá Annál fyrir upplýsingar.";
 "hotd0g Still Can't Connect" = "hotd0g getur enn ekki tengst";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Berinn er vistaður, en hotd0g gat ekki listað möppu: %@\n\nSjá Annál fyrir upplýsingar.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Staðbundin uppsetning hotd0g: á iOS 18 og iOS 27 þarf hotd0g FileProvider-bókamerki; iOS 16/17 þurfa ekkert. Með iCloud Drive slökkt velur þú einu sinni möppu undir On My iPhone; valda mappan er ekki lesin. Þar sem worse_query virkar þegar er þetta valfrjálst — aðeins fyrir hraðari beinu listun hotd0g. Á iOS 18 og plástraðri iOS 27.3 listar WQ Files appmöppur í gegnum hotd0g í stað þess að skanna allar skrár.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Staðbundin uppsetning hotd0g: á iOS 18 og iOS 27 þarf hotd0g FileProvider-bókamerki; iOS 15/16/17 þurfa ekkert. Með iCloud Drive slökkt velur þú einu sinni möppu undir „Á iPhone-símanum mínum“; valda mappan er ekki lesin. Þar sem worse_query virkar þegar er þetta valfrjálst — aðeins fyrir hraðari beinu listun hotd0g. Á iOS 18 og plástraðri iOS 27.3 listar WQ Files appmöppur í gegnum hotd0g í stað þess að skanna allar skrár.";
 "%@. The previous data was put back.%@" = "%@. Fyrri gögnum var komið aftur.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, og að koma fyrri gögnunum aftur tókst ekki heldur (%@). Þau eru í öryggisafriti %@; sjá Annál.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, og að koma fyrri gögnunum aftur tókst ekki heldur (%@). Þau eru í öryggisafriti %@; sjá Atvikaskrá.%@";
 "%@ Some selected backups may still exist." = "%@ Sum valin öryggisafrit kunna enn að vera til.";
 "Cannot inspect the backup manifest (errno %d)" = "Ekki er hægt að skoða manifest öryggisafritsins (errno %d)";
 "%@ is not a directory" = "%@ er ekki mappa";
@@ -1376,8 +1379,8 @@
 "Flow" = "Flæði";
 "Minimal" = "Minimalískt";
 "WQ Files requires iOS 15 or later." = "WQ Files krefst iOS 15 eða nýrra.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "enginn FileProvider-beri; veldu möppu undir On My iPhone í staðbundinni uppsetningu hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "enginn FileProvider-beri, og venjulega bókamerkisleiðin er hafnað í þessari iOS-útgáfu; veldu möppu undir On My iPhone í staðbundinni uppsetningu hotd0g";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "enginn FileProvider-beri; veldu möppu undir „Á iPhone-símanum mínum“ í staðbundinni uppsetningu hotd0g";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "enginn FileProvider-beri, og venjulega bókamerkisleiðin er hafnað í þessari iOS-útgáfu; veldu möppu undir „Á iPhone-símanum mínum“ í staðbundinni uppsetningu hotd0g";
 "failed" = "mistókst";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Listi";
+"Icons" = "Tákn";
+"Thumbnails" = "Smámyndir";
+"Back up, restore and clear are available when the scan is done." = "Afritun, endurheimt og hreinsun verða í boði þegar skönnun lýkur.";
+"Share Names" = "Deila heitum";
+"Share Paths" = "Deila slóðum";
+"%@ (%@ on disk)" = "%@ (%@ á diski)";
+"On Disk" = "Á diski";
+"Suggestions" = "Tillögur";
+"%lu more: keep typing to narrow them down" = "%lu í viðbót: haltu áfram að skrifa til að þrengja þær";
+"Copy %lu items" = "Afrita %lu atriði";
+"Copying %lu items" = "Afritar %lu atriði";
+"Items not copied: %lu of %lu.\n\n%@" = "Ekki afritað: %lu af %lu.\n\n%@";
+"Only files and folders can be copied." = "Aðeins er hægt að afrita skrár og möppur.";
+"This Folder" = "Þessi mappa";
+"Subfolders" = "Undirmöppur";
+"Search this folder and subfolders" = "Leita í þessari möppu og undirmöppum";
+"Show in Folder" = "Sýna í möppu";
+"Update to WQ Files %@" = "Uppfæra í WQ Files %@";
+"Install with TrollStore" = "Setja upp með TrollStore";
+"Download in Browser" = "Sækja í vafra";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Setja upp með TrollStore“ krefst þess að kveikt sé á URL-skema í stillingum TrollStore; annars opnar iOS Stækkunargler-appið. „Sækja í vafra“ vistar .tipa-skrána til að opna í TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ekki afritað: %@ geymir breytingar á sama SQLite-gagnagrunni sem eru ekki enn í %@, svo afrit myndi missa þær. Reyndu aftur þegar forritið hefur vistað þær, yfirleitt eftir að því er lokað.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ekki afritað: %@ tilheyrir SQLite-gagnagrunninum %@ og er aðeins afritað með honum.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Rofin endurheimt fannst, en ekki er hægt að lesa endurheimtarskrá hennar. Hún var lögð til hliðar svo nýjar endurheimtir virki aftur. Gögnin frá því fyrir endurheimtina eru geymd í Afritum.";
+"(The first %@ of %@ are shown.)" = "(Fyrstu %@ af %@ eru sýnd.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Aðeins upphaf þessa gildis er sýnt. Til að sjá það allt skaltu flytja út niðurstöðuna eða velja styttri hluta með SQL, t.d. substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Aðeins upphaf þessa gildis er sýnt. Sýna það allt? Mjög langur texti getur tekið smástund að birtast.";
+"Show Whole Value" = "Sýna allt gildið";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Þetta gildi er of stórt til að sýna hér. Fluttu út töfluna eða veldu styttri hluta með SQL, t.d. substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Ekki tókst að lesa gildið. Það gæti hafa breyst; farðu til baka og opnaðu línuna aftur.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 tengill eða sérstök skrá er ekki í ZIP-skránni; ZIP getur ekki geymt hana.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu tenglar eða sérstakar skrár eru ekki í ZIP-skránni; ZIP getur ekki geymt þær.";
+"%@ (%lu items left out)" = "%@ (%lu atriðum sleppt)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Eiginleikalistinn var of stór til að senda hann allan til skriftunnar; hún sá aðeins hluta hans.";
+"No folder needed" = "Engin mappa nauðsynleg";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Ekki er hægt að velja möppu";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS neitaði að opna möppuvalið: tólið sem setti WQ Files upp breytir því hvernig skrár eru valdar, og sú breyting virkar ekki fyrir möppur. Settu WQ Files upp án þessa skráainnflutningsvalkosts eða kveiktu á Fix File Import í LiveContainer.";
+"%@ was removed from the Cache Cleaner" = "%@ var fjarlægt úr Skyndiminnishreinsi";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Aðeins lesanlegt: XML myndi námunda dagsetningarnar að sekúndu. Breyttu því í plist-ritlinum.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Ekki eytt: %@ geymir breytingar á SQLite-gagnagrunninum %@ sem eru ekki komnar í hann enn. Eyddu %@ í staðinn: skrám hans er eytt og þær endurheimtar saman.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ var eytt, en ekki var hægt að eyða %@ úr sama SQLite-gagnagrunni: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Ekki flutt inn: %@ yrði hluti af SQLite-gagnagrunninum %@ sem er þegar hér. Fluttu það inn ásamt gagnagrunni sínum.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Ekki skipt út: %@ geymir breytingar á SQLite-gagnagrunninum %@ sem eru ekki komnar í hann enn, og þær yrðu notaðar á innfluttu skrána. Eyddu %@ fyrst (skrám hans er eytt saman) og fluttu svo inn.";
+"%@ appeared after the scan" = "%@ birtist eftir skönnunina";
+"%@ changed after the scan" = "%@ breyttist eftir skönnunina";
+"%@ no longer has the scanned container identity" = "%@ hefur ekki lengur skannað auðkenni gámsins";
+"%@ has unsafe path ancestry" = "%@ hefur óörugga yfirslóð";
+"identity changed" = "auðkenni breyttist";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ er inni í %@, sem Skyndiminnishreinsir tæmir nú þegar fyrir hvert forrit.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ skarast á við %@, sem er nú þegar í Skyndiminnishreinsi fyrir %@. Fjarlægðu það fyrst til að bæta þessu við.";
+"Windows" = "Gluggar";
+"New Window" = "Nýr gluggi";
+"Open in New Window" = "Opna í nýjum glugga";
+"Close Window" = "Loka glugga";
+"Close Other Windows" = "Loka öðrum gluggum";
+"Too Many Windows" = "Of margir gluggar";
+"You can have up to %lu windows. Close one to open another." = "Þú getur haft allt að %lu glugga. Lokaðu einum til að opna annan.";
+"Windows with unsaved changes stay open." = "Gluggar með óvistuðum breytingum haldast opnir.";
+"Restore Windows" = "Endurheimta glugga";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Endurheimta glugga: allir opnir gluggar koma aftur þegar WQ Files ræsist aftur. Þegar slökkt er á þessu kemur aðeins fremsti glugginn aftur, og aðeins með „Opna síðustu möppu aftur“.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Ekki flutt inn: %@ er eftir hér frá eldri SQLite-gagnagrunni sem hét %@, og SQLite myndi lesa hana sem hluta af innfluttu skránni. Flyttu skrána inn undir öðru nafni.";
+"Edit Order…" = "Breyta röð…";

@@ -25,6 +25,7 @@
 "Backups" = "Còpies de seguretat";
 "Log" = "Registre";
 "Home" = "Inici";
+"Home (Apple’s app)" = "Casa";
 "Loading…" = "S'està carregant…";
 "Open As" = "Obre com a";
 "Plist Editor" = "Editor de plist";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · sense identificador";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · identitat del contenidor no disponible";
 "text" = "text";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Espera…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ se sobreescriurà al mateix lloc. Primer se'n farà una còpia de seguretat a Còpies de seguretat.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Cerca dins de les carpetes…";
 "Search" = "Cerca";
 "Search stopped. Results may be incomplete." = "S'ha aturat la cerca. Els resultats poden ser incomplets.";
-"Search limit reached. Try a smaller folder or a more specific name." = "S'ha arribat al límit de cerca. Prova una carpeta més petita o un nom més específic.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "S’ha arribat al límit de cerca. Tria un límit de cerca més alt al menú ⋯ o prova un nom més concret.";
 "Some items could not be searched." = "No s'han pogut cercar alguns elements.";
 "No matching names." = "No hi ha noms coincidents.";
 "Searching… %lu items checked, %lu found" = "S'està cercant… %lu elements comprovats, %lu trobats";
 "Largest Files" = "Fitxers més grans";
 "Measuring… %lu items checked" = "S'està mesurant… %lu elements comprovats";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "S'ha arribat al límit d'elements: només s'ha mesurat una part de la carpeta. Prova una carpeta més petita.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "S’ha arribat al límit d’elements: només s’ha mesurat una part de la carpeta. Tria un límit de cerca més alt al menú ⋯ o prova una carpeta més petita.";
+"Search Limit" = "Límit de cerca";
+"No Limit" = "Sense límit";
+"Large folders can take a long time and a lot of memory." = "Les carpetes grans poden trigar molt i fer servir molta memòria.";
 "The %lu largest of %lu items checked." = "Els %lu més grans dels %lu elements comprovats.";
 "No files." = "No hi ha fitxers.";
 "Get Info" = "Obtén informació";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Fes una còpia del grup d’apps";
 "Back up ${bundleID}" = "Fes una còpia de les dades de l’app: ${bundleID}";
 "Back up the App Group ${groupID}" = "Fes una còpia del grup d’apps: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Fa una còpia de la carpeta del grup d’apps i retorna la carpeta de la còpia. Algunes apps desen gairebé totes les dades en un grup. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Fa una còpia de Documents i Library d’una app i retorna la carpeta de la còpia. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Fa una còpia de la carpeta del grup d’apps i retorna la carpeta de la còpia. Algunes apps desen gairebé totes les dades en un grup. Cal activar «Permet que Dreceres llegeixi fitxers + Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Fa una còpia de Documents i Library d’una app i retorna la carpeta de la còpia. Cal activar «Permet que Dreceres llegeixi fitxers + Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
 "Backup" = "Còpia de seguretat";
 "Clean App Caches" = "Neteja les memòries cau d’una app";
 "Clean the caches of ${bundleID}" = "Neteja les memòries cau d’una app: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (línia %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "No s’ha canviat: %@ conté canvis de la mateixa base de dades SQLite que encara no són a %@. Moure o canviar el nom d’un sol dels seus fitxers els perdria.";
 "This folder changed while it was being read. Reload the page." = "Aquesta carpeta ha canviat mentre es llegia. Torna a carregar la pàgina.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu elements il·legibles omesos)";
 "Replace Existing Files" = "Substitueix els fitxers existents";
 "Replace Existing Files is off. Reload the page." = "«Substitueix els fitxers existents» està desactivat. Torna a carregar la pàgina.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Deixa anar fitxers aquí o fes servir «Puja fitxers». Un fitxer amb el mateix nom se substitueix; l’antic es conserva a «Còpies de seguretat de fitxers» al dispositiu.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Excloure";
 "Include" = "Incloure";
 "Hide in Apps and the Cache Cleaner" = "Amagar a Apps i al Netejador de memòria cau";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Les apps excloses no apareixen a Apps ni al Netejador de memòria cau, així que mai no es netegen. Toca una app o fes-hi lliscar el dit per tornar-la a incloure.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Les apps excloses no apareixen a Apps ni al Netejador de memòria cau, i «Netejar les memòries cau de totes les apps» a Dreceres les omet. «Neteja les memòries cau d’una app» encara neteja una app que indiquis. Toca una app o llisca-hi per tornar-la a incloure.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "No hi ha cap app exclosa. Per deixar una app fora d’Apps i del Netejador de memòria cau, mantén-la premuda i tria Excloure.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Automàtic";
 "hotd0g Local Setup" = "Configuració local de hotd0g";
 "Ready" = "A punt";
+"Not checked yet" = "Encara no comprovat";
 "Choose On My iPhone folder" = "Tria una carpeta d'Al meu iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g no ha respost a temps. Pot ser que el servei de Dreceres de Siri sigui lent o estigui bloquejat: reinicia el dispositiu (o, amb jailbreak, força la sortida de siriactionsd) i torna-ho a provar; consulta el registre.";
 "Access Route" = "Via d'accés";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Quina primitiva d’escapament del sandbox arriba als fitxers. Automàtic usa worse_query i recorre a hotd0g; Preferir hotd0g prova primer hotd0g; només worse_query no l’usa mai. A iOS 16/17/18 worse_query no existeix, així que hotd0g sempre s’utilitza (a iOS 18 necessita un portador de FileProvider; iOS 16/17 no en necessiten cap). On worse_query funciona, Preferir hotd0g continua utilitzant worse_query si hotd0g no té portador, de manera que mai no demana una carpeta.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Quina primitiva d’escapament del sandbox arriba als fitxers. Automàtic usa worse_query i recorre a hotd0g; Preferir hotd0g prova primer hotd0g; només worse_query no l’usa mai. A iOS 15/16/17/18 worse_query no existeix, així que hotd0g sempre s’utilitza (a iOS 18 necessita un portador de FileProvider; iOS 15/16/17 no en necessiten cap). On worse_query funciona, Preferir hotd0g continua utilitzant worse_query si hotd0g no té portador, de manera que mai no demana una carpeta.";
 "hotd0g Can't Connect" = "hotd0g no es pot connectar";
 "%@\n\nSee Log for details." = "%@\n\nConsulteu Log per als detalls.";
 "Using worse_query" = "S’està utilitzant worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "S’està provant hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "S’està connectant amb Siri Shortcuts i llistant les carpetes d’apps…";
 "Set Up hotd0g Without iCloud" = "Configurar hotd0g sense iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Trieu qualsevol carpeta a On My iPhone. WQ Files desa el seu marcador de FileProvider per a hotd0g; la carpeta en si no es llegeix, no es copia ni es modifica. Només caldrà repetir-ho si el marcador desat deixa de funcionar.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Trieu qualsevol carpeta a «Al meu iPhone». WQ Files desa el seu marcador de FileProvider per a hotd0g; la carpeta en si no es llegeix, no es copia ni es modifica. Només caldrà repetir-ho si el marcador desat deixa de funcionar.";
 "Choose Folder" = "Triar carpeta";
 "Local Setup Failed" = "Ha fallat la configuració local";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "L’element seleccionat no ha proporcionat cap marcador de FileProvider. Trieu una carpeta a On My iPhone o un altre proveïdor de fitxers. Consulteu Log per als detalls.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "L’element seleccionat no ha proporcionat cap marcador de FileProvider. Trieu una carpeta a «Al meu iPhone» o un altre proveïdor de fitxers. Consulteu Log per als detalls.";
 "hotd0g Still Can't Connect" = "hotd0g encara no es pot connectar";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "El portador està desat, però hotd0g no ha pogut llistar cap carpeta: %@\n\nConsulteu Log per als detalls.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configuració local de hotd0g: a iOS 18 i iOS 27, hotd0g necessita un marcador de FileProvider; iOS 16/17 no en necessiten cap. Amb l’iCloud Drive desactivat, trieu una carpeta a On My iPhone una vegada; la carpeta seleccionada no es llegeix. On worse_query ja funciona, això és opcional — només per a la llista directa més ràpida de hotd0g. A iOS 18 i iOS 27.3 pedaçat, WQ Files llista les carpetes d’apps mitjançant hotd0g en lloc d’escanejar tots els fitxers.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configuració local de hotd0g: a iOS 18 i iOS 27, hotd0g necessita un marcador de FileProvider; iOS 15/16/17 no en necessiten cap. Amb l’iCloud Drive desactivat, trieu una carpeta a «Al meu iPhone» una vegada; la carpeta seleccionada no es llegeix. On worse_query ja funciona, això és opcional — només per a la llista directa més ràpida de hotd0g. A iOS 18 i iOS 27.3 pedaçat, WQ Files llista les carpetes d’apps mitjançant hotd0g en lloc d’escanejar tots els fitxers.";
 "%@. The previous data was put back.%@" = "%@. S’han restaurat les dades anteriors.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, i restaurar les dades anteriors també ha fallat (%@). Són a la còpia de seguretat %@; consulteu el Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, i restaurar les dades anteriors també ha fallat (%@). Són a la còpia de seguretat %@; consulteu el Registre.%@";
 "%@ Some selected backups may still exist." = "%@ És possible que encara existeixin algunes còpies de seguretat seleccionades.";
 "Cannot inspect the backup manifest (errno %d)" = "No es pot inspeccionar el manifest de la còpia de seguretat (errno %d)";
 "%@ is not a directory" = "%@ no és una carpeta";
@@ -1376,8 +1379,8 @@
 "Flow" = "Flux";
 "Minimal" = "Mínim";
 "WQ Files requires iOS 15 or later." = "WQ Files requereix iOS 15 o posterior.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "cap portador de FileProvider; trieu una carpeta a On My iPhone a la configuració local de hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "cap portador de FileProvider, i la ruta del marcador simple es rebutja en aquesta versió d’iOS; trieu una carpeta a On My iPhone a la configuració local de hotd0g";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "cap portador de FileProvider; trieu una carpeta a «Al meu iPhone» a la configuració local de hotd0g";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "cap portador de FileProvider, i la ruta del marcador simple es rebutja en aquesta versió d’iOS; trieu una carpeta a «Al meu iPhone» a la configuració local de hotd0g";
 "failed" = "ha fallat";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Llista";
+"Icons" = "Icones";
+"Thumbnails" = "Miniatures";
+"Back up, restore and clear are available when the scan is done." = "Fer una còpia, restaurar i esborrar estaran disponibles quan acabi l’anàlisi.";
+"Share Names" = "Comparteix els noms";
+"Share Paths" = "Comparteix els camins";
+"%@ (%@ on disk)" = "%@ (%@ al disc)";
+"On Disk" = "Al disc";
+"Suggestions" = "Suggeriments";
+"%lu more: keep typing to narrow them down" = "%lu més: continueu escrivint per filtrar-los";
+"Copy %lu items" = "Copia %lu elements";
+"Copying %lu items" = "S'estan copiant %lu elements";
+"Items not copied: %lu of %lu.\n\n%@" = "Elements no copiats: %lu de %lu.\n\n%@";
+"Only files and folders can be copied." = "Només es poden copiar fitxers i carpetes.";
+"This Folder" = "Aquesta carpeta";
+"Subfolders" = "Subcarpetes";
+"Search this folder and subfolders" = "Cerca en aquesta carpeta i subcarpetes";
+"Show in Folder" = "Mostra a la carpeta";
+"Update to WQ Files %@" = "Actualitza a WQ Files %@";
+"Install with TrollStore" = "Instal·la amb TrollStore";
+"Download in Browser" = "Baixa al navegador";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«Instal·la amb TrollStore» necessita l’esquema d’URL activat a la configuració de TrollStore; si no, l’iOS obre l’app Lupa. «Baixa al navegador» desa el .tipa per obrir-lo al TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "No copiat: %@ conté canvis de la mateixa base de dades SQLite que encara no són a %@, així que una còpia no els tindria. Torna-ho a provar quan la seva app els hagi desat, normalment en tancar-se.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "No copiat: %@ pertany a la base de dades SQLite %@ i només es copia juntament amb ella.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "S’ha trobat una restauració interrompuda, però el seu registre de recuperació no es pot llegir. S’ha apartat perquè les noves restauracions tornin a funcionar. Les dades d’abans d’aquesta restauració es conserven a Còpies.";
+"(The first %@ of %@ are shown.)" = "(Es mostren els primers %@ de %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Només es mostra el principi d’aquest valor. Per veure’l sencer, exporta el resultat o selecciona’n una part més curta amb SQL, per exemple substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Només es mostra el principi d’aquest valor. Vols mostrar-lo sencer? Un text molt llarg pot trigar una mica a aparèixer.";
+"Show Whole Value" = "Mostra el valor sencer";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Aquest valor és massa gran per mostrar-lo aquí. Exporta la taula o selecciona’n una part més curta amb SQL, per exemple substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "No s’ha pogut llegir el valor. Potser ha canviat; torna enrere i obre la fila de nou.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 enllaç o fitxer especial no és al ZIP; un ZIP no el pot contenir.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu enllaços o fitxers especials no són al ZIP; un ZIP no els pot contenir.";
+"%@ (%lu items left out)" = "%@ (%lu elements omesos)";
+"The property list was too large to pass to the script whole; it saw part of it." = "La llista de propietats era massa gran per passar-la sencera a l’script; només n’ha vist una part.";
+"No folder needed" = "No cal cap carpeta";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "No es pot triar una carpeta";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "L’iOS s’ha negat a obrir el selector de carpetes: l’eina que ha instal·lat WQ Files canvia com es trien els fitxers, i aquest canvi no funciona amb carpetes. Instal·la WQ Files sense aquesta opció d’importació de fitxers o, al LiveContainer, activa Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ s'ha eliminat del Netejador de memòria cau";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Només lectura: l'XML arrodoniria les dates al segon. Edita-ho a l'editor de plist.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "No s'ha eliminat: %@ conté canvis de la base de dades SQLite %@ que encara no hi són. Elimina %@ en lloc seu: els seus fitxers s'eliminen i es restauren junts.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "S'ha eliminat %@, però %@ de la mateixa base de dades SQLite no s'ha pogut eliminar: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "No s'ha importat: %@ passaria a formar part de la base de dades SQLite %@ que ja és aquí. Importa'l juntament amb la seva base de dades.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "No s'ha substituït: %@ conté canvis de la base de dades SQLite %@ que encara no hi són, i s'aplicarien al fitxer importat. Elimina primer %@ (els seus fitxers s'eliminen junts) i després importa.";
+"%@ appeared after the scan" = "%@ ha aparegut després de l'anàlisi";
+"%@ changed after the scan" = "%@ ha canviat després de l'anàlisi";
+"%@ no longer has the scanned container identity" = "%@ ja no té la identitat de contenidor analitzada";
+"%@ has unsafe path ancestry" = "%@ té un camí superior no segur";
+"identity changed" = "identitat canviada";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» és dins de %@, que el Netejador de memòria cau ja buida per a cada app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» se superposa amb %@, que ja és al Netejador de memòria cau per a %@. Elimina'l primer per afegir aquest.";
+"Windows" = "Finestres";
+"New Window" = "Finestra nova";
+"Open in New Window" = "Obre en una finestra nova";
+"Close Window" = "Tanca la finestra";
+"Close Other Windows" = "Tanca les altres finestres";
+"Too Many Windows" = "Massa finestres";
+"You can have up to %lu windows. Close one to open another." = "Pots tenir fins a %lu finestres. Tanca'n una per obrir-ne una altra.";
+"Windows with unsaved changes stay open." = "Les finestres amb canvis sense desar es queden obertes.";
+"Restore Windows" = "Restaura les finestres";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Restaura les finestres: totes les finestres obertes tornen quan WQ Files s'obre de nou. Si està desactivat, només torna la finestra del davant, i només amb «Torna a obrir l'última carpeta».";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "No importat: %@ ha quedat aquí d’una base de dades SQLite anterior anomenada %@, i SQLite el llegiria com a part del fitxer importat. Importa el fitxer amb un altre nom.";
+"Edit Order…" = "Canvia l’ordre…";

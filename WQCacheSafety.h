@@ -7,6 +7,14 @@
 #import <stdlib.h>
 #import <sys/stat.h>
 
+// Crash logs live in mobile's Library and in the osanalytics system group.
+// iOS 15-18 cannot reach mobile's Library with hotd0g, and iOS 26 reaches
+// neither; trying costs a grant that cannot succeed. iOS 27 can open them.
+static inline BOOL WQCacheCrashLogsReachableForVersion(NSInteger major)
+{
+    return major >= 27;
+}
+
 // Checks every existing component, including the final component when present,
 // without following links. A missing final component is allowed for scan-time
 // snapshots, but a missing ancestor is never accepted.
@@ -90,6 +98,28 @@ static inline BOOL WQCacheCustomRelativeValid(NSString *relative)
     if ([parts[0] isEqualToString:@"Library"] &&
         [@[@"Preferences", @"SyncedPreferences", @"Cookies", @"Saved Application State"] containsObject:parts[1]]) return NO;
     return YES;
+}
+
+// The built-in row of every app empties these: a custom target inside one
+// of them is cleaned (and counted) twice.
+static inline NSArray<NSString *> *WQCacheBuiltInRelatives(void) { return @[@"Library/Caches", @"tmp"]; }
+
+static inline BOOL WQCacheRelativeInside(NSString *inner, NSString *outer)
+{
+    return [inner isEqualToString:outer] || [inner hasPrefix:[outer stringByAppendingString:@"/"]];
+}
+
+// What `relative` overlaps (review de650ed): a built-in folder it lies in,
+// or one of the app's other custom targets (`others`) that contains it or
+// that it contains. nil when it overlaps nothing. *builtIn says which kind.
+static inline NSString *WQCacheCustomOverlap(NSString *relative, NSArray<NSString *> *others, BOOL *builtIn)
+{
+    if (builtIn) *builtIn = NO;
+    for (NSString *folder in WQCacheBuiltInRelatives())
+        if (WQCacheRelativeInside(relative, folder)) { if (builtIn) *builtIn = YES; return folder; }
+    for (NSString *other in others)
+        if (WQCacheRelativeInside(relative, other) || WQCacheRelativeInside(other, relative)) return other;
+    return nil;
 }
 
 // The app data container and relative path of `path`

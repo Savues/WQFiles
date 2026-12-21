@@ -14,3 +14,10 @@ void wq_cache_custom_target_add(NSString *bundleID, NSString *appName, NSString 
                                 BOOL autoSelect);
 void wq_cache_custom_target_set_auto_select(NSString *bundleID, NSString *relative, BOOL autoSelect);
 void wq_cache_custom_target_remove(NSString *bundleID, NSString *relative);
+// A target of the app that `relative` would overlap (one inside the other),
+// or the built-in Library/Caches or tmp it lies in (*builtIn YES); nil when
+// none. Such a target isn't added (review de650ed).
+NSString *wq_cache_custom_target_overlap(NSString *bundleID, NSString *relative, BOOL *builtIn);
+// Posted (main thread or not) after a target is added, removed or its
+// selection changed: the cleaner screen follows at once (review de650ed).
+extern NSString *const WQCacheCustomTargetsChangedNotification;

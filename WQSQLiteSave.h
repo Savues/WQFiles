@@ -38,4 +38,13 @@ BOOL wq_sqlite_restore_sidecars_possible(NSString *original, NSString *backup, N
 BOOL wq_sqlite_restore_sidecars(NSString *original, NSString *backup, NSMutableArray<NSString *> *_Nullable units,
                                 NSString *_Nullable *_Nullable error);
 
+// Writes `backup` back to `original` (created if missing; with mayReplace
+// NO it is only created, and fails when something is there) with its SQLite
+// -wal/-shm handled as wq_sqlite_restore_sidecars does: checked first, and
+// on a later failure everything it changed is put back, so NO means the
+// files are as before (review de650ed). The units holding replaced data are
+// added to `units`. Used by File Backups and Recently Deleted.
+BOOL wq_restore_file_set(NSString *original, NSString *backup, BOOL mayReplace, NSMutableArray<NSString *> *units,
+                         NSString *_Nullable *_Nullable error);
+
 NS_ASSUME_NONNULL_END

@@ -25,6 +25,7 @@
 "Backups" = "نسخه‌های پشتیبان";
 "Log" = "گزارش";
 "Home" = "خانه";
+"Home (Apple’s app)" = "Home";
 "Loading…" = "در حال بارگذاری…";
 "Open As" = "باز کردن به‌عنوان";
 "Plist Editor" = "ویرایشگر Plist";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · بدون شناسه";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · هویت کانتینر در دسترس نیست";
 "text" = "متن";
-"Home.Button" = "Home.Button";
 "Please wait…" = "لطفاً صبر کنید…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "‏%@ در همان محل بازنویسی می‌شود. ابتدا نسخهٔ فعلی در «نسخه‌های پشتیبان» ذخیره می‌شود.";
 "%@, %@" = "%@، %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "جست‌وجو در پوشه‌ها…";
 "Search" = "جست‌وجو";
 "Search stopped. Results may be incomplete." = "جست‌وجو متوقف شد. ممکن است نتایج کامل نباشند.";
-"Search limit reached. Try a smaller folder or a more specific name." = "محدودیت جست‌وجو رسید. پوشهٔ کوچک‌تری یا نام دقیق‌تری را امتحان کنید.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "به محدودیت جستجو رسیدید. از منوی ⋯ محدودیت جستجوی بالاتری انتخاب کنید یا نام دقیق‌تری را امتحان کنید.";
 "Some items could not be searched." = "برخی موارد قابل جست‌وجو نبودند.";
 "No matching names." = "نام منطبقی پیدا نشد.";
 "Searching… %lu items checked, %lu found" = "در حال جست‌وجو… %lu مورد بررسی شد، %lu مورد پیدا شد";
 "Largest Files" = "بزرگ‌ترین فایل‌ها";
 "Measuring… %lu items checked" = "در حال اندازه‌گیری… %lu مورد بررسی شد";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "محدودیت تعداد موارد رسید؛ فقط بخشی از پوشه اندازه‌گیری شد. پوشهٔ کوچک‌تری را امتحان کنید.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "به محدودیت موارد رسیدید: فقط بخشی از پوشه اندازه‌گیری شد. از منوی ⋯ محدودیت جستجوی بالاتری انتخاب کنید یا پوشهٔ کوچک‌تری را امتحان کنید.";
+"Search Limit" = "محدودیت جستجو";
+"No Limit" = "بدون محدودیت";
+"Large folders can take a long time and a lot of memory." = "پوشه‌های بزرگ ممکن است زمان و حافظهٔ زیادی بگیرند.";
 "The %lu largest of %lu items checked." = "%lu مورد بزرگ‌تر از میان %lu مورد بررسی‌شده.";
 "No files." = "هیچ فایلی وجود ندارد.";
 "Get Info" = "دریافت اطلاعات";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "پشتیبان‌گیری از گروه برنامه";
 "Back up ${bundleID}" = "پشتیبان‌گیری از داده‌های برنامه: ${bundleID}";
 "Back up the App Group ${groupID}" = "پشتیبان‌گیری از گروه برنامه: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "از پوشهٔ گروه برنامه پشتیبان می‌گیرد و پوشهٔ نسخه را برمی‌گرداند. برخی برنامه‌ها بیشتر داده‌هایشان را در گروه نگه می‌دارند. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "از Documents و Library برنامه پشتیبان می‌گیرد و پوشهٔ نسخهٔ پشتیبان را برمی‌گرداند. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "از پوشهٔ گروه برنامه پشتیبان می‌گیرد و پوشهٔ نسخه را برمی‌گرداند. برخی برنامه‌ها بیشتر داده‌هایشان را در گروه نگه می‌دارند. در تنظیمات WQ Files باید «اجازهٔ خواندن فایل‌ها به Shortcuts + اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "از Documents و Library برنامه پشتیبان می‌گیرد و پوشهٔ نسخهٔ پشتیبان را برمی‌گرداند. در تنظیمات WQ Files باید «اجازهٔ خواندن فایل‌ها به Shortcuts + اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
 "Backup" = "نسخهٔ پشتیبان";
 "Clean App Caches" = "پاک کردن حافظه‌های پنهان برنامه";
 "Clean the caches of ${bundleID}" = "پاک کردن حافظه‌های پنهان برنامه: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (خط %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "تغییر نکرد: %@ تغییراتی از همان پایگاه دادهٔ SQLite دارد که هنوز در %@ نیستند. جابه‌جایی یا تغییر نام تنها یکی از فایل‌های آن باعث از دست رفتنشان می‌شود.";
 "This folder changed while it was being read. Reload the page." = "این پوشه هنگام خواندن تغییر کرد. صفحه را دوباره بارگیری کنید.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu مورد غیرقابل‌خواندن کنار گذاشته شد)";
 "Replace Existing Files" = "جایگزینی فایل‌های موجود";
 "Replace Existing Files is off. Reload the page." = "«جایگزینی فایل‌های موجود» خاموش است. صفحه را دوباره بارگیری کنید.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "فایل‌ها را اینجا رها کنید یا از «بارگذاری فایل‌ها» استفاده کنید. فایلی با همان نام جایگزین می‌شود؛ نسخهٔ قدیمی در «نسخه‌های پشتیبان فایل» روی دستگاه نگه داشته می‌شود.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "مستثنا کردن";
 "Include" = "گنجاندن";
 "Hide in Apps and the Cache Cleaner" = "پنهان کردن در برنامه‌ها و پاک‌سازی حافظه نهان";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "برنامه‌های مستثنا در برنامه‌ها و پاک‌سازی حافظه نهان نمایش داده نمی‌شوند، بنابراین هرگز پاک نمی‌شوند. برای گنجاندن دوباره، روی برنامه ضربه بزنید یا آن را بکشید.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "برنامه‌های مستثنی در «برنامه‌ها» و «پاک‌کنندهٔ حافظهٔ پنهان» نشان داده نمی‌شوند و «پاک کردن حافظهٔ نهان همهٔ برنامه‌ها» در میان‌برها از آن‌ها رد می‌شود. «پاک کردن حافظه‌های پنهان برنامه» همچنان برنامه‌ای را که نام می‌برید پاک می‌کند. برای گنجاندن دوباره، روی برنامه ضربه بزنید یا روی آن بکشید.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "هیچ برنامه‌ای مستثنا نشده است. برای کنار گذاشتن یک برنامه از برنامه‌ها و پاک‌سازی حافظه نهان، آن را در همان‌جا لمس کرده و نگه دارید و «مستثنا کردن» را انتخاب کنید.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "خودکار";
 "hotd0g Local Setup" = "راه‌اندازی محلی hotd0g";
 "Ready" = "آماده";
+"Not checked yet" = "هنوز بررسی نشده";
 "Choose On My iPhone folder" = "انتخاب پوشه در «در iPhone من»";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g به‌موقع پاسخ نداد. ممکن است سرویس Siri Shortcuts کند باشد یا گیر کرده باشد: دستگاه را دوباره راه‌اندازی کنید (یا در دستگاه جیلبریک‌شده، siriactionsd را ببندید) و دوباره امتحان کنید؛ گزارش را ببینید.";
 "Access Route" = "مسیر دسترسی";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "کدام ابتدایی فرار از جعبه شنی به فایل‌ها می‌رسد. حالت خودکار از worse_query استفاده می‌کند و به hotd0g برمی‌گردد؛ ترجیح hotd0g ابتدا hotd0g را امتحان می‌کند؛ فقط worse_query هرگز از آن استفاده نمی‌کند. در iOS 16/17/18 هیچ worse_query وجود ندارد، بنابراین همیشه از hotd0g استفاده می‌شود (در iOS 18 به حامل FileProvider نیاز دارد؛ iOS 16/17 به هیچ‌کدام نیازی ندارند). جایی که worse_query کار می‌کند، ترجیح hotd0g اگر hotd0g حاملی نداشته باشد همچنان از worse_query استفاده می‌کند، بنابراین هرگز پوشه‌ای درخواست نمی‌کند.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "کدام ابتدایی فرار از جعبه شنی به فایل‌ها می‌رسد. حالت خودکار از worse_query استفاده می‌کند و به hotd0g برمی‌گردد؛ ترجیح hotd0g ابتدا hotd0g را امتحان می‌کند؛ فقط worse_query هرگز از آن استفاده نمی‌کند. در iOS 15/16/17/18 هیچ worse_query وجود ندارد، بنابراین همیشه از hotd0g استفاده می‌شود (در iOS 18 به حامل FileProvider نیاز دارد؛ iOS 15/16/17 به هیچ‌کدام نیازی ندارند). جایی که worse_query کار می‌کند، ترجیح hotd0g اگر hotd0g حاملی نداشته باشد همچنان از worse_query استفاده می‌کند، بنابراین هرگز پوشه‌ای درخواست نمی‌کند.";
 "hotd0g Can't Connect" = "hotd0g نمی‌تواند متصل شود";
 "%@\n\nSee Log for details." = "%@\n\nبرای جزئیات Log را ببینید.";
 "Using worse_query" = "در حال استفاده از worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "در حال آزمایش hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "اتصال به Siri Shortcuts و فهرست کردن پوشه‌های برنامه…";
 "Set Up hotd0g Without iCloud" = "راه‌اندازی hotd0g بدون iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "هر پوشه‌ای زیر On My iPhone را انتخاب کنید. WQ Files نشانک FileProvider خود را برای hotd0g ذخیره می‌کند؛ خود پوشه خوانده، کپی یا تغییر داده نمی‌شود. فقط در صورتی که نشانک ذخیره‌شده دیگر کار نکند باید این کار را تکرار کنید.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "هر پوشه‌ای زیر «در iPhone من» را انتخاب کنید. WQ Files نشانک FileProvider خود را برای hotd0g ذخیره می‌کند؛ خود پوشه خوانده، کپی یا تغییر داده نمی‌شود. فقط در صورتی که نشانک ذخیره‌شده دیگر کار نکند باید این کار را تکرار کنید.";
 "Choose Folder" = "انتخاب پوشه";
 "Local Setup Failed" = "راه‌اندازی محلی ناموفق بود";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "مورد انتخاب‌شده نشانک FileProvider ارائه نکرد. پوشه‌ای زیر On My iPhone یا ارائه‌دهنده فایل دیگری انتخاب کنید. برای جزئیات Log را ببینید.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "مورد انتخاب‌شده نشانک FileProvider ارائه نکرد. پوشه‌ای زیر «در iPhone من» یا ارائه‌دهنده فایل دیگری انتخاب کنید. برای جزئیات Log را ببینید.";
 "hotd0g Still Can't Connect" = "hotd0g هنوز نمی‌تواند متصل شود";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "حامل ذخیره شد، اما hotd0g نتوانست پوشه‌ای را فهرست کند: %@\n\nبرای جزئیات Log را ببینید.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "راه‌اندازی محلی hotd0g: در iOS 18 و iOS 27، hotd0g به نشانک FileProvider نیاز دارد؛ iOS 16/17 به هیچ‌کدام نیاز ندارد. با خاموش بودن iCloud Drive، یک بار پوشه‌ای زیر On My iPhone انتخاب کنید؛ پوشه انتخاب‌شده خوانده نمی‌شود. جایی که worse_query از قبل کار می‌کند، این اختیاری است — فقط برای فهرست مستقیم سریع‌تر hotd0g. در iOS 18 و iOS 27.3 وصله‌شده، WQ Files پوشه‌های برنامه را از طریق hotd0g فهرست می‌کند به‌جای پیمایش همه فایل‌ها.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "راه‌اندازی محلی hotd0g: در iOS 18 و iOS 27، hotd0g به نشانک FileProvider نیاز دارد؛ iOS 15/16/17 به هیچ‌کدام نیاز ندارد. با خاموش بودن iCloud Drive، یک بار پوشه‌ای زیر «در iPhone من» انتخاب کنید؛ پوشه انتخاب‌شده خوانده نمی‌شود. جایی که worse_query از قبل کار می‌کند، این اختیاری است — فقط برای فهرست مستقیم سریع‌تر hotd0g. در iOS 18 و iOS 27.3 وصله‌شده، WQ Files پوشه‌های برنامه را از طریق hotd0g فهرست می‌کند به‌جای پیمایش همه فایل‌ها.";
 "%@. The previous data was put back.%@" = "%@. داده‌های قبلی بازگردانده شد.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@، و بازگرداندن داده‌های قبلی هم ناموفق بود (%@). در پشتیبان %@ است؛ Log را ببینید.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@، و بازگرداندن داده‌های قبلی هم ناموفق بود (%@). در پشتیبان %@ است؛ گزارش را ببینید.%@";
 "%@ Some selected backups may still exist." = "%@ ممکن است برخی از پشتیبان‌های انتخاب‌شده هنوز وجود داشته باشند.";
 "Cannot inspect the backup manifest (errno %d)" = "نمی‌توان مانیفست پشتیبان را بررسی کرد (errno %d)";
 "%@ is not a directory" = "%@ یک دایرکتوری نیست";
@@ -1376,8 +1379,8 @@
 "Flow" = "روان";
 "Minimal" = "حداقلی";
 "WQ Files requires iOS 15 or later." = "WQ Files به iOS 15 یا بالاتر نیاز دارد.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "بدون حامل FileProvider؛ در hotd0g Local Setup پوشه‌ای زیر On My iPhone انتخاب کنید";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "بدون حامل FileProvider، و مسیر ساده نشانک در این نسخه iOS رد می‌شود؛ در hotd0g Local Setup پوشه‌ای زیر On My iPhone انتخاب کنید";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "بدون حامل FileProvider؛ در hotd0g Local Setup پوشه‌ای زیر «در iPhone من» انتخاب کنید";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "بدون حامل FileProvider، و مسیر ساده نشانک در این نسخه iOS رد می‌شود؛ در hotd0g Local Setup پوشه‌ای زیر «در iPhone من» انتخاب کنید";
 "failed" = "ناموفق";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "فهرست";
+"Icons" = "نمادها";
+"Thumbnails" = "تصاویر کوچک";
+"Back up, restore and clear are available when the scan is done." = "پشتیبان‌گیری، بازیابی و پاک‌سازی پس از پایان اسکن در دسترس است.";
+"Share Names" = "اشتراک‌گذاری نام‌ها";
+"Share Paths" = "اشتراک‌گذاری مسیرها";
+"%@ (%@ on disk)" = "%@ (%@ روی دیسک)";
+"On Disk" = "روی دیسک";
+"Suggestions" = "پیشنهادها";
+"%lu more: keep typing to narrow them down" = "%lu مورد دیگر: برای محدود کردن به تایپ ادامه دهید";
+"Copy %lu items" = "کپی %lu مورد";
+"Copying %lu items" = "در حال کپی %lu مورد";
+"Items not copied: %lu of %lu.\n\n%@" = "کپی‌نشده: %lu از %lu.\n\n%@";
+"Only files and folders can be copied." = "فقط فایل‌ها و پوشه‌ها را می‌توان کپی کرد.";
+"This Folder" = "این پوشه";
+"Subfolders" = "زیرپوشه‌ها";
+"Search this folder and subfolders" = "جستجو در این پوشه و زیرپوشه‌ها";
+"Show in Folder" = "نمایش در پوشه";
+"Update to WQ Files %@" = "به‌روزرسانی به WQ Files %@";
+"Install with TrollStore" = "نصب با TrollStore";
+"Download in Browser" = "بارگیری در مرورگر";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "«نصب با TrollStore» نیاز دارد طرح URL در تنظیمات TrollStore روشن باشد؛ وگرنه iOS برنامهٔ ذره‌بین را باز می‌کند. «بارگیری در مرورگر» فایل ‎.tipa را برای باز کردن در TrollStore ذخیره می‌کند.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "کپی نشد: %@ تغییراتی از همان پایگاه دادهٔ SQLite دارد که هنوز در %@ نیستند، پس کپی آن‌ها را نخواهد داشت. وقتی برنامه‌اش آن‌ها را ذخیره کرد، معمولاً پس از بسته شدن، دوباره امتحان کنید.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "کپی نشد: %@ به پایگاه دادهٔ SQLite ‏%@ تعلق دارد و فقط همراه با آن کپی می‌شود.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "یک بازیابی نیمه‌کاره پیدا شد، اما گزارش بازیابی آن خواندنی نیست. کنار گذاشته شد تا بازیابی‌های جدید دوباره کار کنند. داده‌های پیش از آن بازیابی در «پشتیبان‌ها» نگه داشته شده‌اند.";
+"(The first %@ of %@ are shown.)" = "(%@ نخست از %@ نشان داده می‌شود.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "فقط ابتدای این مقدار نشان داده می‌شود. برای دیدن همهٔ آن، نتیجه را صادر کنید یا با SQL بخش کوتاه‌تری را انتخاب کنید، مثلاً substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "فقط ابتدای این مقدار نشان داده می‌شود. همهٔ آن نشان داده شود؟ نمایش متن بسیار طولانی ممکن است کمی طول بکشد.";
+"Show Whole Value" = "نمایش کل مقدار";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "این مقدار برای نمایش در اینجا بیش از حد بزرگ است. جدول را صادر کنید یا با SQL بخش کوتاه‌تری را انتخاب کنید، مثلاً substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "مقدار خوانده نشد. شاید تغییر کرده باشد؛ برگردید و ردیف را دوباره باز کنید.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "۱ پیوند یا فایل ویژه در ZIP نیست؛ ZIP نمی‌تواند آن را نگه دارد.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu پیوند یا فایل ویژه در ZIP نیست؛ ZIP نمی‌تواند آن‌ها را نگه دارد.";
+"%@ (%lu items left out)" = "%@ (%lu مورد کنار گذاشته شد)";
+"The property list was too large to pass to the script whole; it saw part of it." = "فهرست ویژگی‌ها بزرگ‌تر از آن بود که کامل به اسکریپت داده شود؛ اسکریپت فقط بخشی از آن را دید.";
+"No folder needed" = "پوشه‌ای لازم نیست";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "انتخاب پوشه ممکن نیست";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS باز کردن انتخابگر پوشه را رد کرد: ابزاری که WQ Files را نصب کرده، نحوهٔ انتخاب فایل‌ها را تغییر می‌دهد و این تغییر برای پوشه‌ها کار نمی‌کند. WQ Files را بدون این گزینهٔ وارد کردن فایل نصب کنید، یا در LiveContainer گزینهٔ Fix File Import را روشن کنید.";
+"%@ was removed from the Cache Cleaner" = "%@ از پاک‌کنندهٔ حافظهٔ نهان حذف شد";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "فقط خواندنی: XML تاریخ‌ها را تا ثانیه گرد می‌کند. آن را در ویرایشگر plist ویرایش کنید.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "حذف نشد: %@ تغییراتی از پایگاه داده SQLite ‏%@ دارد که هنوز در آن نیست. به‌جای آن %@ را حذف کنید: فایل‌هایش با هم حذف و با هم بازیابی می‌شوند.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ حذف شد، اما %@ از همان پایگاه داده SQLite حذف نشد: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "وارد نشد: %@ بخشی از پایگاه داده SQLite ‏%@ می‌شد که از قبل اینجاست. آن را همراه پایگاه داده‌اش وارد کنید.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "جایگزین نشد: %@ تغییراتی از پایگاه داده SQLite ‏%@ دارد که هنوز در آن نیست، و روی فایل واردشده اعمال می‌شد. اول %@ را حذف کنید (فایل‌هایش با هم حذف می‌شوند)، سپس وارد کنید.";
+"%@ appeared after the scan" = "%@ پس از اسکن پیدا شد";
+"%@ changed after the scan" = "%@ پس از اسکن تغییر کرد";
+"%@ no longer has the scanned container identity" = "%@ دیگر هویت کانتینر اسکن‌شده را ندارد";
+"%@ has unsafe path ancestry" = "مسیر والد %@ ناامن است";
+"identity changed" = "هویت تغییر کرد";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» درون %@ است که پاک‌کنندهٔ حافظهٔ نهان آن را برای هر برنامه خالی می‌کند.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» با %@ هم‌پوشانی دارد که برای %@ در پاک‌کنندهٔ حافظهٔ نهان هست. اول آن را حذف کنید تا این را اضافه کنید.";
+"Windows" = "پنجره‌ها";
+"New Window" = "پنجرهٔ جدید";
+"Open in New Window" = "باز کردن در پنجرهٔ جدید";
+"Close Window" = "بستن پنجره";
+"Close Other Windows" = "بستن پنجره‌های دیگر";
+"Too Many Windows" = "پنجره‌های بیش از حد";
+"You can have up to %lu windows. Close one to open another." = "حداکثر %lu پنجره می‌توانید داشته باشید. یکی را ببندید تا دیگری را باز کنید.";
+"Windows with unsaved changes stay open." = "پنجره‌هایی که تغییرات ذخیره‌نشده دارند باز می‌مانند.";
+"Restore Windows" = "بازیابی پنجره‌ها";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "بازیابی پنجره‌ها: همهٔ پنجره‌های باز هنگام اجرای دوبارهٔ WQ Files برمی‌گردند. وقتی خاموش است، فقط پنجرهٔ جلویی برمی‌گردد، آن هم فقط با «بازگشایی آخرین پوشه».";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "وارد نشد: %@ از یک پایگاه دادهٔ SQLite قبلی به نام %@ اینجا مانده است و SQLite آن را بخشی از فایل واردشده می‌خواند. فایل را با نام دیگری وارد کنید.";
+"Edit Order…" = "ویرایش ترتیب…";

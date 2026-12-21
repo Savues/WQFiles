@@ -25,6 +25,7 @@
 "Backups" = "Sauvegardes";
 "Log" = "Journal";
 "Home" = "Accueil";
+"Home (Apple’s app)" = "Maison";
 "Loading…" = "Chargement…";
 "Open As" = "Ouvrir en tant que";
 "Plist Editor" = "Éditeur de plist";
@@ -327,9 +328,9 @@
 "Automatic recovery of %@ failed: %@. The safety backup is %@; see Log." = "La récupération automatique de %@ a échoué : %@. La sauvegarde de sécurité est %@ ; consultez le journal.";
 "An interrupted restore was found with an unknown recovery state. The journal was retained for manual recovery." = "Une restauration interrompue a été détectée avec un état de récupération inconnu. Le journal a été conservé pour une récupération manuelle.";
 "An interrupted restore was found, but its recovery journal is invalid. The journal was retained for manual recovery%@." = "Une restauration interrompue a été détectée, mais son journal de récupération est invalide. Le journal a été conservé pour une récupération manuelle%@.";
-"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "La restauration interrompue de %@ a été récupérée, mais son journal n’a pas pu être validé (%@). Il sera vérifié à nouveau au prochain lancement.";
-"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "La restauration interrompue de %@ a été récupérée. Son journal validé sera nettoyé au prochain lancement (%@).";
-"An interrupted restore of %@ was recovered from its safety backup." = "La restauration interrompue de %@ a été récupérée depuis sa sauvegarde de sécurité.";
+"An interrupted restore of %@ was recovered, but its journal could not be committed (%@). It will be checked again at the next launch." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration, mais son journal n’a pas pu être validé (%@). Il sera vérifié à nouveau au prochain lancement.";
+"An interrupted restore of %@ was recovered. Its committed journal will be cleaned up at the next launch (%@)." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration. Son journal validé sera nettoyé au prochain lancement (%@).";
+"An interrupted restore of %@ was recovered from its safety backup." = "La restauration de %@ a été interrompue. Les données ont été remises dans leur état d’avant la restauration à partir de la copie de sécurité.";
 "The backup is not safe to restore (%@). Nothing was changed." = "La sauvegarde ne peut pas être restaurée en toute sécurité (%@). Rien n’a été modifié.";
 "%lu of %lu apps" = "%lu apps sur %lu";
 "%lu apps · %@ of app data" = "%lu apps · %@ de données d’app";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · aucun identifiant";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · identité du conteneur indisponible";
 "text" = "texte";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Veuillez patienter…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ sera écrasé sur place. La version actuelle sera d’abord sauvegardée dans Sauvegardes.";
 "%@, %@" = "%@, %@";
@@ -913,17 +913,20 @@
 "Favorites" = "Favoris";
 "Add to Favorites" = "Ajouter aux favoris";
 "Remove from Favorites" = "Retirer des favoris";
-"Add a folder from its More menu." = "Ajoutez un dossier depuis son menu « Plus ». ";
+"Add a folder from its More menu." = "Ajoutez un dossier depuis son menu « Plus ».";
 "Search Inside Folders…" = "Rechercher dans les dossiers…";
 "Search" = "Rechercher";
 "Search stopped. Results may be incomplete." = "Recherche arrêtée. Les résultats peuvent être incomplets.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Limite de recherche atteinte. Essayez un dossier plus petit ou un nom plus précis.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Limite de recherche atteinte. Choisissez une limite de recherche plus élevée dans le menu ⋯ ou essayez un nom plus précis.";
 "Some items could not be searched." = "Certains éléments n’ont pas pu être recherchés.";
 "No matching names." = "Aucun nom correspondant.";
 "Searching… %lu items checked, %lu found" = "Recherche… %lu éléments vérifiés, %lu trouvés";
 "Largest Files" = "Fichiers les plus volumineux";
 "Measuring… %lu items checked" = "Mesure… %lu éléments vérifiés";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Limite d’éléments atteinte : seule une partie du dossier a été mesurée. Essayez un dossier plus petit.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Limite d’éléments atteinte : seule une partie du dossier a été mesurée. Choisissez une limite de recherche plus élevée dans le menu ⋯ ou essayez un dossier plus petit.";
+"Search Limit" = "Limite de recherche";
+"No Limit" = "Aucune limite";
+"Large folders can take a long time and a lot of memory." = "Les grands dossiers peuvent prendre beaucoup de temps et de mémoire.";
 "The %lu largest of %lu items checked." = "Les %lu plus grands parmi %lu éléments vérifiés.";
 "No files." = "Aucun fichier.";
 "Get Info" = "Lire les informations";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Sauvegarder un groupe d’apps";
 "Back up ${bundleID}" = "Sauvegarder ${bundleID}";
 "Back up the App Group ${groupID}" = "Sauvegarder le groupe d’apps ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sauvegarde le dossier d’un groupe d’apps, comme Apps → Groupes d’apps… → Sauvegarder les données, puis renvoie le dossier de sauvegarde. Certaines apps stockent l’essentiel de leurs données dans un groupe. Nécessite « Autoriser Raccourcis à modifier les fichiers » dans les réglages de WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sauvegarde les dossiers Documents et Library d’une app, comme Apps → Sauvegarder, puis renvoie le dossier de sauvegarde. Nécessite « Autoriser Raccourcis à modifier les fichiers » dans les réglages de WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Sauvegarde le dossier d’un groupe d’apps, comme Apps → Groupes d’apps… → Sauvegarder les données, puis renvoie le dossier de sauvegarde. Certaines apps stockent l’essentiel de leurs données dans un groupe. Nécessite « Autoriser Raccourcis à lire les fichiers + Autoriser Raccourcis à modifier les fichiers » dans les réglages de WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Sauvegarde les dossiers Documents et Library d’une app, comme Apps → Sauvegarder, puis renvoie le dossier de sauvegarde. Nécessite « Autoriser Raccourcis à lire les fichiers + Autoriser Raccourcis à modifier les fichiers » dans les réglages de WQ Files.";
 "Backup" = "Sauvegarde";
 "Clean App Caches" = "Vider les caches d’une app";
 "Clean the caches of ${bundleID}" = "Vider les caches de ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (ligne %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Non modifié : %@ contient des modifications de la même base de données SQLite qui ne sont pas encore dans %@. Déplacer ou renommer un seul de ses fichiers les perdrait.";
 "This folder changed while it was being read. Reload the page." = "Ce dossier a changé pendant sa lecture. Rechargez la page.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu éléments illisibles omis)";
 "Replace Existing Files" = "Remplacer les fichiers existants";
 "Replace Existing Files is off. Reload the page." = "« Remplacer les fichiers existants » est désactivé. Rechargez la page.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Déposez des fichiers ici ou utilisez « Téléverser des fichiers ». Un fichier du même nom est remplacé ; l’ancien est conservé dans « Sauvegardes de fichiers » sur l’appareil.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Exclure";
 "Include" = "Inclure";
 "Hide in Apps and the Cache Cleaner" = "Masquer dans Apps et le Nettoyeur de cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Les apps exclues n’apparaissent ni dans Apps ni dans le Nettoyeur de cache : elles ne sont donc jamais nettoyées. Touchez une app ou balayez-la pour l’inclure à nouveau.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Les apps exclues n’apparaissent ni dans Apps ni dans le Nettoyeur de cache, et « Vider les caches de toutes les apps » dans Raccourcis les ignore. « Vider les caches d’une app » nettoie toujours une app que vous indiquez. Touchez une app ou balayez-la pour l’inclure à nouveau.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Aucune app exclue. Pour retirer une app d’Apps et du Nettoyeur de cache, maintenez-la enfoncée et choisissez Exclure.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Automatique";
 "hotd0g Local Setup" = "Configuration locale de hotd0g";
 "Ready" = "Prêt";
+"Not checked yet" = "Pas encore vérifié";
 "Choose On My iPhone folder" = "Choisir un dossier Sur mon iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g n’a pas répondu à temps. Le service Raccourcis Siri est peut-être lent ou bloqué : redémarrez l’appareil (ou, s’il est jailbreaké, forcez l’arrêt de siriactionsd) et réessayez ; consultez le journal.";
 "Access Route" = "Voie d’accès";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Quelle primitive d’évasion de sandbox atteint les fichiers. Automatique utilise worse_query et se rabat sur hotd0g ; Préférer hotd0g essaie d’abord hotd0g ; worse_query uniquement ne l’utilise jamais. Sous iOS 16/17/18, worse_query n’existe pas, donc hotd0g est toujours utilisé (sous iOS 18, il nécessite un porteur FileProvider ; iOS 16/17 n’en nécessitent aucun). Là où worse_query fonctionne, Préférer hotd0g continue d’utiliser worse_query si hotd0g n’a pas de porteur, de sorte qu’il ne demande jamais de dossier.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Quelle primitive d’évasion de sandbox atteint les fichiers. Automatique utilise worse_query et se rabat sur hotd0g ; Préférer hotd0g essaie d’abord hotd0g ; worse_query uniquement ne l’utilise jamais. Sous iOS 15/16/17/18, worse_query n’existe pas, donc hotd0g est toujours utilisé (sous iOS 18, il nécessite un porteur FileProvider ; iOS 15/16/17 n’en nécessitent aucun). Là où worse_query fonctionne, Préférer hotd0g continue d’utiliser worse_query si hotd0g n’a pas de porteur, de sorte qu’il ne demande jamais de dossier.";
 "hotd0g Can't Connect" = "hotd0g ne peut pas se connecter";
 "%@\n\nSee Log for details." = "%@\n\nConsultez Log pour plus de détails.";
 "Using worse_query" = "Utilisation de worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "Test de hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Connexion à Siri Shortcuts et listage des dossiers d’apps…";
 "Set Up hotd0g Without iCloud" = "Configurer hotd0g sans iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Choisissez n’importe quel dossier sous On My iPhone. WQ Files enregistre son signet FileProvider pour hotd0g ; le dossier lui-même n’est ni lu, ni copié, ni modifié. Vous ne devez refaire cette opération que si le signet enregistré cesse de fonctionner.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Choisissez n’importe quel dossier sous « Sur mon iPhone ». WQ Files enregistre son signet FileProvider pour hotd0g ; le dossier lui-même n’est ni lu, ni copié, ni modifié. Vous ne devez refaire cette opération que si le signet enregistré cesse de fonctionner.";
 "Choose Folder" = "Choisir un dossier";
 "Local Setup Failed" = "Échec de la configuration locale";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "L’élément sélectionné n’a pas fourni de signet FileProvider. Choisissez un dossier sous On My iPhone ou un autre fournisseur de fichiers. Consultez Log pour plus de détails.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "L’élément sélectionné n’a pas fourni de signet FileProvider. Choisissez un dossier sous « Sur mon iPhone » ou un autre fournisseur de fichiers. Consultez Log pour plus de détails.";
 "hotd0g Still Can't Connect" = "hotd0g ne peut toujours pas se connecter";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Le porteur est enregistré, mais hotd0g n’a pas pu lister un dossier : %@\n\nConsultez Log pour plus de détails.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configuration locale de hotd0g : sous iOS 18 et iOS 27, hotd0g nécessite un signet FileProvider ; iOS 16/17 n’en nécessitent aucun. Si iCloud Drive est désactivé, choisissez une fois un dossier sous On My iPhone ; le dossier sélectionné n’est pas lu. Là où worse_query fonctionne déjà, cette étape est facultative — uniquement pour la liste directe plus rapide de hotd0g. Sous iOS 18 et iOS 27.3 corrigé, WQ Files liste les dossiers d’apps via hotd0g au lieu de scanner tous les fichiers.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Configuration locale de hotd0g : sous iOS 18 et iOS 27, hotd0g nécessite un signet FileProvider ; iOS 15/16/17 n’en nécessitent aucun. Si iCloud Drive est désactivé, choisissez une fois un dossier sous « Sur mon iPhone » ; le dossier sélectionné n’est pas lu. Là où worse_query fonctionne déjà, cette étape est facultative — uniquement pour la liste directe plus rapide de hotd0g. Sous iOS 18 et iOS 27.3 corrigé, WQ Files liste les dossiers d’apps via hotd0g au lieu de scanner tous les fichiers.";
 "%@. The previous data was put back.%@" = "%@. Les données précédentes ont été restaurées.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, et la remise en place des données précédentes a aussi échoué (%@). Elles sont dans la sauvegarde %@ ; consultez le Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, et la remise en place des données précédentes a aussi échoué (%@). Elles sont dans la sauvegarde %@ ; consultez le Journal.%@";
 "%@ Some selected backups may still exist." = "%@ Certaines sauvegardes sélectionnées peuvent encore exister.";
 "Cannot inspect the backup manifest (errno %d)" = "Impossible d’inspecter le manifeste de sauvegarde (errno %d)";
 "%@ is not a directory" = "%@ n’est pas un dossier";
@@ -1376,8 +1379,8 @@
 "Flow" = "Flux";
 "Minimal" = "Minimaliste";
 "WQ Files requires iOS 15 or later." = "WQ Files nécessite iOS 15 ou une version ultérieure.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "aucun porteur FileProvider ; choisissez un dossier sous On My iPhone dans la configuration locale de hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "aucun porteur FileProvider, et la méthode du signet simple est refusée sur cette version d’iOS ; choisissez un dossier sous On My iPhone dans la configuration locale de hotd0g";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "aucun porteur FileProvider ; choisissez un dossier sous « Sur mon iPhone » dans la configuration locale de hotd0g";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "aucun porteur FileProvider, et la méthode du signet simple est refusée sur cette version d’iOS ; choisissez un dossier sous « Sur mon iPhone » dans la configuration locale de hotd0g";
 "failed" = "échec";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Liste";
+"Icons" = "Icônes";
+"Thumbnails" = "Vignettes";
+"Back up, restore and clear are available when the scan is done." = "Sauvegarder, restaurer et effacer seront disponibles à la fin de l’analyse.";
+"Share Names" = "Partager les noms";
+"Share Paths" = "Partager les chemins";
+"%@ (%@ on disk)" = "%@ (%@ sur le disque)";
+"On Disk" = "Sur le disque";
+"Suggestions" = "Suggestions";
+"%lu more: keep typing to narrow them down" = "%lu de plus : continuez à taper pour les affiner";
+"Copy %lu items" = "Copier %lu éléments";
+"Copying %lu items" = "Copie de %lu éléments";
+"Items not copied: %lu of %lu.\n\n%@" = "Éléments non copiés : %lu sur %lu.\n\n%@";
+"Only files and folders can be copied." = "Seuls les fichiers et dossiers peuvent être copiés.";
+"This Folder" = "Ce dossier";
+"Subfolders" = "Sous-dossiers";
+"Search this folder and subfolders" = "Rechercher dans ce dossier et ses sous-dossiers";
+"Show in Folder" = "Afficher dans le dossier";
+"Update to WQ Files %@" = "Mettre à jour vers WQ Files %@";
+"Install with TrollStore" = "Installer avec TrollStore";
+"Download in Browser" = "Télécharger dans le navigateur";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "« Installer avec TrollStore » nécessite que le schéma d’URL soit activé dans les réglages de TrollStore ; sinon iOS ouvre l’app Loupe. « Télécharger dans le navigateur » enregistre le .tipa à ouvrir dans TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Non copié : %@ contient des modifications de la même base SQLite qui ne sont pas encore dans %@ ; une copie ne les aurait pas. Réessayez quand son app les aura enregistrées, généralement après sa fermeture.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Non copié : %@ appartient à la base SQLite %@ et n’est copié qu’avec elle.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Une restauration interrompue a été trouvée, mais son journal de récupération est illisible. Il a été mis de côté pour que les nouvelles restaurations fonctionnent à nouveau. Les données d’avant cette restauration sont conservées dans Sauvegardes.";
+"(The first %@ of %@ are shown.)" = "(Les premiers %@ sur %@ sont affichés.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Seul le début de cette valeur est affiché. Pour la voir en entier, exportez le résultat ou sélectionnez une partie plus courte en SQL, par exemple substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Seul le début de cette valeur est affiché. L’afficher en entier ? Un texte très long peut mettre un moment à apparaître.";
+"Show Whole Value" = "Afficher toute la valeur";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Cette valeur est trop volumineuse pour être affichée ici. Exportez la table ou sélectionnez une partie plus courte en SQL, par exemple substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "La valeur n’a pas pu être lue. Elle a peut-être changé ; revenez en arrière et rouvrez la ligne.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 lien ou fichier spécial n’est pas dans le ZIP ; un ZIP ne peut pas le contenir.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu liens ou fichiers spéciaux ne sont pas dans le ZIP ; un ZIP ne peut pas les contenir.";
+"%@ (%lu items left out)" = "%@ (%lu éléments omis)";
+"The property list was too large to pass to the script whole; it saw part of it." = "La liste de propriétés était trop volumineuse pour être transmise entière au script ; il n’en a vu qu’une partie.";
+"No folder needed" = "Aucun dossier nécessaire";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Impossible de choisir un dossier";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS a refusé d’ouvrir le sélecteur de dossiers : l’outil qui a installé WQ Files modifie la façon dont les fichiers sont choisis, et cette modification ne fonctionne pas pour les dossiers. Installez WQ Files sans cette option d’importation de fichiers, ou activez Fix File Import dans LiveContainer.";
+"%@ was removed from the Cache Cleaner" = "%@ a été retiré du Nettoyeur de cache";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Lecture seule : le XML arrondirait ses dates à la seconde. Modifiez-le dans l’éditeur de plist.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Non supprimé : %@ contient des modifications de la base SQLite %@ qui n’y sont pas encore. Supprimez plutôt %@ : ses fichiers sont supprimés et restaurés ensemble.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ a été supprimé, mais %@ de la même base SQLite n’a pas pu l’être : %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Non importé : %@ ferait partie de la base SQLite %@ déjà présente ici. Importez-le avec sa base de données.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Non remplacé : %@ contient des modifications de la base SQLite %@ qui n’y sont pas encore, et elles seraient appliquées au fichier importé. Supprimez d’abord %@ (ses fichiers sont supprimés ensemble), puis importez.";
+"%@ appeared after the scan" = "%@ est apparu après l’analyse";
+"%@ changed after the scan" = "%@ a changé après l’analyse";
+"%@ no longer has the scanned container identity" = "%@ n’a plus l’identité de conteneur analysée";
+"%@ has unsafe path ancestry" = "%@ a un chemin parent non sûr";
+"identity changed" = "identité modifiée";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "« %@ » se trouve dans %@, que le Nettoyeur de cache vide déjà pour chaque app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "« %@ » chevauche %@, déjà dans le Nettoyeur de cache pour %@. Retirez-le d’abord pour ajouter celui-ci.";
+"Windows" = "Fenêtres";
+"New Window" = "Nouvelle fenêtre";
+"Open in New Window" = "Ouvrir dans une nouvelle fenêtre";
+"Close Window" = "Fermer la fenêtre";
+"Close Other Windows" = "Fermer les autres fenêtres";
+"Too Many Windows" = "Trop de fenêtres";
+"You can have up to %lu windows. Close one to open another." = "Vous pouvez ouvrir jusqu’à %lu fenêtres. Fermez-en une pour en ouvrir une autre.";
+"Windows with unsaved changes stay open." = "Les fenêtres avec des modifications non enregistrées restent ouvertes.";
+"Restore Windows" = "Restaurer les fenêtres";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Restaurer les fenêtres : toutes les fenêtres ouvertes reviennent au prochain lancement de WQ Files. Désactivé, seule la fenêtre au premier plan revient, et seulement avec « Rouvrir le dernier dossier ».";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Non importé : %@ reste ici d’une ancienne base SQLite nommée %@, et SQLite le lirait comme une partie du fichier importé. Importez le fichier sous un autre nom.";
+"Edit Order…" = "Modifier l’ordre…";

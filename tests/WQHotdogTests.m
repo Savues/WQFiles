@@ -7,11 +7,43 @@
 //
 
 #import <Foundation/Foundation.h>
+#include <stdatomic.h>
 #import "WQHotdog.m"
 
 void wq_log(NSString *format, ...) { (void)format; }
 
 static int failures;
+
+// Review of build 142: a run once stopped at the runner's 180 s limit with
+// nothing to say where. Each test now prints its name and runs under its own
+// limit; a test that hangs fails fast and names itself. The waits that can
+// block are the single-flight gate (threads waiting on each other) and
+// NSUserDefaults (it waits for the preferences daemon, which a sandbox may
+// not offer).
+static double PhaseLimit(void)
+{
+    const char *env = getenv("WQ_HOTDOG_PHASE_TIMEOUT");
+    double value = env ? atof(env) : 0;
+    return value > 0 ? value : 30;
+}
+
+static void Run(const char *name, void (^test)(void))
+{
+    printf("phase: %s\n", name);
+    fflush(stdout);
+    dispatch_semaphore_t done = dispatch_semaphore_create(0);
+    NSThread *thread = [[NSThread alloc] initWithBlock:^{
+        @autoreleasepool { test(); }
+        dispatch_semaphore_signal(done);
+    }];
+    thread.stackSize = 8 << 20;
+    [thread start];
+    if (dispatch_semaphore_wait(done, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(PhaseLimit() * NSEC_PER_SEC))) != 0) {
+        fprintf(stderr, "FAIL %s: did not finish within %g s\n", name, PhaseLimit());
+        fflush(stderr);
+        _exit(1);
+    }
+}
 
 #define WQCheck(condition) do { \
     if (!(condition)) { \
@@ -139,6 +171,18 @@ static void TestListingReturnsFullPaths(void)
     WQCheck([wq_hd_child_paths(@"/x", @[]) isEqualToArray:@[]]);
 }
 
+static void TestPlainRouteByVersion(void)
+{
+    // iOS 15/16/17 resolve a plain bookmark without a carrier; from 18 the
+    // forged routes need one, so the UI must not ask for a folder there.
+    WQCheck(WQHotdogPlainBookmarkAvailableForVersion(15));
+    WQCheck(WQHotdogPlainBookmarkAvailableForVersion(16));
+    WQCheck(WQHotdogPlainBookmarkAvailableForVersion(17));
+    WQCheck(!WQHotdogPlainBookmarkAvailableForVersion(18));
+    WQCheck(!WQHotdogPlainBookmarkAvailableForVersion(26));
+    WQCheck(!WQHotdogPlainBookmarkAvailableForVersion(27));
+}
+
 static void TestRoutes(void)
 {
     WQCheck(wq_hotdog_supports(@"/private/var/mobile/Containers/Data/Application"));
@@ -165,14 +209,112 @@ static void TestRoutes(void)
              isEqualToString:@"../../../../Data/Application"]);
 }
 
+// Review Dec 19: a Mobile Documents folder with entries is not a carrier.
+// Only a validated bookmark is Ready; a full search that found none outweighs
+// a non-empty folder, so the setup prompt appears.
+static void TestCarrierState(void)
+{
+    WQCheck(WQHotdogCarrierStateFrom(YES, NO, NO) == WQHotdogCarrierReady);
+    WQCheck(WQHotdogCarrierStateFrom(YES, YES, YES) == WQHotdogCarrierReady);
+    WQCheck(WQHotdogCarrierStateFrom(NO, NO, YES) == WQHotdogCarrierUnchecked);
+    WQCheck(WQHotdogCarrierStateFrom(NO, YES, YES) == WQHotdogCarrierMissing);
+    WQCheck(WQHotdogCarrierStateFrom(NO, NO, NO) == WQHotdogCarrierMissing);
+    // The real function: no carrier validated here, and a failed full
+    // search is Missing whatever Mobile Documents holds; reset forgets it.
+    [NSUserDefaults.standardUserDefaults removeObjectForKey:kWQHotdogCarrierPref];
+    wq_hotdog_reset();
+    gHDCarrierSearchFailed = YES;
+    WQCheck(wq_hotdog_carrier_state() == WQHotdogCarrierMissing);
+    WQCheck(!wq_hotdog_has_carrier());
+    wq_hotdog_reset();
+    WQCheck(!gHDCarrierSearchFailed);
+    WQCheck(wq_hotdog_carrier_state() != WQHotdogCarrierReady);
+}
+
+// Review Dec 19: listing names are read like wq_list_each reads them, and
+// "." and ".." are left out.
+static void TestReadNames(void)
+{
+    NSString *dir = [NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
+    [NSFileManager.defaultManager createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
+    NSArray *made = @[@"plain", @"Cafe\u0301 decomposed", @"日本語", @".hidden"];
+    for (NSString *name in made) [@"x" writeToFile:[dir stringByAppendingPathComponent:name] atomically:NO encoding:NSUTF8StringEncoding error:nil];
+    DIR *d = opendir(dir.fileSystemRepresentation);
+    WQCheck(d != NULL);
+    NSUInteger skipped = 99;
+    int readError = 99;
+    NSArray *names = d ? wq_hd_read_names(d, &skipped, &readError) : @[];
+    if (d) closedir(d);
+    WQCheck(skipped == 0 && readError == 0);
+    WQCheck(names.count == made.count);
+    for (NSString *name in made) WQCheck([names containsObject:name] ||
+                                         [names containsObject:name.decomposedStringWithCanonicalMapping] ||
+                                         [names containsObject:name.precomposedStringWithCanonicalMapping]);
+    WQCheck(![names containsObject:@"."] && ![names containsObject:@".."]);
+    [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
+}
+
+// Review Dec 19: one connection attempt at a time. Callers that arrive
+// while one runs wait for it and take its result; a failure isn't retried by
+// each of them; a reset makes an attempt's start generation stale.
+static void TestConnectSingleFlight(void)
+{
+    __block _Atomic int attempts = 0;
+    __block _Atomic int state = -1;   // what `settled` reports
+    int (^settled)(void) = ^int { return atomic_load(&state); };
+    __block _Atomic int successes = 0;
+    dispatch_apply(8, dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^(size_t i) {
+        (void)i;
+        BOOL ok = wq_hd_connect_single(settled, ^BOOL {
+            atomic_fetch_add(&attempts, 1);
+            usleep(100000);
+            atomic_store(&state, 1);
+            return YES;
+        });
+        if (ok) atomic_fetch_add(&successes, 1);
+    });
+    WQCheck(atomic_load(&attempts) == 1);
+    WQCheck(atomic_load(&successes) == 8);
+
+    atomic_store(&attempts, 0);
+    atomic_store(&state, -1);
+    __block _Atomic int failures = 0;
+    dispatch_apply(8, dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^(size_t i) {
+        (void)i;
+        BOOL ok = wq_hd_connect_single(settled, ^BOOL {
+            atomic_fetch_add(&attempts, 1);
+            usleep(100000);
+            atomic_store(&state, 0);   // failed; the retry delay applies
+            return NO;
+        });
+        if (!ok) atomic_fetch_add(&failures, 1);
+    });
+    WQCheck(atomic_load(&attempts) == 1);
+    WQCheck(atomic_load(&failures) == 8);
+
+    // An attempt that throws still lets the next one run.
+    atomic_store(&state, -1);
+    @try { wq_hd_connect_single(settled, ^BOOL { @throw [NSException exceptionWithName:@"t" reason:nil userInfo:nil]; }); }
+    @catch (NSException *e) { (void)e; }
+    WQCheck(wq_hd_connect_single(settled, ^BOOL { return YES; }));
+
+    uint64_t before = wq_hd_generation();
+    wq_hotdog_reset();
+    WQCheck(wq_hd_generation() != before);
+}
+
 int main(void)
 {
     @autoreleasepool {
-        TestLocalCarrierAndRewrite();
-        TestMalformedBookmarks();
-        TestFpIdentifierParsing();
-        TestListingReturnsFullPaths();
-        TestRoutes();
+        Run("TestLocalCarrierAndRewrite", ^{ TestLocalCarrierAndRewrite(); });
+        Run("TestMalformedBookmarks", ^{ TestMalformedBookmarks(); });
+        Run("TestFpIdentifierParsing", ^{ TestFpIdentifierParsing(); });
+        Run("TestListingReturnsFullPaths", ^{ TestListingReturnsFullPaths(); });
+        Run("TestPlainRouteByVersion", ^{ TestPlainRouteByVersion(); });
+        Run("TestRoutes", ^{ TestRoutes(); });
+        Run("TestCarrierState", ^{ TestCarrierState(); });
+        Run("TestReadNames", ^{ TestReadNames(); });
+        Run("TestConnectSingleFlight", ^{ TestConnectSingleFlight(); });
         if (failures) {
             fprintf(stderr, "WQHotdogTests: %d failure(s)\n", failures);
             return 1;

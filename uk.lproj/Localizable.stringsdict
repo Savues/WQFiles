@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ selected in %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%@ вибрано серед %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu елементів</string>
+			<key>many</key>
+			<string>%lu елементів</string>
+			<key>one</key>
+			<string>%lu елемента</string>
+			<key>other</key>
+			<string>%lu елементів</string>
+		</dict>
+	</dict>
+	<key>%ld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld елементи</string>
+			<key>many</key>
+			<string>%ld елементів</string>
+			<key>one</key>
+			<string>%ld елемент</string>
+			<key>other</key>
+			<string>%ld елементи</string>
+		</dict>
+	</dict>
+	<key>%lu apps and extensions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu програми й розширення</string>
+			<key>many</key>
+			<string>%lu програм і розширень</string>
+			<key>one</key>
+			<string>%lu програма або розширення</string>
+			<key>other</key>
+			<string>%lu програми й розширення</string>
+		</dict>
+	</dict>
+	<key>%lu apps · %@ of app data</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · %@ даних програм</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu програми</string>
+			<key>many</key>
+			<string>%lu програм</string>
+			<key>one</key>
+			<string>%lu програма</string>
+			<key>other</key>
+			<string>%lu програми</string>
+		</dict>
+	</dict>
+	<key>%lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu елементи</string>
+			<key>many</key>
+			<string>%lu елементів</string>
+			<key>one</key>
+			<string>%lu елемент</string>
+			<key>other</key>
+			<string>%lu елементи</string>
+		</dict>
+	</dict>
+	<key>%lu items · read-only</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · лише для читання</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu елементи</string>
+			<key>many</key>
+			<string>%lu елементів</string>
+			<key>one</key>
+			<string>%lu елемент</string>
+			<key>other</key>
+			<string>%lu елементи</string>
+		</dict>
+	</dict>
+	<key>%lu keys</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu ключі</string>
+			<key>many</key>
+			<string>%lu ключів</string>
+			<key>one</key>
+			<string>%lu ключ</string>
+			<key>other</key>
+			<string>%lu ключі</string>
+		</dict>
+	</dict>
+	<key>Delete %lu items?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Видалити %#@n@?</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu елементи</string>
+			<key>many</key>
+			<string>%lu елементів</string>
+			<key>one</key>
+			<string>%lu елемент</string>
+			<key>other</key>
+			<string>%lu елементи</string>
+		</dict>
+	</dict>
+	<key>Move %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Перемістити %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu елементи</string>
+			<key>many</key>
+			<string>%lu елементів</string>
+			<key>one</key>
+			<string>%lu елемент</string>
+			<key>other</key>
+			<string>%lu елементи</string>
+		</dict>
+	</dict>
+	<key>Moving %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Переміщення %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu елементів</string>
+			<key>many</key>
+			<string>%lu елементів</string>
+			<key>one</key>
+			<string>%lu елемента</string>
+			<key>other</key>
+			<string>%lu елементів</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

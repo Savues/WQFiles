@@ -25,6 +25,7 @@
 "Backups" = "Dublējumi";
 "Log" = "Žurnāls";
 "Home" = "Sākums";
+"Home (Apple’s app)" = "Home";
 "Loading…" = "Ielāde…";
 "Open As" = "Atvērt kā";
 "Plist Editor" = "Plist redaktors";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · nav identifikatora";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · konteinera identitāte nav pieejama";
 "text" = "teksts";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Lūdzu, uzgaidiet…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ tiks pārrakstīts tajā pašā vietā. Pašreizējā versija vispirms tiek dublēta mapē Dublējumi.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Meklēt mapju iekšienē…";
 "Search" = "Meklēt";
 "Search stopped. Results may be incomplete." = "Meklēšana apturēta. Rezultāti var būt nepilnīgi.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Sasniegts meklēšanas ierobežojums. Izmēģiniet mazāku mapi vai precīzāku nosaukumu.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Sasniegts meklēšanas ierobežojums. Izvēlnē ⋯ izvēlieties lielāku meklēšanas ierobežojumu vai mēģiniet precīzāku nosaukumu.";
 "Some items could not be searched." = "Dažus vienumus neizdevās meklēt.";
 "No matching names." = "Atbilstoši nosaukumi nav atrasti.";
 "Searching… %lu items checked, %lu found" = "Meklēšana… pārbaudīti %lu vienumi, atrasti %lu";
 "Largest Files" = "Lielākie faili";
 "Measuring… %lu items checked" = "Mērīšana… pārbaudīti %lu vienumi";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Sasniegts vienumu ierobežojums: tika izmērīta tikai daļa mapes. Izmēģiniet mazāku mapi.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Sasniegts vienumu ierobežojums: izmērīta tikai daļa mapes. Izvēlnē ⋯ izvēlieties lielāku meklēšanas ierobežojumu vai mēģiniet mazāku mapi.";
+"Search Limit" = "Meklēšanas ierobežojums";
+"No Limit" = "Bez ierobežojuma";
+"Large folders can take a long time and a lot of memory." = "Lielas mapes var aizņemt daudz laika un atmiņas.";
 "The %lu largest of %lu items checked." = "%lu lielākie no %lu pārbaudītajiem vienumiem.";
 "No files." = "Nav failu.";
 "Get Info" = "Iegūt informāciju";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Dublēt lietotņu grupu";
 "Back up ${bundleID}" = "Dublēt lietotnes datus: ${bundleID}";
 "Back up the App Group ${groupID}" = "Dublēt lietotņu grupu: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Dublē lietotņu grupas mapi un atgriež dublējumkopijas mapi. Dažas lietotnes lielāko daļu datu glabā grupā. Nepieciešams ieslēgt “Atļaut saīsnēm mainīt failus” WQ Files iestatījumos.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Dublē lietotnes Documents un Library un atgriež dublējumkopijas mapi. Nepieciešams ieslēgt “Atļaut saīsnēm mainīt failus” WQ Files iestatījumos.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Dublē lietotņu grupas mapi un atgriež dublējumkopijas mapi. Dažas lietotnes lielāko daļu datu glabā grupā. Nepieciešams ieslēgt “Atļaut saīsnēm lasīt failus + Atļaut saīsnēm mainīt failus” WQ Files iestatījumos.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Dublē lietotnes Documents un Library un atgriež dublējumkopijas mapi. Nepieciešams ieslēgt “Atļaut saīsnēm lasīt failus + Atļaut saīsnēm mainīt failus” WQ Files iestatījumos.";
 "Backup" = "Dublējumkopija";
 "Clean App Caches" = "Notīrīt lietotnes kešatmiņu";
 "Clean the caches of ${bundleID}" = "Notīrīt lietotnes kešatmiņu: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (%@. rinda)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nav mainīts: %@ satur tās pašas SQLite datubāzes izmaiņas, kas vēl nav %@. Pārvietojot vai pārdēvējot tikai vienu tās failu, tās tiktu zaudētas.";
 "This folder changed while it was being read. Reload the page." = "Šī mape lasīšanas laikā mainījās. Pārlādējiet lapu.";
-"%@ (%lu unreadable items left out)" = "%@ (izlaisti nelasāmi vienumi: %lu)";
 "Replace Existing Files" = "Aizstāt esošos failus";
 "Replace Existing Files is off. Reload the page." = "“Aizstāt esošos failus” ir izslēgts. Pārlādējiet lapu.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Nometiet failus šeit vai izmantojiet “Augšupielādēt failus”. Fails ar tādu pašu nosaukumu tiek aizstāts; vecais tiek saglabāts “Failu dublējumi” ierīcē.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Izslēgt";
 "Include" = "Iekļaut";
 "Hide in Apps and the Cache Cleaner" = "Paslēpt sadaļā Lietotnes un Kešatmiņas tīrītājā";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Izslēgtās lietotnes netiek rādītas sadaļā Lietotnes un Kešatmiņas tīrītājā, tāpēc tās nekad netiek tīrītas. Pieskarieties lietotnei vai pavelciet pār to, lai to atkal iekļautu.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Izslēgtās lietotnes netiek rādītas ne sadaļā Lietotnes, ne Kešatmiņas tīrītājā, un īsceļu “Notīrīt visu lietotņu kešatmiņas” tās izlaiž. “Notīrīt lietotnes kešatmiņu” joprojām iztīra lietotni, ko norādāt. Pieskarieties lietotnei vai pārvelciet to, lai to atkal iekļautu.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nav izslēgtu lietotņu. Lai lietotni neiekļautu sadaļā Lietotnes un Kešatmiņas tīrītājā, turiet uz tās pirkstu un izvēlieties Izslēgt.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Automātiski";
 "hotd0g Local Setup" = "hotd0g lokālā iestatīšana";
 "Ready" = "Gatavs";
+"Not checked yet" = "Vēl nav pārbaudīts";
 "Choose On My iPhone folder" = "Izvēlēties mapi vietā “Manā iPhone”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g neatbildēja laikā. Siri Shortcuts pakalpojums var būt lēns vai iestrēdzis: restartējiet ierīci (vai, ja ierīcei ir jailbreak, apturiet siriactionsd) un mēģiniet vēlreiz; skatiet žurnālu.";
 "Access Route" = "Piekļuves ceļš";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Kurš smilšu kastes apiešanas primitīvs sasniedz failus. Automātiski izmanto worse_query un atkāpjas uz hotd0g; Priekšroka hotd0g vispirms mēģina hotd0g; Tik worse_query to nekad neizmanto. iOS 16/17/18 worse_query neeksistē, tāpēc vienmēr tiek izmantots hotd0g (iOS 18 tam nepieciešams FileProvider nesējs; iOS 16/17 tas nav vajadzīgs). Vietās, kur worse_query darbojas, Priekšroka hotd0g turpina izmantot worse_query, ja hotd0g nav nesēja, tāpēc tas nekad neprasa mapi.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Kurš smilšu kastes apiešanas primitīvs sasniedz failus. Automātiski izmanto worse_query un atkāpjas uz hotd0g; Priekšroka hotd0g vispirms mēģina hotd0g; Tik worse_query to nekad neizmanto. iOS 15/16/17/18 worse_query neeksistē, tāpēc vienmēr tiek izmantots hotd0g (iOS 18 tam nepieciešams FileProvider nesējs; iOS 15/16/17 tas nav vajadzīgs). Vietās, kur worse_query darbojas, Priekšroka hotd0g turpina izmantot worse_query, ja hotd0g nav nesēja, tāpēc tas nekad neprasa mapi.";
 "hotd0g Can't Connect" = "hotd0g nevar izveidot savienojumu";
 "%@\n\nSee Log for details." = "%@\n\nSkatiet Log.";
 "Using worse_query" = "Tiek izmantots worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "Notiek hotd0g pārbaude";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Notiek savienošanās ar Siri Shortcuts un lietotņu mapju uzskaitīšana…";
 "Set Up hotd0g Without iCloud" = "Iestatīt hotd0g bez iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Izvēlieties jebkuru mapi sadaļā On My iPhone. WQ Files saglabā hotd0g FileProvider grāmatzīmi; pati mape netiek lasīta, kopēta vai mainīta. Tas jādara atkārtoti tikai tad, ja saglabātā grāmatzīme pārstās darboties.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Izvēlieties jebkuru mapi sadaļā “Manā iPhone”. WQ Files saglabā hotd0g FileProvider grāmatzīmi; pati mape netiek lasīta, kopēta vai mainīta. Tas jādara atkārtoti tikai tad, ja saglabātā grāmatzīme pārstās darboties.";
 "Choose Folder" = "Izvēlēties mapi";
 "Local Setup Failed" = "Vietējais iestatījums neizdevās";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Atlasītais vienums nesniedza FileProvider grāmatzīmi. Izvēlieties mapi sadaļā On My iPhone vai pie cita failu nodrošinātāja. Skatiet Log.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Atlasītais vienums nesniedza FileProvider grāmatzīmi. Izvēlieties mapi sadaļā “Manā iPhone” vai pie cita failu nodrošinātāja. Skatiet Log.";
 "hotd0g Still Can't Connect" = "hotd0g joprojām nevar izveidot savienojumu";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nesējs ir saglabāts, bet hotd0g nevarēja uzskaitīt mapi: %@\n\nSkatiet Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g vietējais iestatījums: iOS 18 un iOS 27 hotd0g nepieciešama FileProvider grāmatzīme; iOS 16/17 tā nav vajadzīga. Ja iCloud Drive ir izslēgts, vienreiz izvēlieties mapi sadaļā On My iPhone; atlasītā mape netiek lasīta. Vietās, kur worse_query jau darbojas, tas nav obligāti — tikai hotd0g ātrākam tiešajam sarakstam. iOS 18 un labotajā iOS 27.3 WQ Files uzskaita lietotņu mapes caur hotd0g, nevis skenē visus failus.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g vietējais iestatījums: iOS 18 un iOS 27 hotd0g nepieciešama FileProvider grāmatzīme; iOS 15/16/17 tā nav vajadzīga. Ja iCloud Drive ir izslēgts, vienreiz izvēlieties mapi sadaļā “Manā iPhone”; atlasītā mape netiek lasīta. Vietās, kur worse_query jau darbojas, tas nav obligāti — tikai hotd0g ātrākam tiešajam sarakstam. iOS 18 un labotajā iOS 27.3 WQ Files uzskaita lietotņu mapes caur hotd0g, nevis skenē visus failus.";
 "%@. The previous data was put back.%@" = "%@. Iepriekšējie dati tika atjaunoti.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, un arī iepriekšējo datu atjaunošana neizdevās (%@). Tie ir dublējumā %@; skatiet Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, un arī iepriekšējo datu atjaunošana neizdevās (%@). Tie ir dublējumā %@; skatiet Žurnālu.%@";
 "%@ Some selected backups may still exist." = "%@ Daži atlasītie dublējumi joprojām var pastāvēt.";
 "Cannot inspect the backup manifest (errno %d)" = "Nevar pārbaudīt dublējuma manifestu (errno %d)";
 "%@ is not a directory" = "%@ nav mape";
@@ -1376,8 +1379,8 @@
 "Flow" = "Plūsma";
 "Minimal" = "Minimāls";
 "WQ Files requires iOS 15 or later." = "WQ Files nepieciešama iOS 15 vai jaunāka.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nav FileProvider nesēja; izvēlieties mapi sadaļā On My iPhone hotd0g vietējā iestatījumā";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nav FileProvider nesēja, un vienkāršais grāmatzīmes maršruts šajā iOS versijā tiek noraidīts; izvēlieties mapi sadaļā On My iPhone hotd0g vietējā iestatījumā";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nav FileProvider nesēja; izvēlieties mapi sadaļā “Manā iPhone” hotd0g vietējā iestatījumā";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nav FileProvider nesēja, un vienkāršais grāmatzīmes maršruts šajā iOS versijā tiek noraidīts; izvēlieties mapi sadaļā “Manā iPhone” hotd0g vietējā iestatījumā";
 "failed" = "neizdevās";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Saraksts";
+"Icons" = "Ikonas";
+"Thumbnails" = "Sīktēli";
+"Back up, restore and clear are available when the scan is done." = "Dublēšana, atjaunošana un notīrīšana būs pieejama, kad skenēšana būs pabeigta.";
+"Share Names" = "Kopīgot nosaukumus";
+"Share Paths" = "Kopīgot ceļus";
+"%@ (%@ on disk)" = "%@ (%@ diskā)";
+"On Disk" = "Diskā";
+"Suggestions" = "Ieteikumi";
+"%lu more: keep typing to narrow them down" = "Vēl %lu: turpiniet rakstīt, lai tos sašaurinātu";
+"Copy %lu items" = "Kopēt %lu vienumus";
+"Copying %lu items" = "Kopē %lu vienumus";
+"Items not copied: %lu of %lu.\n\n%@" = "Nav nokopēts: %lu no %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopēt var tikai failus un mapes.";
+"This Folder" = "Šī mape";
+"Subfolders" = "Apakšmapes";
+"Search this folder and subfolders" = "Meklēt šajā mapē un apakšmapēs";
+"Show in Folder" = "Rādīt mapē";
+"Update to WQ Files %@" = "Atjaunināt uz WQ Files %@";
+"Install with TrollStore" = "Instalēt ar TrollStore";
+"Download in Browser" = "Lejupielādēt pārlūkā";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instalēt ar TrollStore” prasa TrollStore iestatījumos ieslēgtu URL shēmu; citādi iOS atver lietotni Lupa. “Lejupielādēt pārlūkā” saglabā .tipa failu atvēršanai TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nav kopēts: %@ satur tās pašas SQLite datubāzes izmaiņas, kuru vēl nav failā %@, tāpēc kopijā to nebūtu. Mēģiniet vēlreiz, kad lietotne tās būs saglabājusi, parasti pēc aizvēršanas.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nav kopēts: %@ pieder SQLite datubāzei %@ un tiek kopēts tikai kopā ar to.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Tika atrasta pārtraukta atjaunošana, bet tās atkopšanas žurnālu nevar nolasīt. Tas tika nolikts malā, lai jaunas atjaunošanas atkal darbotos. Dati no laika pirms šīs atjaunošanas ir saglabāti sadaļā Dublējumi.";
+"(The first %@ of %@ are shown.)" = "(Tiek rādīti pirmie %@ no %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Tiek rādīts tikai šīs vērtības sākums. Lai redzētu visu, eksportējiet rezultātu vai atlasiet īsāku daļu ar SQL, piemēram, substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Tiek rādīts tikai šīs vērtības sākums. Rādīt visu? Ļoti gara teksta parādīšana var aizņemt brīdi.";
+"Show Whole Value" = "Rādīt visu vērtību";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Šī vērtība ir pārāk liela, lai to šeit parādītu. Eksportējiet tabulu vai atlasiet īsāku daļu ar SQL, piemēram, substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Vērtību nevarēja nolasīt. Iespējams, tā ir mainījusies; atgriezieties un atveriet rindu vēlreiz.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 saite vai īpašs fails nav ZIP failā; ZIP to nevar saturēt.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu saites vai īpaši faili nav ZIP failā; ZIP tos nevar saturēt.";
+"%@ (%lu items left out)" = "%@ (izlaisti %lu vienumi)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Rekvizītu saraksts bija pārāk liels, lai to nodotu skriptam pilnībā; tas redzēja tikai daļu.";
+"No folder needed" = "Mape nav nepieciešama";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Nevar izvēlēties mapi";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS atteicās atvērt mapju atlasītāju: rīks, ar kuru instalēts WQ Files, maina failu izvēles veidu, un šī izmaiņa nedarbojas mapēm. Instalējiet WQ Files bez šīs failu importēšanas opcijas vai LiveContainer ieslēdziet Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ tika noņemts no kešatmiņas tīrītāja";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Tikai lasāms: XML noapaļotu datumus līdz sekundei. Rediģējiet to plist redaktorā.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Nav dzēsts: %@ satur SQLite datubāzes %@ izmaiņas, kas tajā vēl nav. Tā vietā dzēsiet %@: tās faili tiek dzēsti un atjaunoti kopā.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ tika dzēsts, bet tās pašas SQLite datubāzes failu %@ nevarēja dzēst: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Nav importēts: %@ kļūtu par daļu no SQLite datubāzes %@, kas jau ir šeit. Importējiet to kopā ar tās datubāzi.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nav aizstāts: %@ satur SQLite datubāzes %@ izmaiņas, kas tajā vēl nav, un tās tiktu piemērotas importētajam failam. Vispirms dzēsiet %@ (tās faili tiek dzēsti kopā), tad importējiet.";
+"%@ appeared after the scan" = "%@ parādījās pēc skenēšanas";
+"%@ changed after the scan" = "%@ mainījās pēc skenēšanas";
+"%@ no longer has the scanned container identity" = "%@ vairs nav skenētās konteinera identitātes";
+"%@ has unsafe path ancestry" = "%@ ir nedrošs augstākā līmeņa ceļš";
+"identity changed" = "identitāte mainījās";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” atrodas mapē %@, ko kešatmiņas tīrītājs jau iztukšo katrai lietotnei.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” pārklājas ar %@, kas jau ir kešatmiņas tīrītājā lietotnei %@. Vispirms noņemiet to, lai pievienotu šo.";
+"Windows" = "Logi";
+"New Window" = "Jauns logs";
+"Open in New Window" = "Atvērt jaunā logā";
+"Close Window" = "Aizvērt logu";
+"Close Other Windows" = "Aizvērt citus logus";
+"Too Many Windows" = "Pārāk daudz logu";
+"You can have up to %lu windows. Close one to open another." = "Var būt atvērti līdz %lu logiem. Aizveriet vienu, lai atvērtu citu.";
+"Windows with unsaved changes stay open." = "Logi ar nesaglabātām izmaiņām paliek atvērti.";
+"Restore Windows" = "Atjaunot logus";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Atjaunot logus: visi atvērtie logi atgriežas, kad WQ Files tiek palaists atkal. Ja izslēgts, atgriežas tikai priekšējais logs un tikai ar ieslēgtu “Atkārtoti atvērt pēdējo mapi”.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Nav importēts: %@ šeit palicis no agrākas SQLite datubāzes ar nosaukumu %@, un SQLite to nolasītu kā importētā faila daļu. Importējiet failu ar citu nosaukumu.";
+"Edit Order…" = "Mainīt secību…";

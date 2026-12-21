@@ -1,6 +1,9 @@
 #import <Foundation/Foundation.h>
 #import "WQStoreIconsSupport.h"
 
+@implementation WQStoreCancel
+@end
+
 static int failures;
 
 #define WQCheck(condition) do { \
@@ -147,9 +150,36 @@ static void TestArtwork(void)
     WQCheck(none != nil && none.count == 0);
 }
 
+// Review Dec 19: an App Store request is waited for with a limit, and a
+// cancelled one stops waiting at once.
+static void TestBoundedWait(void)
+{
+    dispatch_semaphore_t done = dispatch_semaphore_create(0);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.1 * NSEC_PER_SEC)), dispatch_get_global_queue(0, 0), ^{
+        dispatch_semaphore_signal(done);
+    });
+    WQCheck(WQStoreIconsWait(done, 5, nil) == WQStoreWaitDone);
+
+    CFAbsoluteTime start = CFAbsoluteTimeGetCurrent();
+    WQCheck(WQStoreIconsWait(dispatch_semaphore_create(0), 0.6, nil) == WQStoreWaitTimedOut);
+    NSTimeInterval took = CFAbsoluteTimeGetCurrent() - start;
+    WQCheck(took >= 0.55 && took < 2);
+
+    WQStoreCancel *cancel = [WQStoreCancel new];
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), dispatch_get_global_queue(0, 0), ^{
+        cancel.cancelled = YES;
+    });
+    start = CFAbsoluteTimeGetCurrent();
+    WQCheck(WQStoreIconsWait(dispatch_semaphore_create(0), 30, cancel) == WQStoreWaitCancelled);
+    WQCheck(CFAbsoluteTimeGetCurrent() - start < 1.5);
+    WQCheck(WQStoreIconsWait(dispatch_semaphore_create(1), 30, cancel) == WQStoreWaitCancelled);   // already cancelled
+    WQCheck(WQStoreIconsRequestDeadline > 60);   // longer than the session's resource timeout
+}
+
 int main(void)
 {
     @autoreleasepool {
+        TestBoundedWait();
         TestEligible();
         TestCountry();
         TestLanguageCountry();

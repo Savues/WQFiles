@@ -251,6 +251,42 @@ static void Test27_3Layout(NSString *path)
     WQCheck([wq_display_name(@"com.example.app") isEqualToString:@"Name27.3"]);
 }
 
+// iOS 27.3 release (24C69): app records 0x260 bytes with the 27.2 fields
+// (.app path +0x00, id +0x0c, container +0x6c, name +0x70, display name
+// +0x78), plugin records 0xf4 bytes (id +0x0c, container +0x6c).
+static NSData *Store27_3Release(void)
+{
+    NSMutableData *data = [NSMutableData dataWithLength:0x3000];
+    memcpy(data.mutableBytes, "bdsl", 4);
+    const NSUInteger bundle = 0x200, plugin = 0x500;
+    Put32(data, bundle + 4, 0x260);
+    Put32(data, bundle + 8 + 0x00, 6u << 2);
+    Put32(data, bundle + 8 + 0x0c, 1u << 2);
+    Put32(data, bundle + 8 + 0x6c, 2u << 2);
+    Put32(data, bundle + 8 + 0x70, 3u << 2);
+    Put32(data, bundle + 8 + 0x78, 3u << 2);
+    Put32(data, plugin + 4, 0xf4);
+    Put32(data, plugin + 8 + 0x0c, 4u << 2);
+    Put32(data, plugin + 8 + 0x6c, 5u << 2);
+    PutString(data, 0x1000, 1, @"com.example.app273r");
+    PutString(data, 0x1080, 2, kAppPath);
+    PutString(data, 0x1100, 3, @"Name27.3r");
+    PutString(data, 0x1180, 4, @"com.example.app273r.ext");
+    PutString(data, 0x1200, 5, kPluginPath);
+    PutString(data, 0x1280, 6, @"/private/var/containers/Bundle/Application/1A2B3C4D-5E6F-7081-92A3-B4C5D6E7F809/Example273.app");
+    return data;
+}
+
+static void Test27_3ReleaseLayout(NSString *path)
+{
+    WriteData(Store27_3Release(), path);
+    [NSUserDefaults.standardUserDefaults setObject:path forKey:@"WQLaunchServicesStore"];
+    WQCheck([wq_bundle_id_for_container(kAppPath) isEqualToString:@"com.example.app273r"]);
+    WQCheck([wq_bundle_id_for_container(kPluginPath) isEqualToString:@"com.example.app273r.ext"]);
+    WQCheck([wq_display_name(@"com.example.app273r") isEqualToString:@"Name27.3r"]);
+    WQCheck([wq_bundle_path_for_id(@"com.example.app273r") hasSuffix:@"/Example273.app"]);
+}
+
 // iOS 18.5: app records 0x230 bytes (+0x0c id, +0x60 container, +0x6c
 // name, .app path at +0x00), plugin records 0xec bytes (+0x0c id, +0x60
 // container).
@@ -607,6 +643,7 @@ int main(void)
 #endif
             TestContainerMapping(path);
             Test27_3Layout(path);
+            Test27_3ReleaseLayout(path);
             Test18_5Layout(path);
             Test16_4Layout(path);
             Test17_3Layout(path);

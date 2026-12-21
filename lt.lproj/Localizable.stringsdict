@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ selected in %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%@ pasirinkta %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu elementuose</string>
+			<key>many</key>
+			<string>%lu elementuose</string>
+			<key>one</key>
+			<string>%lu elemente</string>
+			<key>other</key>
+			<string>%lu elementų</string>
+		</dict>
+	</dict>
+	<key>%ld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld elementai</string>
+			<key>many</key>
+			<string>%ld elementai</string>
+			<key>one</key>
+			<string>%ld elementas</string>
+			<key>other</key>
+			<string>%ld elementų</string>
+		</dict>
+	</dict>
+	<key>%lu apps and extensions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu programos ir plėtiniai</string>
+			<key>many</key>
+			<string>%lu programos ir plėtiniai</string>
+			<key>one</key>
+			<string>%lu programa ar plėtinys</string>
+			<key>other</key>
+			<string>%lu programų ir plėtinių</string>
+		</dict>
+	</dict>
+	<key>%lu apps · %@ of app data</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · %@ programų duomenų</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu programos</string>
+			<key>many</key>
+			<string>%lu programos</string>
+			<key>one</key>
+			<string>%lu programa</string>
+			<key>other</key>
+			<string>%lu programų</string>
+		</dict>
+	</dict>
+	<key>%lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu elementai</string>
+			<key>many</key>
+			<string>%lu elementai</string>
+			<key>one</key>
+			<string>%lu elementas</string>
+			<key>other</key>
+			<string>%lu elementų</string>
+		</dict>
+	</dict>
+	<key>%lu items · read-only</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · tik skaitymui</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu elementai</string>
+			<key>many</key>
+			<string>%lu elementai</string>
+			<key>one</key>
+			<string>%lu elementas</string>
+			<key>other</key>
+			<string>%lu elementų</string>
+		</dict>
+	</dict>
+	<key>%lu keys</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu raktai</string>
+			<key>many</key>
+			<string>%lu raktai</string>
+			<key>one</key>
+			<string>%lu raktas</string>
+			<key>other</key>
+			<string>%lu raktų</string>
+		</dict>
+	</dict>
+	<key>Copy %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopijuoti %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu elementus</string>
+			<key>many</key>
+			<string>%lu elementus</string>
+			<key>one</key>
+			<string>%lu elementą</string>
+			<key>other</key>
+			<string>%lu elementų</string>
+		</dict>
+	</dict>
+	<key>Copying %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>Kopijuojami %lu elementai</string>
+			<key>many</key>
+			<string>Kopijuojami %lu elementai</string>
+			<key>one</key>
+			<string>Kopijuojamas %lu elementas</string>
+			<key>other</key>
+			<string>Kopijuojama %lu elementų</string>
+		</dict>
+	</dict>
+	<key>Delete %lu items?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Ištrinti %#@n@?</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu elementus</string>
+			<key>many</key>
+			<string>%lu elementus</string>
+			<key>one</key>
+			<string>%lu elementą</string>
+			<key>other</key>
+			<string>%lu elementų</string>
+		</dict>
+	</dict>
+	<key>Move %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Perkelti %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu elementus</string>
+			<key>many</key>
+			<string>%lu elementus</string>
+			<key>one</key>
+			<string>%lu elementą</string>
+			<key>other</key>
+			<string>%lu elementų</string>
+		</dict>
+	</dict>
+	<key>Moving %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>Perkeliami %lu elementai</string>
+			<key>many</key>
+			<string>Perkeliami %lu elementai</string>
+			<key>one</key>
+			<string>Perkeliamas %lu elementas</string>
+			<key>other</key>
+			<string>Perkeliama %lu elementų</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

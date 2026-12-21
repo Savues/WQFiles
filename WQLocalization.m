@@ -86,7 +86,13 @@ NSString *WQLocalizedFormat(NSString *key, ...)
     va_list args;
     va_start(args, key);
     NSString *format = WQLocalized(key);
-    NSString *text = [[NSString alloc] initWithFormat:format arguments:args];
+    // A format from Localizable.stringsdict (a %#@…@ variable) picks its
+    // plural form by the locale it's given: without one that is the device
+    // language, not the one picked in WQ Files. Only these get a locale, which
+    // also groups their numbers; other formats stay as they were.
+    NSString *text = [format containsString:@"%#@"]
+        ? [[NSString alloc] initWithFormat:format locale:[NSLocale localeWithLocaleIdentifier:WQLanguageInUse()] arguments:args]
+        : [[NSString alloc] initWithFormat:format arguments:args];
     va_end(args);
     return text;
 }

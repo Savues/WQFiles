@@ -12,6 +12,7 @@
 #import "WQStoreIconsSupport.h"
 #import <fcntl.h>
 #import <ImageIO/ImageIO.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <objc/message.h>
 #import <sys/sysctl.h>
 #import <sys/utsname.h>
@@ -378,6 +379,90 @@ static UIImage *wq_service_tile(NSString *bundleID)
     return tile;
 }
 
+#pragma mark - Icon memory
+
+// Icons kept in memory for the lists. Not an NSCache: iOS empties those when
+// the app goes to the background, so the app switcher's snapshot (taken
+// after that) and the first look at Apps afterwards showed the gray tile
+// until every icon had been looked up again. Small rounded icons and 120 px
+// App Store icons: emptied only on a memory warning. Bounded by count and by
+// decoded size: past either, the icons stored longest ago go first.
+@interface WQIconMemory : NSObject
+- (instancetype)initWithLimit:(NSUInteger)limit bytes:(NSUInteger)bytes;
+- (nullable UIImage *)objectForKey:(NSString *)key;
+- (void)setObject:(UIImage *)image forKey:(NSString *)key;
+- (void)removeObjectForKey:(NSString *)key;
+- (void)removeAllObjects;
+@end
+
+@implementation WQIconMemory {
+    NSMutableDictionary<NSString *, UIImage *> *_images;
+    NSMutableOrderedSet<NSString *> *_order;   // oldest first
+    NSUInteger _limit, _byteLimit, _bytes;
+}
+
+// What the picture takes once drawn: 4 bytes a pixel.
+static NSUInteger wq_icon_cost(UIImage *image)
+{
+    CGImageRef cg = image.CGImage;
+    if (cg) return CGImageGetBytesPerRow(cg) * CGImageGetHeight(cg);
+    return (NSUInteger)(image.size.width * image.scale * image.size.height * image.scale * 4);
+}
+
+- (instancetype)initWithLimit:(NSUInteger)limit bytes:(NSUInteger)bytes
+{
+    if ((self = [super init])) {
+        _images = [NSMutableDictionary new];
+        _order = [NSMutableOrderedSet new];
+        _limit = limit;
+        _byteLimit = bytes;
+        [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(removeAllObjects)
+                                                   name:UIApplicationDidReceiveMemoryWarningNotification object:nil];
+    }
+    return self;
+}
+
+- (UIImage *)objectForKey:(NSString *)key
+{
+    if (!key) return nil;
+    @synchronized (self) { return _images[key]; }
+}
+
+- (void)setObject:(UIImage *)image forKey:(NSString *)key
+{
+    if (!image || !key) return;
+    @synchronized (self) {
+        [self dropKey:key];
+        NSUInteger cost = wq_icon_cost(image);
+        while (_order.count && (_images.count >= _limit || _bytes + cost > _byteLimit)) [self dropKey:_order.firstObject];
+        _images[key] = image;
+        [_order addObject:key];
+        _bytes += cost;
+    }
+}
+
+- (void)dropKey:(NSString *)key
+{
+    UIImage *old = _images[key];
+    if (!old) return;
+    NSUInteger cost = wq_icon_cost(old);
+    _bytes = _bytes > cost ? _bytes - cost : 0;
+    [_images removeObjectForKey:key];
+    [_order removeObject:key];
+}
+
+- (void)removeObjectForKey:(NSString *)key
+{
+    if (!key) return;
+    @synchronized (self) { [self dropKey:key]; }
+}
+
+- (void)removeAllObjects
+{
+    @synchronized (self) { [_images removeAllObjects]; [_order removeAllObjects]; _bytes = 0; }
+}
+@end
+
 #pragma mark - App Store icons
 
 // Settings → App Store Icons (off by default; see WQStoreIconsSupport.h).
@@ -404,11 +489,11 @@ static dispatch_queue_t wq_store_fetch_queue(void)
     return queue;
 }
 
-static NSCache<NSString *, UIImage *> *wq_store_images(void)
+static WQIconMemory *wq_store_images(void)
 {
-    static NSCache *cache;
+    static WQIconMemory *cache;
     static dispatch_once_t once;
-    dispatch_once(&once, ^{ cache = [NSCache new]; cache.countLimit = 400; });
+    dispatch_once(&once, ^{ cache = [[WQIconMemory alloc] initWithLimit:3000 bytes:24u << 20]; });
     return cache;
 }
 
@@ -437,7 +522,7 @@ BOOL wq_store_icons_enabled(void)
     return [NSUserDefaults.standardUserDefaults boolForKey:WQStoreIconsPref];
 }
 
-static NSCache<NSString *, UIImage *> *wq_icon_cache(void);
+static WQIconMemory *wq_icon_cache(void);
 
 static void wq_store_announce(NSArray<NSString *> *_Nullable ids)
 {
@@ -446,7 +531,7 @@ static void wq_store_announce(NSArray<NSString *> *_Nullable ids)
         // observes the notification reloads its rows at once, and the order
         // observers run in isn't ours to choose. (A cache observer registered
         // after the Apps list kept the old icon on screen until a relaunch.)
-        NSCache *cache = wq_icon_cache();
+        WQIconMemory *cache = wq_icon_cache();
         if (ids) for (NSString *bid in ids) [cache removeObjectForKey:bid];
         else [cache removeAllObjects];
         [NSNotificationCenter.defaultCenter postNotificationName:WQStoreIconsChangedNotification object:nil
@@ -481,6 +566,8 @@ static UIImage *_Nullable wq_store_load_file(NSString *bundleID)
 // thread (which never reads files) show them too.
 static void wq_store_preload(void)
 {
+    // After a memory warning emptied the icons in memory, they are not all
+    // loaded again: wq_store_load_shown brings back those that lists ask for.
     if (gStorePreloaded) return;
     gStorePreloaded = YES;
     dispatch_async(wq_store_fetch_queue(), ^{
@@ -498,6 +585,9 @@ static void wq_store_preload(void)
 
 // Collects one response and stops it as soon as it is not a 200 or grows
 // past its limit, so an oversized answer is never buffered whole.
+@implementation WQStoreCancel
+@end
+
 @interface WQStoreFetch : NSObject <NSURLSessionDataDelegate>
 @end
 
@@ -563,8 +653,11 @@ static void wq_store_preload(void)
 }
 @end
 
-static NSData *_Nullable wq_store_get(NSURL *url, NSUInteger limit)
+// The body, or nil (no answer, not 200, too large, cancelled, or past
+// WQStoreIconsRequestDeadline; then the request itself is cancelled too).
+static NSData *_Nullable wq_store_get(NSURL *url, NSUInteger limit, WQStoreCancel *_Nullable cancel)
 {
+    if (cancel.cancelled) return nil;
     static NSURLSession *session;
     static WQStoreFetch *fetch;
     static dispatch_once_t once;
@@ -580,12 +673,17 @@ static NSData *_Nullable wq_store_get(NSURL *url, NSUInteger limit)
     });
     __block NSData *result = nil;
     dispatch_semaphore_t done = dispatch_semaphore_create(0);
-    [fetch start:[session dataTaskWithURL:url] limit:limit done:^(NSData *data) {
+    NSURLSessionDataTask *task = [session dataTaskWithURL:url];
+    [fetch start:task limit:limit done:^(NSData *data) {
         result = data;
         dispatch_semaphore_signal(done);
     }];
-    dispatch_semaphore_wait(done, DISPATCH_TIME_FOREVER);
-    return result;
+    WQStoreWaitResult waited = WQStoreIconsWait(done, WQStoreIconsRequestDeadline, cancel);
+    if (waited == WQStoreWaitDone) return result;
+    // Its completion still runs (with no body) and is ignored.
+    [task cancel];
+    if (waited == WQStoreWaitTimedOut) wq_log(@"App Store: no answer within %.0f s from %@", WQStoreIconsRequestDeadline, url.host);
+    return nil;
 }
 
 // An App Store icon, decoded at no more than 512 pixels a side whatever the
@@ -611,7 +709,7 @@ UIImage *_Nullable wq_decode_icon_thumbnail(NSData *_Nullable data)
 static NSArray<NSString *> *wq_store_fetch_batch(NSArray<NSString *> *ids, NSString *country, NSMutableArray<NSString *> *saved)
 {
     NSURL *lookup = WQStoreIconsLookupURL(ids, country);
-    NSData *json = lookup ? wq_store_get(lookup, WQStoreIconsMaxResponseBytes) : nil;
+    NSData *json = lookup ? wq_store_get(lookup, WQStoreIconsMaxResponseBytes, nil) : nil;
     if (!json) return nil;   // network or server trouble: nothing is marked missing
     NSDictionary<NSString *, NSURL *> *art = WQStoreIconsArtwork(json, ids);
     if (!art) return nil;   // not a lookup answer (a portal page, an error body): nothing is marked missing
@@ -620,7 +718,7 @@ static NSArray<NSString *> *wq_store_fetch_batch(NSArray<NSString *> *ids, NSStr
         NSURL *url = art[bid];
         if (!url) { [missing addObject:bid]; continue; }
         if (!wq_store_icons_enabled()) continue;   // switched off meanwhile: no more requests
-        NSData *png = wq_store_get(url, WQStoreIconsMaxIconBytes);
+        NSData *png = wq_store_get(url, WQStoreIconsMaxIconBytes, nil);
         UIImage *image = wq_decode_icon_thumbnail(png);
         if (!image.CGImage) continue;   // try again next launch
         NSData *stored = UIImagePNGRepresentation(image);
@@ -709,6 +807,37 @@ static void wq_store_request(NSString *bundleID)
     });
 }
 
+// An icon a list asks for on the main thread that is on disk but not in
+// memory (after a memory warning, or one the byte limit let go): loaded
+// alone, then announced, instead of reading every icon again.
+static void wq_store_load_shown(NSString *bundleID)
+{
+    static NSMutableOrderedSet<NSString *> *wanted;
+    static BOOL scheduled;
+    dispatch_async(wq_store_state(), ^{
+        if (!gStorePreloaded) { wq_store_preload(); return; }
+        if (!wanted) wanted = [NSMutableOrderedSet new];
+        [wanted addObject:bundleID];
+        if (scheduled) return;
+        scheduled = YES;
+        // The rows of one list pass together: read in one go, one announcement.
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), wq_store_state(), ^{
+            NSArray<NSString *> *batch = [wanted.array copy];   // .array is a live view of the set
+            [wanted removeAllObjects];
+            scheduled = NO;
+            dispatch_async(wq_store_fetch_queue(), ^{
+                NSMutableArray<NSString *> *loaded = [NSMutableArray new];
+                for (NSString *bid in batch) {
+                    if ([wq_store_images() objectForKey:bid]) continue;
+                    UIImage *image = wq_store_load_file(bid);
+                    if (image) { [wq_store_images() setObject:image forKey:bid]; [loaded addObject:bid]; }
+                }
+                if (loaded.count) wq_store_announce(loaded);
+            });
+        });
+    });
+}
+
 // The App Store icon for bundleID when the setting is on: from memory, or (off
 // the main thread) from disk; a miss off the main thread asks the App Store.
 static UIImage *_Nullable wq_store_icon(NSString *bundleID, BOOL background)
@@ -716,7 +845,7 @@ static UIImage *_Nullable wq_store_icon(NSString *bundleID, BOOL background)
     if (!wq_store_icons_enabled() || !WQStoreIconsEligible(bundleID)) return nil;
     UIImage *image = [wq_store_images() objectForKey:bundleID];
     if (image) return image;
-    dispatch_async(wq_store_state(), ^{ wq_store_preload(); });
+    if (!background) wq_store_load_shown(bundleID);
     if (!background) return nil;
     image = wq_store_load_file(bundleID);
     if (image) { [wq_store_images() setObject:image forKey:bundleID]; return image; }
@@ -830,7 +959,7 @@ void wq_set_chosen_icon(NSString *bundleID, UIImage *_Nullable image, void (^_Nu
     });
 }
 
-void wq_store_search(NSString *term, void (^completion)(NSArray<NSDictionary *> *_Nullable results))
+void wq_store_search(NSString *term, WQStoreCancel *_Nullable cancel, void (^completion)(NSArray<NSDictionary *> *_Nullable results))
 {
     NSString *region = [NSLocale.currentLocale objectForKey:NSLocaleCountryCode];
     // The region's store first, then the stores of the user's languages
@@ -842,25 +971,28 @@ void wq_store_search(NSString *term, void (^completion)(NSArray<NSDictionary *> 
         NSMutableArray<NSDictionary *> *results = nil;
         NSMutableSet<NSString *> *seen = [NSMutableSet new];
         for (NSString *store in stores) {
+            if (cancel.cancelled) break;   // a newer search, or the picker closed
             NSURL *url = WQStoreIconsSearchURL(term, store);
-            NSData *json = url ? wq_store_get(url, WQStoreIconsMaxResponseBytes) : nil;
+            NSData *json = url ? wq_store_get(url, WQStoreIconsMaxResponseBytes, cancel) : nil;
             NSArray<NSDictionary *> *found = WQStoreIconsSearchResults(json, seen);
             if (!found) continue;   // no answer from this store
             if (!results) results = [NSMutableArray new];
             [results addObjectsFromArray:found];
         }
-        wq_log(@"choose icon: searched %@, %lu results", [stores componentsJoinedByString:@", "], (unsigned long)results.count);
+        if (cancel.cancelled) wq_log(@"choose icon: search replaced or closed; stopped");
+        else wq_log(@"choose icon: searched %@, %lu results", [stores componentsJoinedByString:@", "], (unsigned long)results.count);
         dispatch_async(dispatch_get_main_queue(), ^{ completion(results); });
     });
 }
 
-void wq_store_download_icon(NSURL *artwork, void (^completion)(UIImage *_Nullable image))
+void wq_store_download_icon(NSURL *artwork, WQStoreCancel *_Nullable cancel, void (^completion)(UIImage *_Nullable image, BOOL reached))
 {
     NSURL *url = WQStoreIconsArtworkURL(artwork.absoluteString);
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        NSData *png = url ? wq_store_get(url, WQStoreIconsMaxIconBytes) : nil;
+        NSData *png = url ? wq_store_get(url, WQStoreIconsMaxIconBytes, cancel) : nil;
         UIImage *image = wq_decode_icon_thumbnail(png);
-        dispatch_async(dispatch_get_main_queue(), ^{ completion(image.CGImage ? image : nil); });
+        BOOL reached = png.length > 0;
+        dispatch_async(dispatch_get_main_queue(), ^{ completion(image.CGImage ? image : nil, reached); });
     });
 }
 
@@ -890,11 +1022,11 @@ UIImage *wq_app_icon(NSString *bundleID) { return wq_app_icon_found(bundleID, NU
 
 // Bundle id -> the rounded icon (or tile) shown in lists. wq_store_announce
 // empties the entries that changed before it tells the lists.
-static NSCache<NSString *, UIImage *> *wq_icon_cache(void)
+static WQIconMemory *wq_icon_cache(void)
 {
-    static NSCache *cache;
+    static WQIconMemory *cache;
     static dispatch_once_t once;
-    dispatch_once(&once, ^{ cache = [NSCache new]; });
+    dispatch_once(&once, ^{ cache = [[WQIconMemory alloc] initWithLimit:3000 bytes:24u << 20]; });
     return cache;
 }
 
@@ -903,7 +1035,7 @@ static UIImage *wq_app_icon_found(NSString *bundleID, BOOL *found)
 {
     if (found) *found = NO;
     if (!bundleID.length) return nil;
-    NSCache *cache = wq_icon_cache();
+    WQIconMemory *cache = wq_icon_cache();
     UIImage *cached = [cache objectForKey:bundleID];
     if (cached) return cached;
     // The bundle fallback reads files and may ask for access: never on the
@@ -1150,6 +1282,72 @@ static void wq_alert_not_shown(NSString *title, NSString *message, NSString *why
 {
     wq_log(@"message not shown (%@): %@%@%@", why, WQLocalizedNullable(title) ?: @"",
            title.length && message.length ? @": " : @"", WQLocalizedNullable(message) ?: @"");
+}
+
+static void wq_alert_attempt(UIViewController *host, NSString *title, NSString *message, int retries);
+
+// The front screen of the app's active window: where a kept message goes
+// when the screen that asked for it is gone or covered.
+static UIViewController *wq_front_controller(void)
+{
+    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+        if (![scene isKindOfClass:UIWindowScene.class] || scene.activationState != UISceneActivationStateForegroundActive) continue;
+        for (UIWindow *window in ((UIWindowScene *)scene).windows) {
+            if (!window.isKeyWindow) continue;
+            UIViewController *front = window.rootViewController;
+            for (;;) {
+                if (front.presentedViewController && !front.presentedViewController.isBeingDismissed) front = front.presentedViewController;
+                else if ([front isKindOfClass:UITabBarController.class] && ((UITabBarController *)front).selectedViewController)
+                    front = ((UITabBarController *)front).selectedViewController;
+                else if ([front isKindOfClass:UINavigationController.class] && ((UINavigationController *)front).topViewController)
+                    front = ((UINavigationController *)front).topViewController;
+                else break;
+            }
+            return front;
+        }
+    }
+    return nil;
+}
+
+// A message that must not be lost (a restore's outcome, launch recovery):
+// while the app is in the background or another message is up, it waits
+// and is shown once it can be, on whatever screen is then in front.
+static void wq_alert_kept_attempt(UIViewController *host, NSString *title, NSString *message, int waits)
+{
+    UIApplicationState state = UIApplication.sharedApplication.applicationState;
+    UIViewController *target = (host.isViewLoaded && host.view.window &&
+                                (!host.navigationController || host.navigationController.topViewController == host)) ? host : wq_front_controller();
+    UIViewController *presenter = target ? wq_presentation_host(target) : nil;
+    BOOL blocked = state != UIApplicationStateActive || !presenter ||
+        (presenter.presentedViewController && !presenter.presentedViewController.isBeingDismissed) ||
+        presenter.presentedViewController.isBeingDismissed;
+    if (!blocked) { wq_alert_attempt(target, title, message, 3); return; }
+    if (waits <= 0) { wq_alert_not_shown(title, message, @"it waited too long"); return; }
+    if (state != UIApplicationStateActive) {
+        // Back in front: try again then (once).
+        __block id observer = [NSNotificationCenter.defaultCenter addObserverForName:UIApplicationDidBecomeActiveNotification
+                                                                               object:nil queue:NSOperationQueue.mainQueue
+                                                                           usingBlock:^(NSNotification *__unused note) {
+            [NSNotificationCenter.defaultCenter removeObserver:observer];
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                wq_alert_kept_attempt(host, title, message, waits - 1);
+            });
+        }];
+        return;
+    }
+    __weak UIViewController *weakHost = host;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        wq_alert_kept_attempt(weakHost, title, message, waits - 1);
+    });
+}
+
+void wq_alert_kept(UIViewController *host, NSString *title, NSString *message)
+{
+    if (!NSThread.isMainThread) {
+        dispatch_async(dispatch_get_main_queue(), ^{ wq_alert_kept(host, title, message); });
+        return;
+    }
+    wq_alert_kept_attempt(host, title, message, 1800);   // about half an hour of other messages
 }
 
 static void wq_alert_attempt(UIViewController *host, NSString *title, NSString *message, int retries)
@@ -1621,7 +1819,7 @@ void wq_set_app_excluded(NSString *bundleID, NSString *name, BOOL excluded)
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section
 {
     return WQLocalized(_apps.count
-        ? @"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again."
+        ? @"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again."
         : @"No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude.");
 }
 
@@ -1673,4 +1871,32 @@ void wq_set_app_excluded(NSString *bundleID, NSString *name, BOOL excluded)
 UIViewController *wq_excluded_apps_controller(void)
 {
     return [WQExcludedAppsViewController new];
+}
+
+// Only the forced-copy refusal is caught; any other exception is a bug and
+// still crashes, so it is reported.
+static BOOL wq_is_forced_copy_refusal(NSException *exception)
+{
+    return [exception.name isEqualToString:NSInternalInconsistencyException] &&
+           ([exception.reason containsString:@"asCopy"] || [exception.reason containsString:@"folder import"]);
+}
+
+BOOL wq_present_folder_picker(UIViewController *host, id<UIDocumentPickerDelegate> delegate, BOOL multiple)
+{
+    UIDocumentPickerViewController *picker = nil;
+    @try {
+        picker = [[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeFolder] asCopy:NO];
+        picker.delegate = delegate;
+        picker.allowsMultipleSelection = multiple;
+        picker.modalPresentationStyle = UIModalPresentationFormSheet;
+        [host presentViewController:picker animated:YES completion:nil];
+        return YES;
+    } @catch (NSException *exception) {
+        if (!wq_is_forced_copy_refusal(exception)) @throw;
+        wq_log(@"folder picker refused: %@ (the signing tool forces copied imports)", exception.reason);
+        if (picker.presentingViewController) [picker dismissViewControllerAnimated:NO completion:nil];
+        wq_alert(host, @"Can't Choose a Folder",
+                 @"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import.");
+        return NO;
+    }
 }

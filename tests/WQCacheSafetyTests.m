@@ -12,6 +12,25 @@ static void WQRequire(BOOL condition, NSString *message)
 
 int main(void)
 {
+    WQRequire(!WQCacheCrashLogsReachableForVersion(15) && !WQCacheCrashLogsReachableForVersion(18) &&
+              !WQCacheCrashLogsReachableForVersion(26) && WQCacheCrashLogsReachableForVersion(27),
+              @"Crash Logs are only attempted where iOS can open them");
+
+    // Overlapping targets (review de650ed): inside the app's caches or tmp,
+    // or inside/around another of its custom targets.
+    BOOL builtIn = NO;
+    WQRequire([WQCacheCustomOverlap(@"Library/Caches", @[], &builtIn) isEqualToString:@"Library/Caches"] && builtIn,
+              @"Library/Caches itself is the built-in target");
+    WQRequire([WQCacheCustomOverlap(@"Library/Caches/images", @[], &builtIn) isEqualToString:@"Library/Caches"] && builtIn,
+              @"a folder inside the caches overlaps them");
+    WQRequire([WQCacheCustomOverlap(@"tmp/x", @[], &builtIn) isEqualToString:@"tmp"] && builtIn, @"a folder inside tmp overlaps it");
+    WQRequire(!WQCacheCustomOverlap(@"Library/CachesBackup", @[], &builtIn) && !builtIn, @"a name that only starts the same doesn't");
+    WQRequire([WQCacheCustomOverlap(@"Library/Media/thumbs", @[@"Library/Media"], &builtIn) isEqualToString:@"Library/Media"] && !builtIn,
+              @"inside another custom target");
+    WQRequire([WQCacheCustomOverlap(@"Library/Media", @[@"Library/Media/thumbs"], NULL) isEqualToString:@"Library/Media/thumbs"],
+              @"around another custom target");
+    WQRequire(!WQCacheCustomOverlap(@"Library/Media2", @[@"Library/Media", @"Documents/x"], NULL), @"siblings don't overlap");
+
     // Custom targets: which paths may be added.
     WQRequire(WQCacheCustomRelativeValid(@"Library/Application Support/Instagram/VideoUpload"), @"custom: app folder allowed");
     WQRequire(WQCacheCustomRelativeValid(@"Documents/drafts.db"), @"custom: Documents file allowed");

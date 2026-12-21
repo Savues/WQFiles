@@ -45,16 +45,28 @@ uint64_t wq_hotdog_calls(void);
 
 // The roots hotd0g can reach: /private/var/mobile, .../Containers,
 // .../Media and .../Library. NO for anything else, so callers can skip the
-// attempt.
+// attempt. Library is in this list but is refused on iOS 15 to 18 (only
+// iOS 27 opens some of it), so an attempt there can fail in the daemon.
 BOOL wq_hotdog_supports(NSString *path);
+
+// Whether the plain-bookmark route works without a FileProvider carrier.
+// It does on iOS 15, 16 and 17; from iOS 18 the forged routes need a carrier.
+// Used to avoid asking for a folder where none is needed.
+BOOL wq_hotdog_plain_bookmark_available(void);
+// The version rule behind it, for the tests (iOS 15-17 -> YES).
+static inline BOOL WQHotdogPlainBookmarkAvailableForVersion(NSInteger major)
+{
+    return major < 18;
+}
 
 // Whether the Shortcuts XPC service answered at least once this run. Connects
 // lazily on the first call; a failed connect is remembered for a few seconds
 // so later calls don't stall. Costs one XPC round trip the first time.
 BOOL wq_hotdog_available(void);
 
-// Whether the signature has com.apple.developer.siri or get-task-allow. Only
-// reported in the Log: neither turned out to be required (iPadOS 27.0.1).
+// Diagnostic only: whether the signature has com.apple.developer.siri or
+// get-task-allow. The connection attempt logs the same flags (siri=, dev=);
+// neither turned out to be required (iPadOS 27.0.1).
 BOOL wq_hotdog_entitled(void);
 
 // A short, user-facing reason for the last hotd0g failure ("no FileProvider
@@ -84,8 +96,31 @@ NSArray<NSString *> * _Nullable wq_hotdog_list_dir(NSString *path);
 // available, including after an earlier automatic lookup failed.
 BOOL wq_hotdog_set_carrier_url(NSURL *url);
 
-// Whether a valid persisted or discoverable carrier is available. This is a
-// local check and does not connect to XPC or enumerate FileProvider.
+// What is known about the carrier, from local checks only (no XPC, no
+// FileProvider enumeration):
+//   Ready      a bookmark with a FileProvider identifier is in use, saved,
+//              in WQ Files' own Documents, or in Mobile Documents / CloudDocs;
+//   Unchecked  none validated, but Mobile Documents has entries and the full
+//              search (which looks inside them) hasn't run yet;
+//   Missing    none validated, and either the full search ran and found
+//              none, or there is nothing for it to look at.
+// Only Ready means grants can work; "Mobile Documents has entries" alone
+// once counted as Ready (review Dec 19) and hid the setup on devices
+// without iCloud Drive.
+typedef NS_ENUM(NSInteger, WQHotdogCarrierState) {
+    WQHotdogCarrierMissing = 0,
+    WQHotdogCarrierUnchecked,
+    WQHotdogCarrierReady,
+};
+WQHotdogCarrierState wq_hotdog_carrier_state(void);
+// The decision itself, for the tests.
+static inline WQHotdogCarrierState WQHotdogCarrierStateFrom(BOOL validated, BOOL fullSearchFailed, BOOL mobileDocumentsHasEntries)
+{
+    if (validated) return WQHotdogCarrierReady;
+    if (fullSearchFailed) return WQHotdogCarrierMissing;
+    return mobileDocumentsHasEntries ? WQHotdogCarrierUnchecked : WQHotdogCarrierMissing;
+}
+// wq_hotdog_carrier_state() == WQHotdogCarrierReady.
 BOOL wq_hotdog_has_carrier(void);
 
 // Forget the connection/carrier caches: the next call connects and looks for

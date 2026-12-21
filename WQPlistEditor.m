@@ -71,7 +71,7 @@ static NSString *wqp_hex(NSData *data, NSUInteger max)
 static NSString *wqp_summary(id v)
 {
     switch (wqp_type(v)) {
-        case WQPTypeString: return [v length] ? WQPBoundedStringPreview(v) : WQLocalized(@"(empty)");
+        case WQPTypeString: return WQPBoundedStringPreviewLocalized(v, WQLocalized(@"(empty)"), WQLocalized(@" … (%lu chars)"));
         case WQPTypeInteger: case WQPTypeReal: return [v stringValue];
         case WQPTypeBoolean: return [v boolValue] ? WQLocalized(@"YES") : WQLocalized(@"NO");
         case WQPTypeDate: return WQPDateText(v);
@@ -79,7 +79,7 @@ static NSString *wqp_summary(id v)
         case WQPTypeDictionary: return WQLocalizedFormat(@"%lu keys", (unsigned long)[v count]);
         case WQPTypeArray: return WQLocalizedFormat(@"%lu items", (unsigned long)[v count]);
         case WQPTypeUID: return WQLocalized(@"keyed-archive reference");
-        case WQPTypeUnknown: return WQPBoundedStringPreview([v description]);
+        case WQPTypeUnknown: return WQPBoundedStringPreviewLocalized([v description], WQLocalized(@"(empty)"), WQLocalized(@" … (%lu chars)"));
     }
     return @"";
 }

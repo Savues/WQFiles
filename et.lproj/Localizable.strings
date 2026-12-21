@@ -25,6 +25,7 @@
 "Backups" = "Varukoopiad";
 "Log" = "Logi";
 "Home" = "Avaleht";
+"Home (Apple’s app)" = "Home";
 "Loading…" = "Laadimine…";
 "Open As" = "Ava kui";
 "Plist Editor" = "Plist-redaktor";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · identifikaator puudub";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · konteineri identiteet pole saadaval";
 "text" = "tekst";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Palun oodake…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ kirjutatakse samas asukohas üle. Praegusest versioonist luuakse esmalt varukoopia.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Otsi kaustade seest…";
 "Search" = "Otsi";
 "Search stopped. Results may be incomplete." = "Otsing peatati. Tulemused võivad olla puudulikud.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Otsingupiirang saavutati. Proovige väiksemat kausta või täpsemat nime.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Otsingupiirang on täis. Vali ⋯ menüüst suurem otsingupiirang või proovi täpsemat nime.";
 "Some items could not be searched." = "Mõnda üksust ei saanud otsida.";
 "No matching names." = "Sobivaid nimesid ei leitud.";
 "Searching… %lu items checked, %lu found" = "Otsimine… kontrollitud %lu üksust, leitud %lu";
 "Largest Files" = "Suurimad failid";
 "Measuring… %lu items checked" = "Mõõtmine… kontrollitud %lu üksust";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Üksuste piirang saavutati: mõõdeti ainult osa kaustast. Proovige väiksemat kausta.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Üksuste piirang on täis: mõõdeti ainult osa kaustast. Vali ⋯ menüüst suurem otsingupiirang või proovi väiksemat kausta.";
+"Search Limit" = "Otsingupiirang";
+"No Limit" = "Piiranguta";
+"Large folders can take a long time and a lot of memory." = "Suured kaustad võivad võtta palju aega ja mälu.";
 "The %lu largest of %lu items checked." = "%lu suurimat %lu kontrollitud üksusest.";
 "No files." = "Faile pole.";
 "Get Info" = "Kuva teave";
@@ -1044,7 +1047,7 @@
 "Theme" = "Teema";
 "Default" = "Vaikimisi";
 "Custom Color" = "Kohandatud värv";
-"by %@" = "autor %@ ";
+"by %@" = "autor %@";
 "Import Theme…" = "Impordi teema…";
 "Export Current Colors…" = "Ekspordi praegused värvid…";
 "A theme is a small .wqtheme file (JSON) with colors for dark and light mode. Export Current Colors gives you one to start from; the format is described in the README on GitHub. Open a .wqtheme file with WQ Files to install it." = "Teema on väike .wqtheme-fail (JSON), mis sisaldab tumeda ja heleda režiimi värve. Ekspordi praegused värvid annab lähtefaili; vormingut kirjeldatakse GitHubi README-failis. Installimiseks avage .wqtheme-fail WQ Filesiga.";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Varunda rakenduserühm";
 "Back up ${bundleID}" = "Varunda rakenduse andmed: ${bundleID}";
 "Back up the App Group ${groupID}" = "Varunda rakenduserühm: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varundab rakenduserühma kausta ja tagastab varukoopia kausta. Mõni rakendus hoiab enamikku andmeid rühmas. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varundab rakenduse kaustad Documents ja Library ning tagastab varukoopia kausta. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Varundab rakenduserühma kausta ja tagastab varukoopia kausta. Mõni rakendus hoiab enamikku andmeid rühmas. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile lugeda + Luba otseteedel faile muuta”.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Varundab rakenduse kaustad Documents ja Library ning tagastab varukoopia kausta. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile lugeda + Luba otseteedel faile muuta”.";
 "Backup" = "Varukoopia";
 "Clean App Caches" = "Tühjenda rakenduse vahemälud";
 "Clean the caches of ${bundleID}" = "Tühjenda rakenduse vahemälud: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rida %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ei muudetud: %@ sisaldab sama SQLite’i andmebaasi muudatusi, mis pole veel failis %@. Ainult ühe selle faili teisaldamine või ümbernimetamine kaotaks need.";
 "This folder changed while it was being read. Reload the page." = "See kaust muutus lugemise ajal. Laadi leht uuesti.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu loetamatut üksust jäeti välja)";
 "Replace Existing Files" = "Asenda olemasolevad failid";
 "Replace Existing Files is off. Reload the page." = "„Asenda olemasolevad failid“ on välja lülitatud. Laadi leht uuesti.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Lohista failid siia või kasuta nuppu „Laadi failid üles“. Sama nimega fail asendatakse; vana jääb seadmes alles kausta „Failide varukoopiad“.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Välista";
 "Include" = "Kaasa";
 "Hide in Apps and the Cache Cleaner" = "Peida Rakendustes ja Vahemälu puhastajas";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Välistatud rakendusi ei näidata Rakendustes ega Vahemälu puhastajas, seega neid ei puhastata kunagi. Rakenduse uuesti kaasamiseks puuduta seda või libista sellel.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Välistatud rakendusi ei kuvata rakendustes ega vahemälu puhastajas ning otseteede „Tühjenda kõigi rakenduste vahemälud“ jätab need vahele. „Tühjenda rakenduse vahemälud“ puhastab endiselt rakenduse, mille nimetad. Puuduta rakendust või libista sellel, et see uuesti kaasata.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Välistatud rakendusi pole. Rakenduse jätmiseks Rakendustest ja Vahemälu puhastajast välja hoia sellel sõrme ja vali Välista.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Automaatne";
 "hotd0g Local Setup" = "hotd0g kohalik seadistus";
 "Ready" = "Valmis";
+"Not checked yet" = "Veel kontrollimata";
 "Choose On My iPhone folder" = "Vali kaust asukohas „Minu iPhone'is”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ei vastanud õigeaegselt. Siri Shortcuts teenus võib olla aeglane või kinni jäänud: taaskäivitage seade (või jailbreak'itud seadmes sulgege siriactionsd) ja proovige uuesti; vaadake logi.";
 "Access Route" = "Juurdepääsutee";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Milline liivakastist väljumise primitiiv jõuab failideni. Automaatne kasutab worse_query-d ja langeb tagasi hotd0g peale; Eelista hotd0g proovib esmalt hotd0g-d; Ainult worse_query ei kasuta seda kunagi. iOS 16/17/18 puhul worse_query puudub, seega kasutatakse alati hotd0g-d (iOS 18 puhul vajab see FileProvider kandjat; iOS 16/17 ei vaja ühtegi). Seal, kus worse_query töötab, jätkab Eelista hotd0g worse_query kasutamist, kui hotd0g-il kandjat pole, seega ei küsita kunagi kausta.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Milline liivakastist väljumise primitiiv jõuab failideni. Automaatne kasutab worse_query-d ja langeb tagasi hotd0g peale; Eelista hotd0g proovib esmalt hotd0g-d; Ainult worse_query ei kasuta seda kunagi. iOS 15/16/17/18 puhul worse_query puudub, seega kasutatakse alati hotd0g-d (iOS 18 puhul vajab see FileProvider kandjat; iOS 15/16/17 ei vaja ühtegi). Seal, kus worse_query töötab, jätkab Eelista hotd0g worse_query kasutamist, kui hotd0g-il kandjat pole, seega ei küsita kunagi kausta.";
 "hotd0g Can't Connect" = "hotd0g ei saa ühendust";
 "%@\n\nSee Log for details." = "%@\n\nÜksikasju vt Log.";
 "Using worse_query" = "Kasutusel worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "hotd0g testimine";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Ühendamine Siri Shortcutsiga ja rakenduste kaustade loendamine…";
 "Set Up hotd0g Without iCloud" = "hotd0g seadistamine ilma iCloudita";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Valige ükskõik milline kaust jaotises On My iPhone. WQ Files salvestab hotd0g jaoks FileProvider-i järjehoidja; kausta ennast ei loeta, ei kopeerita ega muudeta. Seda tuleb uuesti teha ainult siis, kui salvestatud järjehoidja lakkab töötamast.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Valige ükskõik milline kaust jaotises „Minu iPhone'is”. WQ Files salvestab hotd0g jaoks FileProvider-i järjehoidja; kausta ennast ei loeta, ei kopeerita ega muudeta. Seda tuleb uuesti teha ainult siis, kui salvestatud järjehoidja lakkab töötamast.";
 "Choose Folder" = "Vali kaust";
 "Local Setup Failed" = "Kohalik seadistamine ebaõnnestus";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valitud üksus ei andnud FileProvider-i järjehoidjat. Valige kaust jaotises On My iPhone või mõne muu failiteenuse pakkuja juures. Üksikasju vt Log.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valitud üksus ei andnud FileProvider-i järjehoidjat. Valige kaust jaotises „Minu iPhone'is” või mõne muu failiteenuse pakkuja juures. Üksikasju vt Log.";
 "hotd0g Still Can't Connect" = "hotd0g ei saa endiselt ühendust";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Kandja on salvestatud, kuid hotd0g ei suutnud kausta loetleda: %@\n\nÜksikasju vt Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g kohalik seadistus: iOS 18 ja iOS 27 puhul vajab hotd0g FileProvider-i järjehoidjat; iOS 16/17 ei vaja seda. Kui iCloud Drive on väljas, valige üks kord kaust jaotises On My iPhone; valitud kausta ei loeta. Seal, kus worse_query juba töötab, on see valikuline — ainult hotd0g kiirema otseloenduse jaoks. iOS 18 ja parandatud iOS 27.3 puhul loendab WQ Files rakenduste kaustu hotd0g kaudu, mitte ei skaneeri kõiki faile.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g kohalik seadistus: iOS 18 ja iOS 27 puhul vajab hotd0g FileProvider-i järjehoidjat; iOS 15/16/17 ei vaja seda. Kui iCloud Drive on väljas, valige üks kord kaust jaotises „Minu iPhone'is”; valitud kausta ei loeta. Seal, kus worse_query juba töötab, on see valikuline — ainult hotd0g kiirema otseloenduse jaoks. iOS 18 ja parandatud iOS 27.3 puhul loendab WQ Files rakenduste kaustu hotd0g kaudu, mitte ei skaneeri kõiki faile.";
 "%@. The previous data was put back.%@" = "%@. Eelmised andmed taastati.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ja ka eelmiste andmete taastamine ebaõnnestus (%@). Need on varukoopias %@; vt Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ ja ka eelmiste andmete taastamine ebaõnnestus (%@). Need on varukoopias %@; vt Logi.%@";
 "%@ Some selected backups may still exist." = "%@ Mõned valitud varukoopiad võivad veel alles olla.";
 "Cannot inspect the backup manifest (errno %d)" = "Varukoopia manifesti ei saa kontrollida (errno %d)";
 "%@ is not a directory" = "%@ ei ole kaust";
@@ -1376,8 +1379,8 @@
 "Flow" = "Voog";
 "Minimal" = "Minimaalne";
 "WQ Files requires iOS 15 or later." = "WQ Files vajab iOS-i 15 või uhemat.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider-i kandja puudub; valige kaust jaotises On My iPhone hotd0g kohalikus seadistuses";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider-i kandja puudub ja tavaline järjehoidja tee lükatakse selles iOS-i versioonis tagasi; valige kaust jaotises On My iPhone hotd0g kohalikus seadistuses";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider-i kandja puudub; valige kaust jaotises „Minu iPhone'is” hotd0g kohalikus seadistuses";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "FileProvider-i kandja puudub ja tavaline järjehoidja tee lükatakse selles iOS-i versioonis tagasi; valige kaust jaotises „Minu iPhone'is” hotd0g kohalikus seadistuses";
 "failed" = "ebaõnnestus";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Loend";
+"Icons" = "Ikoonid";
+"Thumbnails" = "Pisipildid";
+"Back up, restore and clear are available when the scan is done." = "Varundamine, taastamine ja tühjendamine on saadaval, kui skannimine on lõppenud.";
+"Share Names" = "Jaga nimesid";
+"Share Paths" = "Jaga asukohateid";
+"%@ (%@ on disk)" = "%@ (kettal %@)";
+"On Disk" = "Kettal";
+"Suggestions" = "Soovitused";
+"%lu more: keep typing to narrow them down" = "Veel %lu: jätkake tippimist, et neid kitsendada";
+"Copy %lu items" = "Kopeeri %lu üksust";
+"Copying %lu items" = "Kopeeritakse %lu üksust";
+"Items not copied: %lu of %lu.\n\n%@" = "Kopeerimata: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopeerida saab ainult faile ja kaustu.";
+"This Folder" = "See kaust";
+"Subfolders" = "Alamkaustad";
+"Search this folder and subfolders" = "Otsi sellest kaustast ja alamkaustadest";
+"Show in Folder" = "Näita kaustas";
+"Update to WQ Files %@" = "Uuenda versioonile WQ Files %@";
+"Install with TrollStore" = "Paigalda TrollStore’iga";
+"Download in Browser" = "Laadi alla brauseris";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Paigalda TrollStore’iga“ vajab TrollStore’i seadetes sisse lülitatud URL-skeemi; muidu avab iOS rakenduse Luup. „Laadi alla brauseris“ salvestab .tipa faili TrollStore’is avamiseks.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ei kopeeritud: %@ sisaldab sama SQLite’i andmebaasi muudatusi, mida %@ veel ei sisalda, seega koopiast need puuduksid. Proovi uuesti, kui rakendus on need salvestanud, tavaliselt pärast sulgemist.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ei kopeeritud: %@ kuulub SQLite’i andmebaasi %@ juurde ja kopeeritakse ainult koos sellega.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Leiti katkenud taastamine, kuid selle taastelogi ei saa lugeda. See pandi kõrvale, et uued taastamised taas töötaksid. Enne seda taastamist olnud andmed on alles varukoopiates.";
+"(The first %@ of %@ are shown.)" = "(Kuvatakse esimesed %@ / %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Sellest väärtusest kuvatakse ainult algus. Kogu väärtuse nägemiseks ekspordi tulemus või vali SQL-iga lühem osa, näiteks substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Sellest väärtusest kuvatakse ainult algus. Kas kuvada kogu väärtus? Väga pika teksti kuvamine võib võtta hetke.";
+"Show Whole Value" = "Kuva kogu väärtus";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "See väärtus on siin kuvamiseks liiga suur. Ekspordi tabel või vali SQL-iga lühem osa, näiteks substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Väärtust ei saanud lugeda. See võis muutuda; mine tagasi ja ava rida uuesti.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link või erifail pole ZIP-is; ZIP ei saa seda sisaldada.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linki või erifaili pole ZIP-is; ZIP ei saa neid sisaldada.";
+"%@ (%lu items left out)" = "%@ (%lu üksust välja jäetud)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Atribuudiloend oli skriptile tervikuna andmiseks liiga suur; skript nägi sellest ainult osa.";
+"No folder needed" = "Kausta pole vaja";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Kausta ei saa valida";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS keeldus kaustavalijat avamast: tööriist, millega WQ Files paigaldati, muudab failide valimise viisi ja see muudatus ei tööta kaustadega. Paigalda WQ Files ilma selle failiimpordi valikuta või lülita LiveContaineris sisse Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ eemaldati vahemälu puhastajast";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Ainult lugemiseks: XML ümardaks kuupäevad sekunditeni. Muuda seda plisti redaktoris.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Ei kustutatud: %@ sisaldab SQLite'i andmebaasi %@ muudatusi, mida selles veel pole. Kustuta selle asemel %@: selle failid kustutatakse ja taastatakse koos.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ kustutati, kuid sama SQLite'i andmebaasi faili %@ ei saanud kustutada: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Ei imporditud: %@ muutuks juba siin oleva SQLite'i andmebaasi %@ osaks. Impordi see koos andmebaasiga.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Ei asendatud: %@ sisaldab SQLite'i andmebaasi %@ muudatusi, mida selles veel pole, ja need rakenduksid imporditud failile. Kustuta esmalt %@ (selle failid kustutatakse koos) ja impordi siis.";
+"%@ appeared after the scan" = "%@ ilmus pärast skannimist";
+"%@ changed after the scan" = "%@ muutus pärast skannimist";
+"%@ no longer has the scanned container identity" = "%@ ei vasta enam skannitud konteinerile";
+"%@ has unsafe path ancestry" = "%@ ülemkaustade tee pole turvaline";
+"identity changed" = "identiteet muutus";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ asub kaustas %@, mille vahemälu puhastaja juba iga rakenduse jaoks tühjendab.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ kattub kaustaga %@, mis on rakenduse %@ jaoks juba vahemälu puhastajas. Eemalda see enne, et seda lisada.";
+"Windows" = "Aknad";
+"New Window" = "Uus aken";
+"Open in New Window" = "Ava uues aknas";
+"Close Window" = "Sulge aken";
+"Close Other Windows" = "Sulge teised aknad";
+"Too Many Windows" = "Liiga palju aknaid";
+"You can have up to %lu windows. Close one to open another." = "Sul võib olla kuni %lu akent. Sulge üks, et teine avada.";
+"Windows with unsaved changes stay open." = "Salvestamata muudatustega aknad jäävad avatuks.";
+"Restore Windows" = "Taasta aknad";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Taasta aknad: kõik avatud aknad tulevad tagasi, kui WQ Files uuesti käivitub. Kui see on väljas, tuleb tagasi ainult eesmine aken ja ainult siis, kui „Ava viimane kaust uuesti“ on sees.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Ei imporditud: %@ on siia jäänud varasemast SQLite’i andmebaasist nimega %@ ja SQLite loeks seda imporditud faili osana. Impordi fail teise nimega.";
+"Edit Order…" = "Muuda järjekorda…";

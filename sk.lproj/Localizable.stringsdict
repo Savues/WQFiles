@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%ld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld položky</string>
+			<key>many</key>
+			<string>%ld položky</string>
+			<key>one</key>
+			<string>%ld položka</string>
+			<key>other</key>
+			<string>%ld položiek</string>
+		</dict>
+	</dict>
+	<key>%lu apps and extensions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu aplikácie a rozšírenia</string>
+			<key>many</key>
+			<string>%lu aplikácie a rozšírenia</string>
+			<key>one</key>
+			<string>%lu aplikácia alebo rozšírenie</string>
+			<key>other</key>
+			<string>%lu aplikácií a rozšírení</string>
+		</dict>
+	</dict>
+	<key>%lu apps · %@ of app data</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · %@ údajov aplikácií</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu aplikácie</string>
+			<key>many</key>
+			<string>%lu aplikácie</string>
+			<key>one</key>
+			<string>%lu aplikácia</string>
+			<key>other</key>
+			<string>%lu aplikácií</string>
+		</dict>
+	</dict>
+	<key>%lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu položky</string>
+			<key>many</key>
+			<string>%lu položky</string>
+			<key>one</key>
+			<string>%lu položka</string>
+			<key>other</key>
+			<string>%lu položiek</string>
+		</dict>
+	</dict>
+	<key>%lu items · read-only</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · iba na čítanie</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu položky</string>
+			<key>many</key>
+			<string>%lu položky</string>
+			<key>one</key>
+			<string>%lu položka</string>
+			<key>other</key>
+			<string>%lu položiek</string>
+		</dict>
+	</dict>
+	<key>%lu keys</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu kľúče</string>
+			<key>many</key>
+			<string>%lu kľúče</string>
+			<key>one</key>
+			<string>%lu kľúč</string>
+			<key>other</key>
+			<string>%lu kľúčov</string>
+		</dict>
+	</dict>
+	<key>Copy %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopírovať %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu položky</string>
+			<key>many</key>
+			<string>%lu položky</string>
+			<key>one</key>
+			<string>%lu položku</string>
+			<key>other</key>
+			<string>%lu položiek</string>
+		</dict>
+	</dict>
+	<key>Copying %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>Kopírujú sa %lu položky</string>
+			<key>many</key>
+			<string>Kopírujú sa %lu položky</string>
+			<key>one</key>
+			<string>Kopíruje sa %lu položka</string>
+			<key>other</key>
+			<string>Kopíruje sa %lu položiek</string>
+		</dict>
+	</dict>
+	<key>Delete %lu items?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Odstrániť %#@n@?</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu položky</string>
+			<key>many</key>
+			<string>%lu položky</string>
+			<key>one</key>
+			<string>%lu položku</string>
+			<key>other</key>
+			<string>%lu položiek</string>
+		</dict>
+	</dict>
+	<key>Move %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Presunúť %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu položky</string>
+			<key>many</key>
+			<string>%lu položky</string>
+			<key>one</key>
+			<string>%lu položku</string>
+			<key>other</key>
+			<string>%lu položiek</string>
+		</dict>
+	</dict>
+	<key>Moving %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>Presúvajú sa %lu položky</string>
+			<key>many</key>
+			<string>Presúvajú sa %lu položky</string>
+			<key>one</key>
+			<string>Presúva sa %lu položka</string>
+			<key>other</key>
+			<string>Presúva sa %lu položiek</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

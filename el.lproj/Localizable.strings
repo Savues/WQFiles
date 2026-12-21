@@ -25,6 +25,7 @@
 "Backups" = "Αντίγραφα ασφαλείας";
 "Log" = "Αρχείο καταγραφής";
 "Home" = "Αρχική";
+"Home (Apple’s app)" = "Οικία";
 "Loading…" = "Φόρτωση…";
 "Open As" = "Άνοιγμα ως";
 "Plist Editor" = "Επεξεργαστής plist";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · χωρίς αναγνωριστικό";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · η ταυτότητα κοντέινερ δεν είναι διαθέσιμη";
 "text" = "κείμενο";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Περιμένετε…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "Το %@ θα αντικατασταθεί επιτόπου. Δημιουργείται πρώτα αντίγραφο ασφαλείας της τρέχουσας έκδοσης στα Αντίγραφα ασφαλείας.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Αναζήτηση μέσα σε φακέλους…";
 "Search" = "Αναζήτηση";
 "Search stopped. Results may be incomplete." = "Η αναζήτηση διακόπηκε. Τα αποτελέσματα μπορεί να είναι ελλιπή.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Επιτεύχθηκε το όριο αναζήτησης. Δοκιμάστε μικρότερο φάκελο ή πιο συγκεκριμένο όνομα.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Συμπληρώθηκε το όριο αναζήτησης. Επιλέξτε μεγαλύτερο όριο αναζήτησης στο μενού ⋯ ή δοκιμάστε πιο συγκεκριμένο όνομα.";
 "Some items could not be searched." = "Δεν ήταν δυνατή η αναζήτηση ορισμένων στοιχείων.";
 "No matching names." = "Δεν βρέθηκαν ονόματα που να ταιριάζουν.";
 "Searching… %lu items checked, %lu found" = "Αναζήτηση… ελέγχθηκαν %lu στοιχεία, βρέθηκαν %lu";
 "Largest Files" = "Μεγαλύτερα αρχεία";
 "Measuring… %lu items checked" = "Μέτρηση… ελέγχθηκαν %lu στοιχεία";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Επιτεύχθηκε το όριο στοιχείων: μετρήθηκε μόνο ένα μέρος του φακέλου. Δοκιμάστε μικρότερο φάκελο.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Συμπληρώθηκε το όριο στοιχείων: μετρήθηκε μόνο μέρος του φακέλου. Επιλέξτε μεγαλύτερο όριο αναζήτησης στο μενού ⋯ ή δοκιμάστε μικρότερο φάκελο.";
+"Search Limit" = "Όριο αναζήτησης";
+"No Limit" = "Χωρίς όριο";
+"Large folders can take a long time and a lot of memory." = "Οι μεγάλοι φάκελοι μπορεί να χρειαστούν πολύ χρόνο και πολλή μνήμη.";
 "The %lu largest of %lu items checked." = "Τα %lu μεγαλύτερα από τα %lu στοιχεία που ελέγχθηκαν.";
 "No files." = "Δεν υπάρχουν αρχεία.";
 "Get Info" = "Λήψη πληροφοριών";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Δημιουργία αντιγράφου ομάδας εφαρμογών";
 "Back up ${bundleID}" = "Δημιουργία αντιγράφου δεδομένων εφαρμογής: ${bundleID}";
 "Back up the App Group ${groupID}" = "Δημιουργία αντιγράφου ομάδας εφαρμογών: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί αντίγραφο του φακέλου ομάδας εφαρμογών και επιστρέφει τον φάκελο του αντιγράφου. Ορισμένες εφαρμογές διατηρούν τα περισσότερα δεδομένα τους σε ομάδα. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί αντίγραφο των Documents και Library μιας εφαρμογής και επιστρέφει τον φάκελο του αντιγράφου. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί αντίγραφο του φακέλου ομάδας εφαρμογών και επιστρέφει τον φάκελο του αντιγράφου. Ορισμένες εφαρμογές διατηρούν τα περισσότερα δεδομένα τους σε ομάδα. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η ανάγνωση αρχείων + Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί αντίγραφο των Documents και Library μιας εφαρμογής και επιστρέφει τον φάκελο του αντιγράφου. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η ανάγνωση αρχείων + Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
 "Backup" = "Αντίγραφο ασφαλείας";
 "Clean App Caches" = "Εκκαθάριση προσωρινής μνήμης εφαρμογής";
 "Clean the caches of ${bundleID}" = "Εκκαθάριση προσωρινής μνήμης εφαρμογής: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (γραμμή %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Δεν άλλαξε: το %@ περιέχει αλλαγές της ίδιας βάσης δεδομένων SQLite που δεν είναι ακόμη στο %@. Η μετακίνηση ή μετονομασία μόνο ενός από τα αρχεία της θα τις χάσει.";
 "This folder changed while it was being read. Reload the page." = "Αυτός ο φάκελος άλλαξε ενώ διαβαζόταν. Φορτώστε ξανά τη σελίδα.";
-"%@ (%lu unreadable items left out)" = "%@ (παραλείφθηκαν %lu μη αναγνώσιμα στοιχεία)";
 "Replace Existing Files" = "Αντικατάσταση υπαρχόντων αρχείων";
 "Replace Existing Files is off. Reload the page." = "Η επιλογή «Αντικατάσταση υπαρχόντων αρχείων» είναι ανενεργή. Φορτώστε ξανά τη σελίδα.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Αποθέστε αρχεία εδώ ή χρησιμοποιήστε το «Μεταφόρτωση αρχείων». Ένα αρχείο με το ίδιο όνομα αντικαθίσταται· το παλιό διατηρείται στα «Αντίγραφα ασφαλείας αρχείων» στη συσκευή.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Εξαίρεση";
 "Include" = "Συμπερίληψη";
 "Hide in Apps and the Cache Cleaner" = "Απόκρυψη στις Εφαρμογές και στην Εκκαθάριση cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Οι εξαιρεμένες εφαρμογές δεν εμφανίζονται στις Εφαρμογές ούτε στην Εκκαθάριση cache, οπότε δεν καθαρίζονται ποτέ. Αγγίξτε μια εφαρμογή ή σαρώστε την για να τη συμπεριλάβετε ξανά.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Οι εξαιρεμένες εφαρμογές δεν εμφανίζονται στις Εφαρμογές ούτε στον Καθαρισμό cache, και το «Εκκαθάριση cache όλων των εφαρμογών» στις Συντομεύσεις τις παραλείπει. Το «Εκκαθάριση προσωρινής μνήμης εφαρμογής» εξακολουθεί να καθαρίζει μια εφαρμογή που ορίζετε. Πατήστε μια εφαρμογή ή σαρώστε πάνω της για να τη συμπεριλάβετε ξανά.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Δεν υπάρχουν εξαιρεμένες εφαρμογές. Για να αφήσετε μια εφαρμογή εκτός Εφαρμογών και Εκκαθάρισης cache, αγγίξτε την παρατεταμένα εκεί και επιλέξτε Εξαίρεση.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Αυτόματα";
 "hotd0g Local Setup" = "Τοπική ρύθμιση hotd0g";
 "Ready" = "Έτοιμο";
+"Not checked yet" = "Δεν ελέγχθηκε ακόμη";
 "Choose On My iPhone folder" = "Επιλογή φακέλου στο «Στο iPhone μου»";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "Το hotd0g δεν απάντησε εγκαίρως. Η υπηρεσία Συντομεύσεις Siri μπορεί να είναι αργή ή κολλημένη: επανεκκινήστε τη συσκευή (ή, με jailbreak, τερματίστε το siriactionsd) και δοκιμάστε ξανά· δείτε το Αρχείο καταγραφής.";
 "Access Route" = "Οδός πρόσβασης";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Ποια πρωτόγονη διαφυγής από το sandbox φτάνει στα αρχεία. Το Αυτόματο χρησιμοποιεί worse_query και καταφεύγει στο hotd0g· η Προτίμηση hotd0g δοκιμάζει πρώτα το hotd0g· η ρύθμιση μόνο worse_query δεν το χρησιμοποιεί ποτέ. Στο iOS 16/17/18 το worse_query δεν υπάρχει, οπότε το hotd0g χρησιμοποιείται πάντα (στο iOS 18 χρειάζεται φορέα FileProvider· τα iOS 16/17 δεν χρειάζονται κανέναν). Όπου το worse_query λειτουργεί, η Προτίμηση hotd0g συνεχίζει να χρησιμοποιεί το worse_query αν το hotd0g δεν έχει φορέα, ώστε να μη ζητά ποτέ φάκελο.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Ποια πρωτόγονη διαφυγής από το sandbox φτάνει στα αρχεία. Το Αυτόματο χρησιμοποιεί worse_query και καταφεύγει στο hotd0g· η Προτίμηση hotd0g δοκιμάζει πρώτα το hotd0g· η ρύθμιση μόνο worse_query δεν το χρησιμοποιεί ποτέ. Στο iOS 15/16/17/18 το worse_query δεν υπάρχει, οπότε το hotd0g χρησιμοποιείται πάντα (στο iOS 18 χρειάζεται φορέα FileProvider· τα iOS 15/16/17 δεν χρειάζονται κανέναν). Όπου το worse_query λειτουργεί, η Προτίμηση hotd0g συνεχίζει να χρησιμοποιεί το worse_query αν το hotd0g δεν έχει φορέα, ώστε να μη ζητά ποτέ φάκελο.";
 "hotd0g Can't Connect" = "Το hotd0g δεν μπορεί να συνδεθεί";
 "%@\n\nSee Log for details." = "%@\n\nΔείτε το Log για λεπτομέρειες.";
 "Using worse_query" = "Χρήση του worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "Δοκιμή του hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Σύνδεση με το Siri Shortcuts και προβολή των φακέλων εφαρμογών…";
 "Set Up hotd0g Without iCloud" = "Ρύθμιση του hotd0g χωρίς iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Επιλέξτε οποιονδήποτε φάκελο στην On My iPhone. Το WQ Files αποθηκεύει τον σελιδοδείκτη FileProvider για το hotd0g· ο ίδιος ο φάκελος δεν διαβάζεται, δεν αντιγράφεται και δεν αλλάζει. Χρειάζεται να το επαναλάβετε μόνο αν ο αποθηκευμένος σελιδοδείκτης πάψει να λειτουργεί.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Επιλέξτε οποιονδήποτε φάκελο στην «Στο iPhone μου». Το WQ Files αποθηκεύει τον σελιδοδείκτη FileProvider για το hotd0g· ο ίδιος ο φάκελος δεν διαβάζεται, δεν αντιγράφεται και δεν αλλάζει. Χρειάζεται να το επαναλάβετε μόνο αν ο αποθηκευμένος σελιδοδείκτης πάψει να λειτουργεί.";
 "Choose Folder" = "Επιλογή φακέλου";
 "Local Setup Failed" = "Αποτυχία τοπικής ρύθμισης";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Το επιλεγμένο στοιχείο δεν παρείχε σελιδοδείκτη FileProvider. Επιλέξτε φάκελο στην On My iPhone ή άλλον πάροχο αρχείων. Δείτε το Log για λεπτομέρειες.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Το επιλεγμένο στοιχείο δεν παρείχε σελιδοδείκτη FileProvider. Επιλέξτε φάκελο στην «Στο iPhone μου» ή άλλον πάροχο αρχείων. Δείτε το Log για λεπτομέρειες.";
 "hotd0g Still Can't Connect" = "Το hotd0g εξακολουθεί να μην μπορεί να συνδεθεί";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Ο φορέας αποθηκεύτηκε, αλλά το hotd0g δεν μπόρεσε να εμφανίσει έναν φάκελο: %@\n\nΔείτε το Log για λεπτομέρειες.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Τοπική ρύθμιση hotd0g: στο iOS 18 και στο iOS 27, το hotd0g χρειάζεται σελιδοδείκτη FileProvider· τα iOS 16/17 δεν χρειάζονται κανέναν. Με το iCloud Drive απενεργοποιημένο, επιλέξτε μία φορά έναν φάκελο στην On My iPhone· ο επιλεγμένος φάκελος δεν διαβάζεται. Όπου το worse_query λειτουργεί ήδη, αυτό είναι προαιρετικό — μόνο για την ταχύτερη άμεση λίστα του hotd0g. Στο iOS 18 και στο επιδιορθωμένο iOS 27.3, το WQ Files εμφανίζει τους φακέλους εφαρμογών μέσω του hotd0g αντί να σαρώνει όλα τα αρχεία.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Τοπική ρύθμιση hotd0g: στο iOS 18 και στο iOS 27, το hotd0g χρειάζεται σελιδοδείκτη FileProvider· τα iOS 15/16/17 δεν χρειάζονται κανέναν. Με το iCloud Drive απενεργοποιημένο, επιλέξτε μία φορά έναν φάκελο στην «Στο iPhone μου»· ο επιλεγμένος φάκελος δεν διαβάζεται. Όπου το worse_query λειτουργεί ήδη, αυτό είναι προαιρετικό — μόνο για την ταχύτερη άμεση λίστα του hotd0g. Στο iOS 18 και στο επιδιορθωμένο iOS 27.3, το WQ Files εμφανίζει τους φακέλους εφαρμογών μέσω του hotd0g αντί να σαρώνει όλα τα αρχεία.";
 "%@. The previous data was put back.%@" = "%@. Τα προηγούμενα δεδομένα επαναφέρθηκαν.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, και η επαναφορά των προηγούμενων δεδομένων απέτυχε επίσης (%@). Βρίσκονται στο αντίγραφο ασφαλείας %@· δείτε το Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, και η επαναφορά των προηγούμενων δεδομένων απέτυχε επίσης (%@). Βρίσκονται στο αντίγραφο ασφαλείας %@· δείτε το Αρχείο καταγραφής.%@";
 "%@ Some selected backups may still exist." = "%@ Ορισμένα επιλεγμένα αντίγραφα ασφαλείας μπορεί να υπάρχουν ακόμη.";
 "Cannot inspect the backup manifest (errno %d)" = "Δεν είναι δυνατή η επιθεώρηση του manifest του αντιγράφου ασφαλείας (errno %d)";
 "%@ is not a directory" = "Το %@ δεν είναι φάκελος";
@@ -1376,8 +1379,8 @@
 "Flow" = "Ροή";
 "Minimal" = "Μινιμαλιστικό";
 "WQ Files requires iOS 15 or later." = "Το WQ Files απαιτεί iOS 15 ή νεότερο.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "δεν υπάρχει φορέας FileProvider· επιλέξτε φάκελο στην On My iPhone στην Τοπική ρύθμιση του hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "δεν υπάρχει φορέας FileProvider και η απλή διαδρομή σελιδοδείκτη απορρίπτεται σε αυτή τη έκδοση iOS· επιλέξτε φάκελο στην On My iPhone στην Τοπική ρύθμιση του hotd0g";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "δεν υπάρχει φορέας FileProvider· επιλέξτε φάκελο στην «Στο iPhone μου» στην Τοπική ρύθμιση του hotd0g";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "δεν υπάρχει φορέας FileProvider και η απλή διαδρομή σελιδοδείκτη απορρίπτεται σε αυτή τη έκδοση iOS· επιλέξτε φάκελο στην «Στο iPhone μου» στην Τοπική ρύθμιση του hotd0g";
 "failed" = "Απέτυχε";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Λίστα";
+"Icons" = "Εικονίδια";
+"Thumbnails" = "Μικρογραφίες";
+"Back up, restore and clear are available when the scan is done." = "Η δημιουργία αντιγράφου, η επαναφορά και η εκκαθάριση θα είναι διαθέσιμες όταν ολοκληρωθεί η σάρωση.";
+"Share Names" = "Κοινή χρήση ονομάτων";
+"Share Paths" = "Κοινή χρήση διαδρομών";
+"%@ (%@ on disk)" = "%@ (%@ στον δίσκο)";
+"On Disk" = "Στον δίσκο";
+"Suggestions" = "Προτάσεις";
+"%lu more: keep typing to narrow them down" = "%lu ακόμη: συνεχίστε να πληκτρολογείτε για περιορισμό";
+"Copy %lu items" = "Αντιγραφή %lu στοιχείων";
+"Copying %lu items" = "Αντιγράφονται %lu στοιχεία";
+"Items not copied: %lu of %lu.\n\n%@" = "Δεν αντιγράφηκαν: %lu από %lu.\n\n%@";
+"Only files and folders can be copied." = "Μόνο αρχεία και φάκελοι μπορούν να αντιγραφούν.";
+"This Folder" = "Αυτός ο φάκελος";
+"Subfolders" = "Υποφάκελοι";
+"Search this folder and subfolders" = "Αναζήτηση σε φάκελο και υποφακέλους";
+"Show in Folder" = "Εμφάνιση στον φάκελο";
+"Update to WQ Files %@" = "Ενημέρωση σε WQ Files %@";
+"Install with TrollStore" = "Εγκατάσταση με TrollStore";
+"Download in Browser" = "Λήψη στο πρόγραμμα περιήγησης";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Η «Εγκατάσταση με TrollStore» απαιτεί ενεργό σχήμα URL στις ρυθμίσεις του TrollStore· αλλιώς το iOS ανοίγει την εφαρμογή Μεγεθυντικός φακός. Η «Λήψη στο πρόγραμμα περιήγησης» αποθηκεύει το .tipa για άνοιγμα στο TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Δεν αντιγράφηκε: το %@ περιέχει αλλαγές της ίδιας βάσης SQLite που δεν είναι ακόμα στο %@, οπότε ένα αντίγραφο δεν θα τις είχε. Δοκιμάστε ξανά όταν η εφαρμογή τις αποθηκεύσει, συνήθως αφού κλείσει.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Δεν αντιγράφηκε: το %@ ανήκει στη βάση SQLite %@ και αντιγράφεται μόνο μαζί της.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Βρέθηκε μια διακοπείσα επαναφορά, αλλά το ημερολόγιο ανάκτησής της δεν διαβάζεται. Τέθηκε στην άκρη, ώστε οι νέες επαναφορές να λειτουργούν ξανά. Τα δεδομένα από πριν από εκείνη την επαναφορά διατηρούνται στα Αντίγραφα ασφαλείας.";
+"(The first %@ of %@ are shown.)" = "(Εμφανίζονται τα πρώτα %@ από %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Εμφανίζεται μόνο η αρχή αυτής της τιμής. Για να τη δείτε ολόκληρη, εξαγάγετε το αποτέλεσμα ή επιλέξτε ένα μικρότερο μέρος με SQL, π.χ. substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Εμφανίζεται μόνο η αρχή αυτής της τιμής. Να εμφανιστεί ολόκληρη; Ένα πολύ μεγάλο κείμενο μπορεί να αργήσει να εμφανιστεί.";
+"Show Whole Value" = "Εμφάνιση ολόκληρης τιμής";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Αυτή η τιμή είναι πολύ μεγάλη για να εμφανιστεί εδώ. Εξαγάγετε τον πίνακα ή επιλέξτε ένα μικρότερο μέρος με SQL, π.χ. substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Δεν ήταν δυνατή η ανάγνωση της τιμής. Ίσως άλλαξε· επιστρέψτε και ανοίξτε ξανά τη γραμμή.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 σύνδεσμος ή ειδικό αρχείο δεν είναι στο ZIP· ένα ZIP δεν μπορεί να το περιέχει.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu σύνδεσμοι ή ειδικά αρχεία δεν είναι στο ZIP· ένα ZIP δεν μπορεί να τα περιέχει.";
+"%@ (%lu items left out)" = "%@ (παραλείφθηκαν %lu στοιχεία)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Η λίστα ιδιοτήτων ήταν πολύ μεγάλη για να δοθεί ολόκληρη στο σενάριο· είδε μόνο ένα μέρος της.";
+"No folder needed" = "Δεν χρειάζεται φάκελος";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Δεν είναι δυνατή η επιλογή φακέλου";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "Το iOS αρνήθηκε να ανοίξει την επιλογή φακέλου: το εργαλείο που εγκατέστησε το WQ Files αλλάζει τον τρόπο επιλογής αρχείων, και αυτή η αλλαγή δεν λειτουργεί για φακέλους. Εγκαταστήστε το WQ Files χωρίς αυτή την επιλογή εισαγωγής αρχείων ή ενεργοποιήστε το Fix File Import στο LiveContainer.";
+"%@ was removed from the Cache Cleaner" = "Το %@ αφαιρέθηκε από την Εκκαθάριση cache";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Μόνο ανάγνωση: η XML θα στρογγυλοποιούσε τις ημερομηνίες στο δευτερόλεπτο. Επεξεργαστείτε το στον επεξεργαστή plist.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Δεν διαγράφηκε: το %@ περιέχει αλλαγές της βάσης δεδομένων SQLite %@ που δεν είναι ακόμη σε αυτήν. Διαγράψτε αντί γι’ αυτό το %@: τα αρχεία της διαγράφονται και επαναφέρονται μαζί.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "Το %@ διαγράφηκε, αλλά το %@ της ίδιας βάσης δεδομένων SQLite δεν μπόρεσε να διαγραφεί: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Δεν εισήχθη: το %@ θα γινόταν μέρος της βάσης δεδομένων SQLite %@ που υπάρχει ήδη εδώ. Εισαγάγετέ το μαζί με τη βάση δεδομένων του.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Δεν αντικαταστάθηκε: το %@ περιέχει αλλαγές της βάσης δεδομένων SQLite %@ που δεν είναι ακόμη σε αυτήν, και θα εφαρμόζονταν στο εισαγόμενο αρχείο. Διαγράψτε πρώτα το %@ (τα αρχεία της διαγράφονται μαζί) και μετά κάντε εισαγωγή.";
+"%@ appeared after the scan" = "το %@ εμφανίστηκε μετά τη σάρωση";
+"%@ changed after the scan" = "το %@ άλλαξε μετά τη σάρωση";
+"%@ no longer has the scanned container identity" = "το %@ δεν έχει πλέον την ταυτότητα κοντέινερ της σάρωσης";
+"%@ has unsafe path ancestry" = "το %@ έχει μη ασφαλή γονική διαδρομή";
+"identity changed" = "η ταυτότητα άλλαξε";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "Το «%@» βρίσκεται μέσα στο %@, που η Εκκαθάριση cache ήδη αδειάζει για κάθε εφαρμογή.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "Το «%@» επικαλύπτεται με το %@, που είναι ήδη στην Εκκαθάριση cache για το %@. Αφαιρέστε το πρώτα για να προσθέσετε αυτό.";
+"Windows" = "Παράθυρα";
+"New Window" = "Νέο παράθυρο";
+"Open in New Window" = "Άνοιγμα σε νέο παράθυρο";
+"Close Window" = "Κλείσιμο παραθύρου";
+"Close Other Windows" = "Κλείσιμο των άλλων παραθύρων";
+"Too Many Windows" = "Πάρα πολλά παράθυρα";
+"You can have up to %lu windows. Close one to open another." = "Μπορείτε να έχετε έως %lu παράθυρα. Κλείστε ένα για να ανοίξετε άλλο.";
+"Windows with unsaved changes stay open." = "Τα παράθυρα με μη αποθηκευμένες αλλαγές μένουν ανοιχτά.";
+"Restore Windows" = "Επαναφορά παραθύρων";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Επαναφορά παραθύρων: όλα τα ανοιχτά παράθυρα επιστρέφουν όταν το WQ Files ξεκινά ξανά. Όταν είναι απενεργοποιημένο, επιστρέφει μόνο το μπροστινό παράθυρο, και μόνο με το «Εκ νέου άνοιγμα τελευταίου φακέλου».";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Δεν εισήχθη: το %@ έχει μείνει εδώ από παλαιότερη βάση SQLite με όνομα %@, και το SQLite θα το διάβαζε ως μέρος του εισαγόμενου αρχείου. Εισαγάγετε το αρχείο με άλλο όνομα.";
+"Edit Order…" = "Αλλαγή σειράς…";

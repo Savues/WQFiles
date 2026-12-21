@@ -21,6 +21,42 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.9.75",
+          "buildVersion": "141",
+          "date": "2026-12-18",
+          "size": 4056626,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.75/WQFiles.ipa",
+          "localizedDescription": "App names and icons now work on the iOS 27.3 release. Choose the Search Limit, including No Limit, and Show in Folder from a search result. Delete works where only Rename did; icons stay in the app switcher; TrollStore users can update from the banner.",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.74",
+          "buildVersion": "140",
+          "date": "2026-12-17",
+          "size": 4032978,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.74/WQFiles.ipa",
+          "localizedDescription": "Search results like a folder (details, sorting, icons), search subfolders from the search field, path suggestions in Go to Path, copy several items at once. Sizes count space on disk; full screen on the iPhone Duo; media controls no longer open WQ Files.",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.73",
+          "buildVersion": "139",
+          "date": "2026-12-16",
+          "size": 4009125,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.73/WQFiles.ipa",
+          "localizedDescription": "Folders as icons, thumbnails for pictures and videos, file kinds in the list, select search results to move or delete them. Files iOS won't let you save open read-only; hotd0g setup opens by itself when it's all that's missing.",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "0.9.72",
+          "buildVersion": "138",
+          "date": "2026-12-14",
+          "size": 3983302,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.72/WQFiles.ipa",
+          "localizedDescription": "Cache Cleaner works on iOS 15 again, a Home button on every folder screen, Go to Path remembers your paths and jumps to the escapes' roots, Exclude takes effect on the first tap, more texts translated. New installations start with Flow.",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "0.9.71",
           "buildVersion": "137",
           "date": "2026-12-13",

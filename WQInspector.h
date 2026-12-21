@@ -22,7 +22,9 @@
 //            bytes: Uint8Array (at most 8 MB of the file),
 //            text:  the bytes as UTF-8, or null,
 //            plist: the file parsed as a property list, or null
-//                   (dates as ISO 8601 strings, data as base64 strings) }
+//                   (dates as ISO 8601 strings, data as base64 strings),
+//            plistComplete: false when plist was too large or deep to pass
+//                   whole (values past the limits are null) }
 //
 //  inspect returns { title?: "…", sections: [ { title?: "…",
 //                    rows?: [ { label: "…", value: … } ], text?: "…" } ] }
@@ -72,6 +74,7 @@ enum {
 @property (nonatomic, copy) NSArray<WQInspectorSection *> *sections;
 @property (nonatomic, copy) NSArray<NSString *> *log;    // console.log lines
 @property (nonatomic) BOOL capped;                       // something was cut to the limits
+@property (nonatomic) BOOL inputCut;                     // the plist the script got was cut
 // Everything as plain text, for Share.
 - (NSString *)plainText;
 @end

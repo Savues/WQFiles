@@ -64,6 +64,15 @@ static void TestPreviewAndSerializedLimits(void)
     WQCheck(preview.length <= WQPMaxDisplayedStringCharacters);
     WQCheck([preview containsString:@"…"]);
     WQCheck([WQPBoundedStringPreview(@"") isEqualToString:@"(empty)"]);
+    // A translated suffix (review de650ed) is used and fits the limit.
+    NSString *german = WQPBoundedStringPreviewLocalized(longString, @"(leer)", @" … (%lu Zeichen)");
+    WQCheck(german.length <= WQPMaxDisplayedStringCharacters && [german hasSuffix:@"Zeichen)"]);
+    WQCheck([WQPBoundedStringPreviewLocalized(@"", @"(leer)", @"%lu") isEqualToString:@"(leer)"]);
+    // The cut never splits a character made of two UTF-16 units.
+    NSMutableString *emoji = [NSMutableString new];
+    for (int i = 0; i < 400; i++) [emoji appendString:@"😀"];
+    NSString *cut = WQPBoundedStringPreview(emoji);
+    WQCheck([cut dataUsingEncoding:NSUTF8StringEncoding] != nil && cut.length <= WQPMaxDisplayedStringCharacters);
     WQCheck(WQPBoundedStringPreview(@"short").length == 5);
 
     NSData *atLimit = [NSMutableData dataWithLength:WQPMaxSerializedBytes];
@@ -213,12 +222,56 @@ static void TestFractionalDates(void)
     WQCheck(WQPHasFractionalDate(@{@"a": @[@{@"b": fraction}]}));
 }
 
+// The file viewer shows only real binary and XML plists as XML (review
+// de650ed): plain words and "key = value;" text parse as OpenStep plists and
+// must stay text. A binary plist with fractional dates is read only as XML.
+static void TestViewerXMLPolicy(void)
+{
+    NSData *(^utf8)(NSString *) = ^NSData *(NSString *t) { return [t dataUsingEncoding:NSUTF8StringEncoding]; };
+    for (NSString *text in @[@"hello", @"42\n", @"true", @"example=value;", @"{ a = b; }", @"\"quoted\""]) {
+        NSString *xml = @"x";
+        WQCheck(WQPXMLViewFor(utf8(text), 1 << 20, &xml, NULL) == WQPXMLViewNone);
+        WQCheck(xml == nil);
+    }
+    NSDictionary *plain = @{@"name": @"x", @"when": [NSDate dateWithTimeIntervalSinceReferenceDate:1000]};
+    NSDictionary *fractional = @{@"name": @"x", @"when": [NSDate dateWithTimeIntervalSinceReferenceDate:123.625]};
+    NSData *binary = [NSPropertyListSerialization dataWithPropertyList:plain format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil];
+    NSData *binaryFraction = [NSPropertyListSerialization dataWithPropertyList:fractional format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil];
+    NSData *xmlData = [NSPropertyListSerialization dataWithPropertyList:plain format:NSPropertyListXMLFormat_v1_0 options:0 error:nil];
+    NSString *xml = nil;
+    NSPropertyListFormat format = 0;
+    WQCheck(WQPXMLViewFor(binary, 1 << 20, &xml, &format) == WQPXMLViewEditable);
+    WQCheck(format == NSPropertyListBinaryFormat_v1_0 && [xml containsString:@"<key>name</key>"]);
+    WQCheck(WQPXMLViewFor(binaryFraction, 1 << 20, &xml, &format) == WQPXMLViewReadOnlyDates);
+    WQCheck(xml.length > 0);
+    WQCheck(WQPXMLViewFor(xmlData, 1 << 20, &xml, &format) == WQPXMLViewEditable && format == NSPropertyListXMLFormat_v1_0);
+    // Leading blank lines and a byte order mark are allowed before <?xml.
+    NSMutableData *bom = [NSMutableData dataWithBytes:"\xEF\xBB\xBF\n  " length:6];
+    [bom appendData:xmlData];
+    WQCheck(WQPXMLViewFor(bom, 1 << 20, &xml, NULL) == WQPXMLViewEditable);
+    // XML larger than the limit isn't converted.
+    WQCheck(WQPXMLViewFor(binary, 16, &xml, NULL) == WQPXMLViewNone && xml == nil);
+    // An XML-looking file that isn't a plist stays text.
+    WQCheck(WQPXMLViewFor(utf8(@"<?xml version=\"1.0\"?><html><body/></html>"), 1 << 20, &xml, NULL) == WQPXMLViewNone);
+    // A binary plist that expands past the node limit isn't converted:
+    // six levels of twelve references, 3.3 million values.
+    id level = @[@0];
+    for (int i = 0; i < 6; i++) {
+        NSMutableArray *next = [NSMutableArray new];
+        for (int j = 0; j < 12; j++) [next addObject:level];
+        level = next;
+    }
+    NSData *bomb = [NSPropertyListSerialization dataWithPropertyList:level format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil];
+    WQCheck(WQPXMLViewFor(bomb, NSUIntegerMax, &xml, NULL) == WQPXMLViewNone);
+}
+
 int main(void)
 {
     @autoreleasepool {
         TestInputLimits();
         TestNodeCount();
         TestFractionalDates();
+        TestViewerXMLPolicy();
         TestPreviewAndSerializedLimits();
         TestFormatPolicy();
         TestKeyedArchiveUIDs();

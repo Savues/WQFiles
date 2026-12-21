@@ -32,6 +32,10 @@ typedef NSData *_Nullable (^WQMediaReadRange)(unsigned long long offset, NSUInte
                                         read:(WQMediaReadRange)read
                                    onFailure:(void (^)(NSString *reason))onFailure;
 
+// An asset that reads `size` bytes through `read`, for still frames
+// (thumbnails). The asset keeps the stream alive.
++ (nullable AVURLAsset *)assetForName:(NSString *)name size:(unsigned long long)size read:(WQMediaReadRange)read;
+
 // For tests: answers one data request range synchronously.
 - (nullable NSData *)dataForOffset:(unsigned long long)offset length:(NSUInteger)length error:(NSString *_Nullable *_Nullable)error;
 

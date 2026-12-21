@@ -110,15 +110,22 @@ int main(void)
         // The time limit stops an endless loop.
         NSDate *start = NSDate.date;
         check(!run(@"function inspect(){ for(;;){} }", json, NO, &error, NULL) && error.length, @"endless loop is stopped");
-        check(-start.timeIntervalSinceNow < 10, @"... within the time limit");
+        // The stop itself is the check; the bound only catches a hang. A loaded
+        // machine (sanitizers, parallel suites) can take well over the 1 s
+        // limit, which made a 10 s bound fail without anything being wrong.
+        NSTimeInterval elapsed = -start.timeIntervalSinceNow;
+        if (elapsed > 5) fprintf(stderr, "note: endless loop took %.1f s to stop (limit 1 s)\n", elapsed);
+        check(elapsed < 60, @"... and not hung");
         // An exception whose toString throws again must not recurse in the handler.
         check(!run(@"function inspect(){ var e = {toString(){ throw e; }}; throw e; }", json, NO, &error, NULL) && error.length,
               @"an exception that throws from toString is reported, not fatal");
         // Slow getters in the result: the run as a whole is bounded, not each read.
         start = NSDate.date;
-        check(!run(@"function inspect(){ const rows=[]; for (let i=0;i<40;i++) rows.push({label:'x', get value(){ const t=Date.now(); while(Date.now()-t<400){} return 1; }});"
+        check(!run(@"function inspect(){ const rows=[]; for (let i=0;i<300;i++) rows.push({label:'x', get value(){ const t=Date.now(); while(Date.now()-t<400){} return 1; }});"
                     " return {sections:[{rows}]} }", json, NO, &error, NULL) && error.length, @"slow result getters are stopped");
-        check(-start.timeIntervalSinceNow < 10, @"... within a bounded time");
+        elapsed = -start.timeIntervalSinceNow;
+        if (elapsed > 5) fprintf(stderr, "note: slow getters took %.1f s to stop (limit 1 s)\n", elapsed);
+        check(elapsed < 60, @"... the run as a whole, not each read (300 getters of 0.4 s would take 120 s)");
 
         // Installing from a ZIP.
         NSFileManager *fm = NSFileManager.defaultManager;

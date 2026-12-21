@@ -3,6 +3,7 @@
 #define WQ_ACCESS_TESTING 1
 #import "../WQAccess.m"
 #include <stdlib.h>
+#include <sqlite3.h>
 SecTaskRef SecTaskCreateFromSelf(CFAllocatorRef allocator) { (void)allocator; return NULL; }
 CFTypeRef SecTaskCopyValueForEntitlement(SecTaskRef task, CFStringRef entitlement, CFErrorRef *error)
 { (void)task; (void)entitlement; (void)error; return NULL; }
@@ -15,6 +16,40 @@ static void check(BOOL ok, NSString *name)
 static NSData *bytes(NSString *text) { return [text dataUsingEncoding:NSUTF8StringEncoding]; }
 static void put(NSString *path, NSString *text) { check([bytes(text) writeToFile:path atomically:YES], @"write temp file"); }
 static BOOL has(NSString *path, NSString *text) { return [[NSData dataWithContentsOfFile:path] isEqual:bytes(text)]; }
+// A WAL database with one committed row that stays in the -wal: closing
+// without a checkpoint leaves the row only there, as an app that was killed
+// does. `checkpoint` moves it into the database first (an empty -wal stays).
+static void sqlite_with_wal_row(NSString *path, BOOL checkpoint)
+{
+    sqlite3 *db = NULL;
+    check(sqlite3_open(path.fileSystemRepresentation, &db) == SQLITE_OK, @"open fixture database");
+    sqlite3_db_config(db, SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, 1, NULL);
+    int persist = 1;
+    sqlite3_file_control(db, NULL, SQLITE_FCNTL_PERSIST_WAL, &persist);
+    check(sqlite3_exec(db, "PRAGMA journal_mode=WAL; PRAGMA wal_autocheckpoint=0;"
+                           " CREATE TABLE t(x); INSERT INTO t VALUES (1);", NULL, NULL, NULL) == SQLITE_OK, @"fill fixture database");
+    if (checkpoint) sqlite3_exec(db, "PRAGMA wal_checkpoint(TRUNCATE);", NULL, NULL, NULL);
+    sqlite3_close(db);
+}
+// Rows in t as a fresh reader sees them (database and -wal), -1 on error.
+static int sqlite_rows(NSString *path)
+{
+    sqlite3 *db = NULL;
+    int rows = -1;
+    // No checkpoint on close: counting must not move the -wal's rows into
+    // the database. (Read-only can't open a WAL database without its -shm.)
+    if (sqlite3_open_v2(path.fileSystemRepresentation, &db, SQLITE_OPEN_READWRITE, NULL) == SQLITE_OK) {
+        sqlite3_db_config(db, SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, 1, NULL);
+        int persist = 1;
+        sqlite3_file_control(db, NULL, SQLITE_FCNTL_PERSIST_WAL, &persist);
+        sqlite3_stmt *st = NULL;
+        if (sqlite3_prepare_v2(db, "SELECT count(*) FROM t", -1, &st, NULL) == SQLITE_OK && sqlite3_step(st) == SQLITE_ROW)
+            rows = sqlite3_column_int(st, 0);
+        sqlite3_finalize(st);
+    }
+    sqlite3_close(db);
+    return rows;
+}
 static NSArray<NSString *> *backups(void)
 {
     NSMutableArray *result = [NSMutableArray new];
@@ -392,6 +427,107 @@ int main(void)
             [fm removeItemAtPath:takenWal error:nil];
             [fm removeItemAtPath:setWal error:nil];
 
+            // Copy and Duplicate (review Dec 19): a copy of a database must
+            // hold its committed rows, or not be made at all.
+            NSString *copyDir = [base stringByAppendingPathComponent:@"copy-db"];
+            NSString *copyTo = [base stringByAppendingPathComponent:@"copy-db-target"];
+            check([fm createDirectoryAtPath:copyDir withIntermediateDirectories:NO attributes:nil error:nil] &&
+                  [fm createDirectoryAtPath:copyTo withIntermediateDirectories:NO attributes:nil error:nil], @"create copy folders");
+            NSString *cdb = [copyDir stringByAppendingPathComponent:@"notes.sqlite"];
+            NSString *cwal = [cdb stringByAppendingString:@"-wal"];
+            sqlite_with_wal_row(cdb, NO);
+            check(sqlite_rows(cdb) == 1, @"fixture: the row is visible through the -wal");
+            NSString *copyError = nil;
+            check(wq_copy_batch(@[cdb], nil, copyTo, nil, &copyError) == 1 && [copyError containsString:@"notes.sqlite-wal"] &&
+                  ![fm fileExistsAtPath:[copyTo stringByAppendingPathComponent:@"notes.sqlite"]],
+                  @"a database whose row is only in its -wal is not copied without it");
+            copyError = nil;
+            check(wq_copy_batch(@[cwal, cdb], nil, copyTo, nil, &copyError) == 2 &&
+                  [fm contentsOfDirectoryAtPath:copyTo error:nil].count == 0,
+                  @"... nor when its -wal is selected too (in either order): nothing is copied");
+            NSMutableSet *dupClaimed = [NSMutableSet setWithObject:@"notes.sqlite"];
+            check(wq_copy_batch(@[cdb], nil, copyDir, dupClaimed, &copyError) == 1 &&
+                  ![fm fileExistsAtPath:[copyDir stringByAppendingPathComponent:@"notes 2.sqlite"]],
+                  @"Duplicate refuses it the same way");
+            check(sqlite_rows(cdb) == 1, @"the source keeps its row");
+            // Saved into the database: the copy has the row; its -wal and -shm
+            // follow under the database's new name, past taken names.
+            [fm removeItemAtPath:cdb error:nil]; [fm removeItemAtPath:cwal error:nil];
+            [fm removeItemAtPath:[cdb stringByAppendingString:@"-shm"] error:nil];
+            sqlite_with_wal_row(cdb, YES);
+            put([copyTo stringByAppendingPathComponent:@"notes.sqlite"], @"someone else's database");
+            put([copyTo stringByAppendingPathComponent:@"notes 2.sqlite-wal"], @"someone else's wal");
+            NSString *cshm = [cdb stringByAppendingString:@"-shm"];
+            NSArray *selection = [fm fileExistsAtPath:cshm] ? @[cshm, cwal, cdb] : @[cwal, cdb];
+            copyError = nil;
+            check(wq_copy_batch(selection, nil, copyTo, nil, &copyError) == 0, @"a saved database copies with its companions");
+            NSString *copied = [copyTo stringByAppendingPathComponent:@"notes 3.sqlite"];
+            check([fm fileExistsAtPath:copied] && [fm fileExistsAtPath:[copied stringByAppendingString:@"-wal"]] &&
+                  ![fm fileExistsAtPath:[copyTo stringByAppendingPathComponent:@"notes 2.sqlite"]],
+                  @"... all under one free name, skipping one whose -wal name is taken");
+            check(has([copyTo stringByAppendingPathComponent:@"notes.sqlite"], @"someone else's database") &&
+                  has([copyTo stringByAppendingPathComponent:@"notes 2.sqlite-wal"], @"someone else's wal"),
+                  @"... without touching what was there");
+            check(sqlite_rows(copied) == 1, @"... and the copy, reopened, has the committed row");
+            // A -wal without its database could attach to another one there.
+            copyError = nil;
+            check(wq_copy_batch(@[cwal], nil, copyTo, nil, &copyError) == 1 && [copyError containsString:@"notes.sqlite"],
+                  @"a -wal selected without its database is not copied");
+            NSMutableSet *dupClaimed2 = [NSMutableSet setWithObject:@"notes.sqlite"];
+            check(wq_copy_batch(@[cdb], nil, copyDir, dupClaimed2, &copyError) == 0 &&
+                  sqlite_rows([copyDir stringByAppendingPathComponent:@"notes 2.sqlite"]) == 1,
+                  @"Duplicate of a saved database works");
+            // Restore journal and backup manifest writes (review Dec 19): a
+            // failed sync is a failed write, and leaves no temporary file.
+            NSString *durable = [copyTo stringByAppendingPathComponent:@"journal.plist"];
+            NSString *durableError = nil;
+            check(wq_write_data_durably(bytes(@"one"), durable, &durableError) && has(durable, @"one"), @"a durable write lands");
+            wq_test_fail_durable_sync = 1;
+            check(!wq_write_data_durably(bytes(@"two"), durable, &durableError) && has(durable, @"one"),
+                  @"a failed file sync is reported and keeps the old contents");
+            wq_test_fail_durable_sync = 2;
+            check(!wq_write_data_durably(bytes(@"three"), durable, &durableError),
+                  @"a failed folder sync is reported as a failed write");
+            check([durableError containsString:@(strerror(EIO))], @"the folder sync's own error is reported");
+            // Review of build 142 (D2): which failure it was decides what a
+            // restore may do next.
+            BOOL published = NO;
+            check(!wq_write_data_durably_published(bytes(@"six"), durable, &published, &durableError) && published && has(durable, @"six"),
+                  @"a failed folder sync says the new contents are in place");
+            wq_test_fail_durable_sync = 1;
+            check(!wq_write_data_durably_published(bytes(@"seven"), durable, &published, &durableError) && !published && has(durable, @"six"),
+                  @"a failed file sync says nothing was published");
+            wq_test_fail_durable_sync = 0;
+            check(wq_write_data_durably_published(bytes(@"eight"), durable, &published, &durableError) && published,
+                  @"a durable write is published");
+            // F_FULLFSYNC: a filesystem that can't do it falls back to fsync;
+            // a real error is a failed write, not hidden by the fallback.
+            wq_test_fullfsync_errno = ENOTSUP;
+            check(wq_write_data_durably(bytes(@"four"), durable, &durableError) && has(durable, @"four"),
+                  @"unsupported full sync falls back to fsync");
+            wq_test_fullfsync_errno = EIO;
+            check(!wq_write_data_durably(bytes(@"five"), durable, &durableError) && has(durable, @"four") &&
+                  [durableError containsString:@(strerror(EIO))], @"a full sync I/O error fails the write and is reported");
+            wq_test_fullfsync_errno = 0;
+            NSArray *leftovers = [[fm contentsOfDirectoryAtPath:copyTo error:nil]
+                                  filteredArrayUsingPredicate:[NSPredicate predicateWithFormat:@"SELF ENDSWITH '.tmp'"]];
+            check(leftovers.count == 0, @"... and no temporary file stays behind");
+            [fm removeItemAtPath:durable error:nil];
+            // Import takes back the new files of a set whose -wal failed.
+            NSString *fresh = [copyTo stringByAppendingPathComponent:@"fresh.sqlite"];
+            put(fresh, @"fresh");
+            NSDictionary *freshIdentity = wq_item_identity(fresh);
+            put([copyTo stringByAppendingPathComponent:@"other.txt"], @"other");
+            check(!wq_withdraw_created([copyTo stringByAppendingPathComponent:@"other.txt"], freshIdentity) &&
+                  has([copyTo stringByAppendingPathComponent:@"other.txt"], @"other"),
+                  @"withdrawing leaves a file that isn't the one created");
+            check(wq_withdraw_created(fresh, freshIdentity) && ![fm fileExistsAtPath:fresh], @"... and removes the one that is");
+            NSMutableSet *familyClaimed = [NSMutableSet new];
+            NSString *familyName = wq_free_family_name_in(copyTo, @"notes.sqlite", familyClaimed);
+            check([familyName isEqualToString:@"notes 4.sqlite"] && [familyClaimed containsObject:@"notes 4.sqlite-wal"] &&
+                  [familyClaimed containsObject:@"notes 4.sqlite-journal"],
+                  @"a free database name has its companion names free and claimed too");
+
             check(wq_enumerate([base stringByAppendingPathComponent:@"absent"], 1, nil, nil) == nil, @"missing enumeration base is failure, not empty success");
             wq_test_volume_limit = 0;
             check(wq_enumerate(base, 0, nil, nil) == nil, @"unavailable inode probe is failure, not silent fixed-range success");
@@ -480,7 +616,61 @@ int main(void)
             error = nil;
             check(!wq_replace_file_from(database, upload, &replaceable, &error) && replaceable && error.length &&
                   has(database, @"db"), @"replace refuses a database with pending -wal changes");
+
+            // A regular file the sandbox lets us read without a token: the
+            // first unlink is denied, so delete must ask for the entry's
+            // folder and retry (as rename does). A user-immutable flag gives
+            // the same EPERM the sandbox would; the test grant clears it.
+            NSString *grantDir = [base stringByAppendingPathComponent:@"grant-delete"];
+            check([fm createDirectoryAtPath:grantDir withIntermediateDirectories:NO attributes:nil error:nil], @"create grant delete fixture");
+            NSString *lockedFile = [grantDir stringByAppendingPathComponent:@"locked.plist"];
+            put(lockedFile, @"overlay");
+            check(chflags(lockedFile.fileSystemRepresentation, UF_IMMUTABLE) == 0, @"lock file to simulate a sandbox-denied unlink");
+            NSMutableArray<NSString *> *grantedPaths = [NSMutableArray new];
+            wq_test_grant_hook = ^BOOL(NSString *path) {
+                [grantedPaths addObject:path];
+                if (![path isEqualToString:grantDir]) return NO;
+                chflags(lockedFile.fileSystemRepresentation, 0);   // the grant now lets the unlink through
+                return YES;
+            };
+            error = nil;
+            BOOL deleted = wq_delete(lockedFile, &error);
+            wq_test_grant_hook = nil;
+            check(deleted && ![fm fileExistsAtPath:lockedFile], @"regular delete asks for the folder grant and retries");
+            check(grantedPaths.count == 1 && [grantedPaths.firstObject isEqualToString:grantDir], @"... for the file's own folder");
+
+            NSString *grantTree = [base stringByAppendingPathComponent:@"grant-tree"];
+            check([fm createDirectoryAtPath:grantTree withIntermediateDirectories:NO attributes:nil error:nil], @"create grant tree fixture");
+            NSString *treeFile = [grantTree stringByAppendingPathComponent:@"locked2.plist"];
+            put(treeFile, @"overlay2");
+            check(chflags(treeFile.fileSystemRepresentation, UF_IMMUTABLE) == 0, @"lock tree file to simulate a sandbox-denied unlink");
+            [grantedPaths removeAllObjects];
+            wq_test_grant_hook = ^BOOL(NSString *path) {
+                [grantedPaths addObject:path];
+                if (![path isEqualToString:grantTree]) return NO;
+                chflags(treeFile.fileSystemRepresentation, 0);
+                return YES;
+            };
+            error = nil;
+            deleted = wq_delete_tree(grantTree, nil, nil, NULL, NULL, &error);
+            wq_test_grant_hook = nil;
+            check(deleted && ![fm fileExistsAtPath:grantTree], @"folder delete asks for the file's folder grant and retries");
+            check(grantedPaths.count == 1 && [grantedPaths.firstObject isEqualToString:grantTree], @"... for the deleted tree folder");
+
+            NSString *refusedFile = [grantDir stringByAppendingPathComponent:@"refused.plist"];
+            put(refusedFile, @"overlay3");
+            check(chflags(refusedFile.fileSystemRepresentation, UF_IMMUTABLE) == 0, @"lock refused fixture");
+            [grantedPaths removeAllObjects];
+            wq_test_grant_hook = ^BOOL(NSString *path) { [grantedPaths addObject:path]; return NO; };
+            error = nil;
+            check(!wq_delete(refusedFile, &error) && [fm fileExistsAtPath:refusedFile] && error.length,
+                  @"a refused grant still reports the unlink failure");
+            check(grantedPaths.count == 1 && [grantedPaths.firstObject isEqualToString:grantDir], @"... after asking the folder once");
+            wq_test_grant_hook = nil;
+            chflags(refusedFile.fileSystemRepresentation, 0);
+            [fm removeItemAtPath:refusedFile error:nil];
         } @finally {
+            wq_test_grant_hook = nil;
             wq_test_mutation_hook = nil;
             wq_test_stream_hook = nil;
             wq_test_backup_root = nil;

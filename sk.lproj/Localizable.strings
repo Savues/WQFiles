@@ -25,6 +25,7 @@
 "Backups" = "Zálohy";
 "Log" = "Protokol";
 "Home" = "Domov";
+"Home (Apple’s app)" = "Domácnosť";
 "Loading…" = "Načítava sa…";
 "Open As" = "Otvoriť ako";
 "Plist Editor" = "Editor plist";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · bez identifikátora";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · identita kontajnera nie je dostupná";
 "text" = "text";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Počkajte, prosím…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ sa prepíše na mieste. Aktuálna verzia sa najprv zazálohuje do Záloh.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Hľadať v priečinkoch…";
 "Search" = "Hľadať";
 "Search stopped. Results may be incomplete." = "Vyhľadávanie sa zastavilo. Výsledky môžu byť neúplné.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Dosiahol sa limit vyhľadávania. Skúste menší priečinok alebo konkrétnejší názov.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Dosiahnutý limit hľadania. Zvoľte v ponuke ⋯ vyšší limit hľadania alebo skúste presnejší názov.";
 "Some items could not be searched." = "Niektoré položky sa nepodarilo vyhľadať.";
 "No matching names." = "Nenašli sa zodpovedajúce názvy.";
 "Searching… %lu items checked, %lu found" = "Vyhľadáva sa… skontrolovaných %lu položiek, nájdených %lu";
 "Largest Files" = "Najväčšie súbory";
 "Measuring… %lu items checked" = "Meria sa… skontrolovaných %lu položiek";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Dosiahol sa limit položiek: zmerala sa iba časť priečinka. Skúste menší priečinok.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Dosiahnutý limit položiek: zmeraná bola len časť priečinka. Zvoľte v ponuke ⋯ vyšší limit hľadania alebo skúste menší priečinok.";
+"Search Limit" = "Limit hľadania";
+"No Limit" = "Bez limitu";
+"Large folders can take a long time and a lot of memory." = "Veľké priečinky môžu trvať dlho a zabrať veľa pamäte.";
 "The %lu largest of %lu items checked." = "%lu najväčších z %lu skontrolovaných položiek.";
 "No files." = "Žiadne súbory.";
 "Get Info" = "Získať informácie";
@@ -1188,7 +1191,7 @@
 "Release Notes" = "Poznámky k vydaniu";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Aplikácia počas kopírovania ďalej menila svoje súbory. Zavrite ju potiahnutím v prepínači aplikácií, chvíľu počkajte a skúste to znova.";
 "WQ Files Quit Unexpectedly" = "WQ Files sa neočakávane ukončil";
-"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "WQ Files naposledy zlyhal. Hlásenie o zlyhaní je v denníku. Ak ho priložíte k hláseniu na GitHube, pomôžete odstrániť príčinu.";
+"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "WQ Files naposledy zlyhal. Hlásenie o zlyhaní je v protokole. Ak ho priložíte k hláseniu na GitHube, pomôžete odstrániť príčinu.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Vyberte zálohu skupiny aplikácií zdieľanú z WQ Files: súbor ZIP alebo rozbalený priečinok.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Obsahuje viacero záloh skupín aplikácií (%@). Vyberte jeden z týchto priečinkov.";
 "No App Group backup made by WQ Files was found in it." = "Nenašla sa tu žiadna záloha skupiny aplikácií vytvorená v aplikácii WQ Files.";
@@ -1207,7 +1210,7 @@
 "A restore brings these back." = "Obnovenie vráti tieto súbory.";
 "A restore removes these." = "Obnovenie odstráni tieto súbory.";
 "These files have the same size as in the backup, but could not be read to compare them." = "Súbory majú rovnakú veľkosť ako v zálohe, ale na porovnanie sa ich nepodarilo prečítať.";
-"The first %lu are shown; the Log lists all of them." = "Zobrazuje sa prvých %lu. Úplný zoznam je v denníku.";
+"The first %lu are shown; the Log lists all of them." = "Zobrazuje sa prvých %lu. Úplný zoznam je v protokole.";
 "Compare with Current Data…" = "Porovnať s aktuálnymi dátami…";
 "Comparing %@ with the backup…" = "Porovnáva sa %@ so zálohou…";
 "Comparing %@: %lu of %lu…" = "Porovnáva sa %@: %lu z %lu…";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Zálohovať skupinu aplikácií";
 "Back up ${bundleID}" = "Zálohovať dáta aplikácie: ${bundleID}";
 "Back up the App Group ${groupID}" = "Zálohovať skupinu aplikácií: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje priečinok skupiny aplikácií a vráti priečinok zálohy. Niektoré aplikácie ukladajú väčšinu dát v skupine. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje Documents a Library aplikácie a vráti priečinok zálohy. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje priečinok skupiny aplikácií a vráti priečinok zálohy. Niektoré aplikácie ukladajú väčšinu dát v skupine. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám čítať súbory + Povoliť Skratkám meniť súbory“.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje Documents a Library aplikácie a vráti priečinok zálohy. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám čítať súbory + Povoliť Skratkám meniť súbory“.";
 "Backup" = "Záloha";
 "Clean App Caches" = "Vyčistiť vyrovnávaciu pamäť aplikácie";
 "Clean the caches of ${bundleID}" = "Vyčistiť vyrovnávaciu pamäť aplikácie: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (riadok %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nezmenené: %@ obsahuje zmeny tej istej databázy SQLite, ktoré ešte nie sú v %@. Presunutím alebo premenovaním iba jedného z jej súborov by sa stratili.";
 "This folder changed while it was being read. Reload the page." = "Tento priečinok sa počas čítania zmenil. Načítajte stránku znova.";
-"%@ (%lu unreadable items left out)" = "%@ (vynechané nečitateľné položky: %lu)";
 "Replace Existing Files" = "Nahrádzať existujúce súbory";
 "Replace Existing Files is off. Reload the page." = "„Nahrádzať existujúce súbory“ je vypnuté. Načítajte stránku znova.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Presuňte sem súbory alebo použite „Nahrať súbory“. Súbor s rovnakým názvom sa nahradí; starý zostane v „Zálohy súborov“ v zariadení.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Vylúčiť";
 "Include" = "Zahrnúť";
 "Hide in Apps and the Cache Cleaner" = "Skryť v Aplikáciách a Čistení vyrovnávacej pamäte";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Vylúčené aplikácie sa nezobrazujú v Aplikáciách ani v Čistení vyrovnávacej pamäte, takže sa nikdy nečistia. Klepnutím na aplikáciu alebo potiahnutím po nej ju znova zahrniete.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Vylúčené aplikácie sa nezobrazujú v Aplikáciách ani v Čistení vyrovnávacej pamäte a „Vyčistiť vyrovnávacie pamäte všetkých aplikácií“ v Skratkách ich preskočí. „Vyčistiť vyrovnávaciu pamäť aplikácie“ stále vyčistí aplikáciu, ktorú zadáte. Klepnite na aplikáciu alebo po nej potiahnite, aby ste ju znova zahrnuli.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Žiadne vylúčené aplikácie. Ak chcete aplikáciu vynechať z Aplikácií a Čistenia vyrovnávacej pamäte, podržte na nej prst a zvoľte Vylúčiť.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Automaticky";
 "hotd0g Local Setup" = "Lokálne nastavenie hotd0g";
 "Ready" = "Pripravené";
+"Not checked yet" = "Zatiaľ neoverené";
 "Choose On My iPhone folder" = "Vybrať priečinok z umiestnenia „V mojom iPhone“";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g neodpovedal včas. Služba Skratky Siri môže byť pomalá alebo zaseknutá: reštartujte zariadenie (alebo s jailbreakom ukončite siriactionsd) a skúste to znova; pozrite si Protokol.";
 "Access Route" = "Cesta prístupu";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Ktorý primitiv úniku z karantény sa dostane k súborom. Automatický používa worse_query a s návratom na hotd0g; Preferovať hotd0g skúša najprv hotd0g; iba worse_query ho nikdy nepoužíva. V iOS 16/17/18 worse_query neexistuje, takže hotd0g sa používa vždy (v iOS 18 potrebuje nosič FileProvider; iOS 16/17 žiadny nepotrebujú). Tam, kde worse_query funguje, Preferovať hotd0g naďalej používa worse_query, ak hotd0g nemá nosič, takže nikdy nepožiada o priečinok.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Ktorý primitiv úniku z karantény sa dostane k súborom. Automatický používa worse_query a s návratom na hotd0g; Preferovať hotd0g skúša najprv hotd0g; iba worse_query ho nikdy nepoužíva. V iOS 15/16/17/18 worse_query neexistuje, takže hotd0g sa používa vždy (v iOS 18 potrebuje nosič FileProvider; iOS 15/16/17 žiadny nepotrebujú). Tam, kde worse_query funguje, Preferovať hotd0g naďalej používa worse_query, ak hotd0g nemá nosič, takže nikdy nepožiada o priečinok.";
 "hotd0g Can't Connect" = "hotd0g sa nemôže pripojiť";
 "%@\n\nSee Log for details." = "%@\n\nPodrobnosti nájdete v Log.";
 "Using worse_query" = "Používa sa worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "Testovanie hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Pripájanie k Siri Shortcuts a vypisovanie priečinkov aplikácie…";
 "Set Up hotd0g Without iCloud" = "Nastaviť hotd0g bez iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Vyberte ľubovoľný priečinok v On My iPhone. WQ Files uloží záložku FileProvider pre hotd0g; samotný priečinok sa nečíta, nekopíruje ani nemení. Znova to musíte vykonať len vtedy, ak uložená záložka prestane fungovať.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Vyberte ľubovoľný priečinok v „V mojom iPhone“. WQ Files uloží záložku FileProvider pre hotd0g; samotný priečinok sa nečíta, nekopíruje ani nemení. Znova to musíte vykonať len vtedy, ak uložená záložka prestane fungovať.";
 "Choose Folder" = "Vybrať priečinok";
 "Local Setup Failed" = "Miestne nastavenie zlyhalo";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Vybraná položka neposkytla záložku FileProvider. Vyberte priečinok v On My iPhone alebo u iného poskytovateľa súborov. Podrobnosti nájdete v Log.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Vybraná položka neposkytla záložku FileProvider. Vyberte priečinok v „V mojom iPhone“ alebo u iného poskytovateľa súborov. Podrobnosti nájdete v Log.";
 "hotd0g Still Can't Connect" = "hotd0g sa stále nemôže pripojiť";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Nosič je uložený, ale hotd0g nemohol vypísať priečinok: %@\n\nPodrobnosti nájdete v Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokálne nastavenie hotd0g: v iOS 18 a iOS 27 hotd0g potrebuje záložku FileProvider; iOS 16/17 žiadnu nepotrebujú. Keď je iCloud Drive vypnutý, raz vyberte priečinok v On My iPhone; vybraný priečinok sa nečíta. Tam, kde worse_query už funguje, je to voliteľné — len pre rýchlejší priamy výpis hotd0g. V iOS 18 a v opravenom iOS 27.3 vypisuje WQ Files priečinky aplikácií cez hotd0g namiesto prehľadávania všetkých súborov.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokálne nastavenie hotd0g: v iOS 18 a iOS 27 hotd0g potrebuje záložku FileProvider; iOS 15/16/17 žiadnu nepotrebujú. Keď je iCloud Drive vypnutý, raz vyberte priečinok v „V mojom iPhone“; vybraný priečinok sa nečíta. Tam, kde worse_query už funguje, je to voliteľné — len pre rýchlejší priamy výpis hotd0g. V iOS 18 a v opravenom iOS 27.3 vypisuje WQ Files priečinky aplikácií cez hotd0g namiesto prehľadávania všetkých súborov.";
 "%@. The previous data was put back.%@" = "%@. Predchádzajúce údaje boli obnovené.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ a obnovenie predchádzajúcich údajov tiež zlyhalo (%@). Sú v zálohe %@; pozri Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@ a obnovenie predchádzajúcich údajov tiež zlyhalo (%@). Sú v zálohe %@; pozri Protokol.%@";
 "%@ Some selected backups may still exist." = "%@ Niektoré vybrané zálohy môžu stále existovať.";
 "Cannot inspect the backup manifest (errno %d)" = "Nemožno skontrolovať manifest zálohy (errno %d)";
 "%@ is not a directory" = "%@ nie je priečinok";
@@ -1376,8 +1379,8 @@
 "Flow" = "Tok";
 "Minimal" = "Minimálny";
 "WQ Files requires iOS 15 or later." = "WQ Files vyžaduje iOS 15 alebo novší.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "žiadny nosič FileProvider; vyberte priečinok v On My iPhone v hotd0g Local Setup";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "žiadny nosič FileProvider a bežná cesta cez záložky je v tejto verzii iOS odmietnutá; vyberte priečinok v On My iPhone v hotd0g Local Setup";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "žiadny nosič FileProvider; vyberte priečinok v „V mojom iPhone“ v hotd0g Local Setup";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "žiadny nosič FileProvider a bežná cesta cez záložky je v tejto verzii iOS odmietnutá; vyberte priečinok v „V mojom iPhone“ v hotd0g Local Setup";
 "failed" = "zlyhalo";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Zoznam";
+"Icons" = "Ikony";
+"Thumbnails" = "Náhľady";
+"Back up, restore and clear are available when the scan is done." = "Zálohovanie, obnovenie a vymazanie budú dostupné po dokončení skenovania.";
+"Share Names" = "Zdieľať názvy";
+"Share Paths" = "Zdieľať cesty";
+"%@ (%@ on disk)" = "%@ (%@ na disku)";
+"On Disk" = "Na disku";
+"Suggestions" = "Návrhy";
+"%lu more: keep typing to narrow them down" = "Ďalších %lu: píšte ďalej a zúžte výber";
+"Copy %lu items" = "Kopírovať %lu položiek";
+"Copying %lu items" = "Kopíruje sa %lu položiek";
+"Items not copied: %lu of %lu.\n\n%@" = "Neskopírované: %lu z %lu.\n\n%@";
+"Only files and folders can be copied." = "Kopírovať sa dajú len súbory a priečinky.";
+"This Folder" = "Tento priečinok";
+"Subfolders" = "Podpriečinky";
+"Search this folder and subfolders" = "Hľadať v priečinku a podpriečinkoch";
+"Show in Folder" = "Zobraziť v priečinku";
+"Update to WQ Files %@" = "Aktualizovať na WQ Files %@";
+"Install with TrollStore" = "Inštalovať cez TrollStore";
+"Download in Browser" = "Stiahnuť v prehliadači";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "„Inštalovať cez TrollStore“ vyžaduje zapnutú schému URL v nastaveniach TrollStore; inak iOS otvorí aplikáciu Lupa. „Stiahnuť v prehliadači“ uloží súbor .tipa na otvorenie v TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Neskopírované: %@ obsahuje zmeny tej istej databázy SQLite, ktoré ešte nie sú v %@, takže by v kópii chýbali. Skúste to znova, keď ich aplikácia uloží, zvyčajne po zatvorení.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Neskopírované: %@ patrí k databáze SQLite %@ a kopíruje sa len spolu s ňou.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Našlo sa prerušené obnovenie, ale jeho denník obnovy sa nedá prečítať. Bol odložený nabok, aby nové obnovenia znova fungovali. Údaje spred tohto obnovenia zostávajú v Zálohách.";
+"(The first %@ of %@ are shown.)" = "(Zobrazuje sa prvých %@ z %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Zobrazuje sa len začiatok tejto hodnoty. Ak ju chcete vidieť celú, exportujte výsledok alebo vyberte kratšiu časť pomocou SQL, napríklad substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Zobrazuje sa len začiatok tejto hodnoty. Zobraziť celú? Veľmi dlhý text sa môže chvíľu načítavať.";
+"Show Whole Value" = "Zobraziť celú hodnotu";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Táto hodnota je príliš veľká na zobrazenie tu. Exportujte tabuľku alebo vyberte kratšiu časť pomocou SQL, napríklad substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Hodnotu sa nepodarilo prečítať. Možno sa zmenila; vráťte sa a otvorte riadok znova.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 odkaz alebo špeciálny súbor nie je v ZIP; ZIP ho nemôže obsahovať.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu odkazov alebo špeciálnych súborov nie je v ZIP; ZIP ich nemôže obsahovať.";
+"%@ (%lu items left out)" = "%@ (vynechané položky: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Zoznam vlastností bol príliš veľký na to, aby sa skriptu odovzdal celý; skript videl len jeho časť.";
+"No folder needed" = "Priečinok nie je potrebný";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Priečinok nemožno vybrať";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS odmietol otvoriť výber priečinka: nástroj, ktorým bol WQ Files nainštalovaný, mení spôsob výberu súborov a táto zmena nefunguje pre priečinky. Nainštalujte WQ Files bez tejto možnosti importu súborov alebo v LiveContaineri zapnite Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ bolo odstránené z Čistenia vyrovnávacej pamäte";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Iba na čítanie: XML by zaokrúhlilo dátumy na sekundy. Upravte to v editore plist.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Nevymazané: %@ obsahuje zmeny databázy SQLite %@, ktoré v nej ešte nie sú. Namiesto toho vymažte %@: jej súbory sa mažú a obnovujú spolu.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ bolo vymazané, ale %@ tej istej databázy SQLite sa vymazať nepodarilo: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Neimportované: %@ by sa stal súčasťou databázy SQLite %@, ktorá tu už je. Importujte ho spolu s jeho databázou.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nenahradené: %@ obsahuje zmeny databázy SQLite %@, ktoré v nej ešte nie sú, a tie by sa použili na importovaný súbor. Najprv vymažte %@ (jej súbory sa mažú spolu), potom importujte.";
+"%@ appeared after the scan" = "%@ sa objavilo po skenovaní";
+"%@ changed after the scan" = "%@ sa po skenovaní zmenilo";
+"%@ no longer has the scanned container identity" = "%@ už nemá naskenovanú identitu kontajnera";
+"%@ has unsafe path ancestry" = "%@ má nebezpečnú nadradenú cestu";
+"identity changed" = "identita sa zmenila";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@“ je v %@, ktoré Čistenie vyrovnávacej pamäte už vyprázdňuje pri každej aplikácii.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@“ sa prekrýva s %@, ktoré už je v Čistení vyrovnávacej pamäte pre %@. Najprv ho odstráňte, aby ste mohli pridať túto položku.";
+"Windows" = "Okná";
+"New Window" = "Nové okno";
+"Open in New Window" = "Otvoriť v novom okne";
+"Close Window" = "Zavrieť okno";
+"Close Other Windows" = "Zavrieť ostatné okná";
+"Too Many Windows" = "Príliš veľa okien";
+"You can have up to %lu windows. Close one to open another." = "Môžete mať najviac %lu okien. Jedno zavrite, aby ste mohli otvoriť ďalšie.";
+"Windows with unsaved changes stay open." = "Okná s neuloženými zmenami zostanú otvorené.";
+"Restore Windows" = "Obnoviť okná";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Obnoviť okná: všetky otvorené okná sa vrátia pri ďalšom spustení WQ Files. Keď je vypnuté, vráti sa len okno vpredu, a to len so zapnutým „Znova otvoriť posledný priečinok“.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Neimportované: %@ tu zostal z predchádzajúcej databázy SQLite s názvom %@ a SQLite by ho čítal ako súčasť importovaného súboru. Importujte súbor pod iným názvom.";
+"Edit Order…" = "Upraviť poradie…";

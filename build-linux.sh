@@ -14,7 +14,7 @@ ASSETS=$ROOT/build-assets
 SOURCES="WQCore.m WQAccess.m WQHotdog.m WQScanTask.m WQLocalization.m WQLaunchServices.m
 WQUI.m WQSharing.m WQApps.m WQCache.m WQPlistEditor.m WQHexViewer.m WQSQLiteViewer.m
 WQSQLiteSave.m WQHealth.m WQTrash.m WQArchive.m WQSyntax.m WQMediaStream.m WQWebServer.m
-WQTheme.m WQInspector.m WQShortcuts.m WQCrash.m main.m"
+WQTheme.m WQInspector.m WQShortcuts.m WQCrash.m WQWindows.m main.m"
 
 fail() { echo "build: $*" >&2; exit 1; }
 [[ -d "$SDK" ]] || fail "SDK not found at $SDK"
@@ -44,7 +44,7 @@ clang -target "arm64-apple-ios$MIN" -isysroot "$SDK" -fuse-ld=lld \
     -framework AVFoundation -framework AVFAudio -framework QuartzCore \
     -framework CoreGraphics -framework CoreText -framework CoreImage -framework ImageIO \
     -framework CoreMedia -framework CoreVideo -framework CoreLocation -framework MediaPlayer -framework PhotosUI -framework AVKit \
-    -framework AudioToolbox -framework CoreServices \
+    -framework AudioToolbox -framework CoreServices -weak_framework Symbols \
     -lsqlite3 -lz -o "$APP/WQFiles" || fail "link failed"
 
 python3 - "$ROOT/Info.plist" "$APP/Info.plist" <<'PY'

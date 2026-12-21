@@ -33,6 +33,16 @@ NS_ASSUME_NONNULL_BEGIN
 // exactly (invalid UTF-8, or NUL bytes). Shown, but never edited as text:
 // saving the displayed string back would change bytes nobody touched.
 enum { WQSQLiteTextRaw = 0x100 };
+// The kind recorded for a TEXT value longer than what was decoded for
+// display (kWQSQLiteDetailCap): shown cut, and editable only after it was
+// read whole (Show Whole Value).
+enum { WQSQLiteTextCut = 0x200 };
+
+// Bytes of a TEXT value decoded for a list preview and for row details.
+// Past these, only the start is decoded: a 50 MB value isn't turned into a
+// string to show 200 characters of it.
+static const int kWQSQLitePreviewBytes = 1024;
+static const int kWQSQLiteDetailCap = 256 * 1024;
 
 static inline NSString *wq_sqlite_hex(const uint8_t *bytes, int length, int limit)
 {
@@ -80,9 +90,10 @@ static inline NSString *wq_sqlite_real_text(double value)
     return [NSString stringWithFormat:@"%.17g", value];
 }
 
-// A column value as display text; `full` shows long text and blobs in more
-// detail. *kind gets the SQLite type, or WQSQLiteTextRaw (see above).
-static inline NSString *wq_sqlite_value(sqlite3_stmt *stmt, int column, BOOL full, int *_Nullable kind)
+// A column value as display text. `cap`: TEXT bytes decoded at most (0:
+// all); `full` shows long text and blobs in more detail. *kind gets the
+// SQLite type, or WQSQLiteTextRaw / WQSQLiteTextCut (see above).
+static inline NSString *wq_sqlite_value_capped(sqlite3_stmt *stmt, int column, BOOL full, int cap, int *_Nullable kind)
 {
     int type = sqlite3_column_type(stmt, column);
     if (kind) *kind = type;
@@ -100,8 +111,29 @@ static inline NSString *wq_sqlite_value(sqlite3_stmt *stmt, int column, BOOL ful
         }
         default: {
             const unsigned char *text = sqlite3_column_text(stmt, column);
-            int length = sqlite3_column_bytes(stmt, column);
+            int whole = sqlite3_column_bytes(stmt, column);
+            int length = whole;
+            BOOL cut = cap > 0 && whole > cap;
+            if (cut) {
+                // Back to the start of a UTF-8 character.
+                length = cap;
+                while (length > 0 && text && (text[length] & 0xC0) == 0x80) length--;
+            }
             NSString *s = wq_sqlite_exact_text(text, length);
+            if (cut) {
+                if (!s) {
+                    NSString *decoded = text && length > 0
+                        ? [[NSString alloc] initWithBytes:text length:(NSUInteger)length encoding:NSUTF8StringEncoding] : nil;
+                    s = [decoded stringByReplacingOccurrencesOfString:@"\0" withString:@"␀"];
+                }
+                if (kind) *kind = WQSQLiteTextCut;
+                if (!s) return [WQLocalized(@"<text not UTF-8>") stringByAppendingFormat:@" %@",
+                                text ? wq_sqlite_hex(text, length, full ? 512 : 16) : @""];
+                if (!full) return [[s substringToIndex:MIN(s.length, (NSUInteger)200)] stringByAppendingString:@"…"];
+                return [s stringByAppendingFormat:@"…\n\n%@", WQLocalizedFormat(@"(The first %@ of %@ are shown.)",
+                        [NSByteCountFormatter stringFromByteCount:length countStyle:NSByteCountFormatterCountStyleFile],
+                        [NSByteCountFormatter stringFromByteCount:whole countStyle:NSByteCountFormatterCountStyleFile])];
+            }
             if (!s) {
                 if (kind) *kind = WQSQLiteTextRaw;
                 // Valid UTF-8 with NUL bytes: show them as ␀.
@@ -115,6 +147,12 @@ static inline NSString *wq_sqlite_value(sqlite3_stmt *stmt, int column, BOOL ful
             return s;
         }
     }
+}
+
+// Lists show a preview; row details show up to kWQSQLiteDetailCap.
+static inline NSString *wq_sqlite_value(sqlite3_stmt *stmt, int column, BOOL full, int *_Nullable kind)
+{
+    return wq_sqlite_value_capped(stmt, column, full, full ? kWQSQLiteDetailCap : kWQSQLitePreviewBytes, kind);
 }
 
 #pragma mark - CSV
@@ -150,7 +188,12 @@ static inline void wq_sqlite_csv_double(char *buffer, double value)
 
 // One value: NULL is an empty field, numbers exact, TEXT its stored bytes
 // (as SQLite returns them in UTF-8), BLOB "base64:" plus its bytes.
-static inline void wq_sqlite_csv_value(NSMutableData *line, sqlite3_stmt *stmt, int column)
+static inline BOOL wq_sqlite_csv_flush(int fd, NSMutableData *buffer);
+
+// `fd` >= 0: a blob is written out as it is encoded, so its Base64 text (a
+// third larger than the blob) is never in memory whole; *writeFailed says
+// when that write failed.
+static inline void wq_sqlite_csv_value(NSMutableData *line, sqlite3_stmt *stmt, int column, int fd, BOOL *_Nullable writeFailed)
 {
     switch (sqlite3_column_type(stmt, column)) {
         case SQLITE_NULL: return;
@@ -167,11 +210,24 @@ static inline void wq_sqlite_csv_value(NSMutableData *line, sqlite3_stmt *stmt, 
             return;
         }
         case SQLITE_BLOB: {
-            const void *bytes = sqlite3_column_blob(stmt, column);
+            const uint8_t *bytes = sqlite3_column_blob(stmt, column);
             int length = sqlite3_column_bytes(stmt, column);
-            NSData *data = bytes && length > 0 ? [NSData dataWithBytes:bytes length:(NSUInteger)length] : [NSData data];
-            NSData *encoded = [[@"base64:" stringByAppendingString:[data base64EncodedStringWithOptions:0]] dataUsingEncoding:NSUTF8StringEncoding];
-            [line appendData:encoded];
+            [line appendBytes:"base64:" length:7];
+            // In pieces of 48 KB (a multiple of 3, so they join into one
+            // Base64 text), straight from SQLite's buffer: no copy of the
+            // blob and no text form of all of it (review de650ed).
+            const NSUInteger piece = 3 * 16384;
+            for (NSUInteger offset = 0; bytes && offset < (NSUInteger)MAX(length, 0); offset += piece) {
+                @autoreleasepool {
+                    NSUInteger size = MIN(piece, (NSUInteger)length - offset);
+                    NSData *chunk = [NSData dataWithBytesNoCopy:(void *)(bytes + offset) length:size freeWhenDone:NO];
+                    [line appendData:[chunk base64EncodedDataWithOptions:0]];
+                }
+                if (fd >= 0 && line.length >= (1 << 16) && !wq_sqlite_csv_flush(fd, line)) {
+                    if (writeFailed) *writeFailed = YES;
+                    return;
+                }
+            }
             return;
         }
         default: {
@@ -199,6 +255,13 @@ static inline BOOL wq_sqlite_csv_flush(int fd, NSMutableData *buffer)
     }
     buffer.length = 0;
     return YES;
+}
+
+// SQLite calls this while a statement runs: non-zero interrupts it.
+static int wq_sqlite_csv_progress(void *context)
+{
+    BOOL (^cancelled)(void) = (__bridge BOOL (^)(void))context;
+    return cancelled() ? 1 : 0;
 }
 
 // Writes the result of the read-only statement `sql` as CSV to `path`, which
@@ -231,13 +294,26 @@ static inline BOOL wq_sqlite_export_csv(sqlite3 *db, NSString *sql, NSString *pa
             wq_sqlite_csv_append(buffer, name, strlen(name));
         }
         [buffer appendBytes:"\r\n" length:2];
-        int rc;
+        // A cancel also ends one long step (a sort, a join), not only
+        // between rows (review de650ed).
+        if (cancelled) sqlite3_progress_handler(db, 1000, wq_sqlite_csv_progress, (__bridge void *)cancelled);
+        int rc = SQLITE_DONE;
         while (!failure && (rc = sqlite3_step(stmt)) == SQLITE_ROW) {
             @autoreleasepool {
-                for (int i = 0; i < count; i++) {
+                for (int i = 0; i < count && !failure; i++) {
                     if (i) [buffer appendBytes:"," length:1];
-                    wq_sqlite_csv_value(buffer, stmt, i);
+                    BOOL writeFailed = NO;
+                    wq_sqlite_csv_value(buffer, stmt, i, fd, &writeFailed);
+                    if (writeFailed) { failure = [WQLocalized(@"write failed") stringByAppendingFormat:@" (%s)", strerror(errno)]; break; }
+                    // Wide rows are written and checked cell by cell.
+                    if (buffer.length >= (1 << 16) && i + 1 < count) {
+                        if (!wq_sqlite_csv_flush(fd, buffer))
+                            failure = [WQLocalized(@"write failed") stringByAppendingFormat:@" (%s)", strerror(errno)];
+                        else if (cancelled && cancelled())
+                            failure = WQLocalized(@"Cancelled");
+                    }
                 }
+                if (failure) break;
                 [buffer appendBytes:"\r\n" length:2];
                 if (buffer.length >= (1 << 16) && !wq_sqlite_csv_flush(fd, buffer))
                     failure = [WQLocalized(@"write failed") stringByAppendingFormat:@" (%s)", strerror(errno)];
@@ -245,7 +321,9 @@ static inline BOOL wq_sqlite_export_csv(sqlite3 *db, NSString *sql, NSString *pa
                     failure = WQLocalized(@"Cancelled");
             }
         }
-        if (!failure && rc != SQLITE_DONE) failure = WQSQLiteString(sqlite3_errmsg(db));
+        if (cancelled) sqlite3_progress_handler(db, 0, NULL, NULL);
+        if (!failure && rc != SQLITE_DONE)
+            failure = cancelled && cancelled() ? WQLocalized(@"Cancelled") : WQSQLiteString(sqlite3_errmsg(db));
         if (!failure && !wq_sqlite_csv_flush(fd, buffer))
             failure = [WQLocalized(@"write failed") stringByAppendingFormat:@" (%s)", strerror(errno)];
     }

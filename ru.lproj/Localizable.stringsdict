@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ selected in %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Выбрано %@ в %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu элементах</string>
+			<key>many</key>
+			<string>%lu элементах</string>
+			<key>one</key>
+			<string>%lu элементе</string>
+			<key>other</key>
+			<string>%lu элементах</string>
+		</dict>
+	</dict>
+	<key>%ld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>few</key>
+			<string>%ld элемента</string>
+			<key>many</key>
+			<string>%ld элементов</string>
+			<key>one</key>
+			<string>%ld элемент</string>
+			<key>other</key>
+			<string>%ld элемента</string>
+		</dict>
+	</dict>
+	<key>%lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu элемента</string>
+			<key>many</key>
+			<string>%lu элементов</string>
+			<key>one</key>
+			<string>%lu элемент</string>
+			<key>other</key>
+			<string>%lu элемента</string>
+		</dict>
+	</dict>
+	<key>%lu items · read-only</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · только чтение</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu объекта</string>
+			<key>many</key>
+			<string>%lu объектов</string>
+			<key>one</key>
+			<string>%lu объект</string>
+			<key>other</key>
+			<string>%lu объекта</string>
+		</dict>
+	</dict>
+	<key>%lu keys</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu ключа</string>
+			<key>many</key>
+			<string>%lu ключей</string>
+			<key>one</key>
+			<string>%lu ключ</string>
+			<key>other</key>
+			<string>%lu ключа</string>
+		</dict>
+	</dict>
+	<key>Delete %lu items?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Удалить %#@n@?</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu элемента</string>
+			<key>many</key>
+			<string>%lu элементов</string>
+			<key>one</key>
+			<string>%lu элемент</string>
+			<key>other</key>
+			<string>%lu элемента</string>
+		</dict>
+	</dict>
+	<key>Move %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Переместить %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>few</key>
+			<string>%lu элемента</string>
+			<key>many</key>
+			<string>%lu элементов</string>
+			<key>one</key>
+			<string>%lu элемент</string>
+			<key>other</key>
+			<string>%lu элемента</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -50,6 +50,31 @@ static char kWQMediaStreamKey;
     return type.identifier;
 }
 
+// The asset reading through `stream`, which it keeps alive (the resource
+// loader holds its delegate weakly).
++ (AVURLAsset *)assetForName:(NSString *)name stream:(WQMediaStream *)stream
+{
+    // The extension stays on the URL: AVFoundation also looks at it.
+    NSString *escaped = [name.lastPathComponent stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLPathAllowedCharacterSet];
+    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"%@://media/%@", kWQMediaScheme, escaped ?: @"media"]];
+    if (!url) return nil;
+    AVURLAsset *asset = [AVURLAsset URLAssetWithURL:url options:nil];
+    [asset.resourceLoader setDelegate:stream queue:dispatch_queue_create("wq.media.loader", DISPATCH_QUEUE_SERIAL)];
+    objc_setAssociatedObject(asset, &kWQMediaStreamKey, stream, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    return asset;
+}
+
++ (AVURLAsset *)assetForName:(NSString *)name size:(unsigned long long)size read:(WQMediaReadRange)read
+{
+    NSString *contentType = [self contentTypeForFileName:name];
+    if (!contentType || size == 0) return nil;
+    WQMediaStream *stream = [WQMediaStream new];
+    stream.contentType = contentType;
+    stream.size = size;
+    stream.read = read;
+    return [self assetForName:name stream:stream];
+}
+
 + (AVPlayerItem *)playerItemForName:(NSString *)name size:(unsigned long long)size
                                read:(WQMediaReadRange)read onFailure:(void (^)(NSString *))onFailure
 {
@@ -60,12 +85,8 @@ static char kWQMediaStreamKey;
     stream.size = size;
     stream.read = read;
     stream.onFailure = onFailure;
-    // The extension stays on the URL: AVFoundation also looks at it.
-    NSString *escaped = [name.lastPathComponent stringByAddingPercentEncodingWithAllowedCharacters:NSCharacterSet.URLPathAllowedCharacterSet];
-    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"%@://media/%@", kWQMediaScheme, escaped ?: @"media"]];
-    if (!url) return nil;
-    AVURLAsset *asset = [AVURLAsset URLAssetWithURL:url options:nil];
-    [asset.resourceLoader setDelegate:stream queue:dispatch_queue_create("wq.media.loader", DISPATCH_QUEUE_SERIAL)];
+    AVURLAsset *asset = [self assetForName:name stream:stream];
+    if (!asset) return nil;
     AVPlayerItem *item = [AVPlayerItem playerItemWithAsset:asset];
     stream.item = item;
     // The resource loader holds its delegate weakly: the item keeps it.

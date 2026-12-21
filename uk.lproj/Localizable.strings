@@ -25,6 +25,7 @@
 "Backups" = "Резервні копії";
 "Log" = "Журнал";
 "Home" = "Домашня";
+"Home (Apple’s app)" = "Дім";
 "Loading…" = "Завантаження…";
 "Open As" = "Відкрити як";
 "Plist Editor" = "Редактор Plist";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · немає ідентифікатора";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · ідентифікатор контейнера недоступний";
 "text" = "текст";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Зачекайте…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ буде перезаписано на місці. Спочатку поточну версію буде скопійовано до резервних копій.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Шукати в папках…";
 "Search" = "Пошук";
 "Search stopped. Results may be incomplete." = "Пошук зупинено. Результати можуть бути неповними.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Досягнуто обмеження пошуку. Спробуйте меншу папку або точнішу назву.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Досягнуто ліміту пошуку. Виберіть більший ліміт пошуку в меню ⋯ або спробуйте точнішу назву.";
 "Some items could not be searched." = "Не вдалося виконати пошук деяких елементів.";
 "No matching names." = "Відповідних назв не знайдено.";
 "Searching… %lu items checked, %lu found" = "Пошук… перевірено %lu елементів, знайдено %lu";
 "Largest Files" = "Найбільші файли";
 "Measuring… %lu items checked" = "Вимірювання… перевірено %lu елементів";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Досягнуто обмеження кількості елементів: виміряно лише частину папки. Спробуйте меншу папку.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Досягнуто ліміту об’єктів: виміряно лише частину папки. Виберіть більший ліміт пошуку в меню ⋯ або спробуйте меншу папку.";
+"Search Limit" = "Ліміт пошуку";
+"No Limit" = "Без ліміту";
+"Large folders can take a long time and a lot of memory." = "Великі папки можуть оброблятися довго й займати багато пам’яті.";
 "The %lu largest of %lu items checked." = "%lu найбільших із %lu перевірених елементів.";
 "No files." = "Немає файлів.";
 "Get Info" = "Отримати інформацію";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Створити резервну копію групи програм";
 "Back up ${bundleID}" = "Створити резервну копію даних програми: ${bundleID}";
 "Back up the App Group ${groupID}" = "Створити резервну копію групи програм: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Створює копію папки групи програм і повертає папку резервної копії. Деякі програми зберігають більшість даних у групі. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Створює копію Documents і Library програми й повертає папку резервної копії. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Створює копію папки групи програм і повертає папку резервної копії. Деякі програми зберігають більшість даних у групі. Потрібно ввімкнути «Дозволити Shortcuts читати файли + Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Створює копію Documents і Library програми й повертає папку резервної копії. Потрібно ввімкнути «Дозволити Shortcuts читати файли + Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
 "Backup" = "Резервна копія";
 "Clean App Caches" = "Очистити кеш програми";
 "Clean the caches of ${bundleID}" = "Очистити кеш програми: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (рядок %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Не змінено: у %@ є зміни тієї самої бази даних SQLite, яких ще немає в %@. Якщо перемістити або перейменувати лише один із її файлів, їх буде втрачено.";
 "This folder changed while it was being read. Reload the page." = "Ця папка змінилася під час читання. Перезавантажте сторінку.";
-"%@ (%lu unreadable items left out)" = "%@ (пропущено нечитабельних елементів: %lu)";
 "Replace Existing Files" = "Замінювати наявні файли";
 "Replace Existing Files is off. Reload the page." = "«Замінювати наявні файли» вимкнено. Перезавантажте сторінку.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Перетягніть файли сюди або скористайтеся «Завантажити файли». Файл із тим самим іменем замінюється; старий зберігається в «Резервні копії файлів» на пристрої.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Виключити";
 "Include" = "Включити";
 "Hide in Apps and the Cache Cleaner" = "Сховати в Програмах і Очищувачі кешу";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Виключені програми не показуються в Програмах і в Очищувачі кешу, тому ніколи не очищуються. Торкніться програми або проведіть по ній, щоб знову її включити.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Виключені програми не показуються в «Програмах» і «Очищенні кешу», а «Очистити кеші всіх програм» у «Швидких командах» їх пропускає. «Очистити кеш програми» і далі очищає програму, яку ви вкажете. Торкніться програми або проведіть по ній, щоб знову її включити.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Немає виключених програм. Щоб прибрати програму з Програм і Очищувача кешу, торкніться її там і утримуйте, а потім виберіть «Виключити».";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Автоматично";
 "hotd0g Local Setup" = "Локальне налаштування hotd0g";
 "Ready" = "Готово";
+"Not checked yet" = "Ще не перевірено";
 "Choose On My iPhone folder" = "Вибрати папку «На iPhone»";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g не відповів вчасно. Служба швидких команд Siri може працювати повільно або зависнути: перезавантажте пристрій (або, з джейлбрейком, завершіть siriactionsd) і спробуйте ще раз; перегляньте журнал.";
 "Access Route" = "Спосіб доступу";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Який примітив обходу пісочниці дає доступ до файлів. Автоматично використовує worse_query з відкатом на hotd0g; Надавати перевагу hotd0g спершу пробує hotd0g; Лише worse_query ніколи його не використовує. В iOS 16/17/18 worse_query відсутній, тому завжди використовується hotd0g (в iOS 18 йому потрібен носій FileProvider; iOS 16/17 обходяться без нього). Там, де worse_query працює, Надавати перевагу hotd0g продовжує використовувати worse_query, якщо в hotd0g немає носія, тому папка ніколи не запитується.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Який примітив обходу пісочниці дає доступ до файлів. Автоматично використовує worse_query з відкатом на hotd0g; Надавати перевагу hotd0g спершу пробує hotd0g; Лише worse_query ніколи його не використовує. В iOS 15/16/17/18 worse_query відсутній, тому завжди використовується hotd0g (в iOS 18 йому потрібен носій FileProvider; iOS 15/16/17 обходяться без нього). Там, де worse_query працює, Надавати перевагу hotd0g продовжує використовувати worse_query, якщо в hotd0g немає носія, тому папка ніколи не запитується.";
 "hotd0g Can't Connect" = "hotd0g не може підключитися";
 "%@\n\nSee Log for details." = "%@\n\nДокладніше див. у Log.";
 "Using worse_query" = "Використовується worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "Перевірка hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Підключення до Siri Shortcuts і перелік папок програм…";
 "Set Up hotd0g Without iCloud" = "Налаштування hotd0g без iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Виберіть будь-яку папку в розділі On My iPhone. WQ Files зберігає закладку FileProvider для hotd0g; сама папка не читається, не копіюється й не змінюється. Повторити це потрібно, лише якщо збережена закладка перестане працювати.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Виберіть будь-яку папку в розділі «На iPhone». WQ Files зберігає закладку FileProvider для hotd0g; сама папка не читається, не копіюється й не змінюється. Повторити це потрібно, лише якщо збережена закладка перестане працювати.";
 "Choose Folder" = "Вибрати папку";
 "Local Setup Failed" = "Не вдалося виконати локальне налаштування";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Вибраний елемент не надав закладку FileProvider. Виберіть папку в розділі On My iPhone або в іншого постачальника файлів. Докладніше див. у Log.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Вибраний елемент не надав закладку FileProvider. Виберіть папку в розділі «На iPhone» або в іншого постачальника файлів. Докладніше див. у Log.";
 "hotd0g Still Can't Connect" = "hotd0g досі не може підключитися";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Носій збережено, але hotd0g не вдалося перелічити папку: %@\n\nДокладніше див. у Log.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локальне налаштування hotd0g: в iOS 18 та iOS 27 hotd0g потрібна закладка FileProvider; iOS 16/17 обходяться без неї. Якщо iCloud Drive вимкнено, один раз виберіть папку в розділі On My iPhone; вибрана папка не читається. Там, де worse_query уже працює, це необов'язково — лише для швидшого прямого переліку hotd0g. В iOS 18 і виправленій iOS 27.3 WQ Files перелічує папки програм через hotd0g замість сканування всіх файлів.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Локальне налаштування hotd0g: в iOS 18 та iOS 27 hotd0g потрібна закладка FileProvider; iOS 15/16/17 обходяться без неї. Якщо iCloud Drive вимкнено, один раз виберіть папку в розділі «На iPhone»; вибрана папка не читається. Там, де worse_query уже працює, це необов'язково — лише для швидшого прямого переліку hotd0g. В iOS 18 і виправленій iOS 27.3 WQ Files перелічує папки програм через hotd0g замість сканування всіх файлів.";
 "%@. The previous data was put back.%@" = "%@. Попередні дані відновлено.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, і відновити попередні дані також не вдалося (%@). Вони в резервній копії %@; див. Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, і відновити попередні дані також не вдалося (%@). Вони в резервній копії %@; див. Журнал.%@";
 "%@ Some selected backups may still exist." = "%@ Деякі вибрані резервні копії можуть ще існувати.";
 "Cannot inspect the backup manifest (errno %d)" = "Не вдається перевірити маніфест резервної копії (errno %d)";
 "%@ is not a directory" = "%@ не є папкою";
@@ -1376,8 +1379,8 @@
 "Flow" = "Потік";
 "Minimal" = "Мінімальний";
 "WQ Files requires iOS 15 or later." = "Для WQ Files потрібна iOS 15 або новіша.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "немає носія FileProvider; виберіть папку в розділі On My iPhone у локальному налаштуванні hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "немає носія FileProvider, і простий шлях через закладку відхиляється в цій версії iOS; виберіть папку в розділі On My iPhone у локальному налаштуванні hotd0g";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "немає носія FileProvider; виберіть папку в розділі «На iPhone» у локальному налаштуванні hotd0g";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "немає носія FileProvider, і простий шлях через закладку відхиляється в цій версії iOS; виберіть папку в розділі «На iPhone» у локальному налаштуванні hotd0g";
 "failed" = "не вдалося";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Список";
+"Icons" = "Значки";
+"Thumbnails" = "Мініатюри";
+"Back up, restore and clear are available when the scan is done." = "Резервне копіювання, відновлення й очищення будуть доступні після завершення сканування.";
+"Share Names" = "Поділитися назвами";
+"Share Paths" = "Поділитися шляхами";
+"%@ (%@ on disk)" = "%@ (%@ на диску)";
+"On Disk" = "На диску";
+"Suggestions" = "Пропозиції";
+"%lu more: keep typing to narrow them down" = "Ще %lu: продовжуйте вводити, щоб звузити список";
+"Copy %lu items" = "Копіювати об’єкти: %lu";
+"Copying %lu items" = "Копіювання об’єктів: %lu";
+"Items not copied: %lu of %lu.\n\n%@" = "Не скопійовано: %lu з %lu.\n\n%@";
+"Only files and folders can be copied." = "Копіювати можна лише файли й папки.";
+"This Folder" = "Ця папка";
+"Subfolders" = "Вкладені папки";
+"Search this folder and subfolders" = "Шукати в папці та вкладених папках";
+"Show in Folder" = "Показати в папці";
+"Update to WQ Files %@" = "Оновити до WQ Files %@";
+"Install with TrollStore" = "Установити через TrollStore";
+"Download in Browser" = "Завантажити в браузері";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Для «Установити через TrollStore» у налаштуваннях TrollStore має бути ввімкнена URL-схема; інакше iOS відкриє програму «Лупа». «Завантажити в браузері» зберігає файл .tipa, щоб відкрити його в TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Не скопійовано: %@ містить зміни тієї самої бази SQLite, яких ще немає в %@, тож у копії їх не було б. Спробуйте ще раз, коли програма їх збереже — зазвичай після закриття.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Не скопійовано: %@ належить до бази SQLite %@ і копіюється лише разом з нею.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Знайдено перерване відновлення, але його журнал відновлення не читається. Його відкладено, щоб нові відновлення знову працювали. Дані, що були до цього відновлення, збережено в «Резервних копіях».";
+"(The first %@ of %@ are shown.)" = "(Показано перші %@ з %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Показано лише початок цього значення. Щоб побачити його повністю, експортуйте результат або виберіть коротшу частину за допомогою SQL, наприклад substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Показано лише початок цього значення. Показати повністю? Дуже довгий текст може з’явитися не одразу.";
+"Show Whole Value" = "Показати значення повністю";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Це значення завелике, щоб показати його тут. Експортуйте таблицю або виберіть коротшу частину за допомогою SQL, наприклад substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Не вдалося прочитати значення. Можливо, воно змінилося; поверніться і знову відкрийте рядок.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 посилання або спеціальний файл не потрапили до ZIP: ZIP не може їх зберігати.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "Посилань або спеціальних файлів не потрапило до ZIP: %lu. ZIP не може їх зберігати.";
+"%@ (%lu items left out)" = "%@ (пропущено елементів: %lu)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Список властивостей був завеликий, щоб передати його скрипту повністю; скрипт отримав лише частину.";
+"No folder needed" = "Папка не потрібна";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Не вдається вибрати папку";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS відмовилася відкрити вибір папки: інструмент, яким встановлено WQ Files, змінює спосіб вибору файлів, і ця зміна не працює для папок. Встановіть WQ Files без цієї опції імпорту файлів або в LiveContainer увімкніть Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ вилучено з Очищувача кешу";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Лише читання: XML округлить дати до секунди. Редагуйте в редакторі plist.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Не видалено: %@ містить зміни бази даних SQLite %@, яких у ній ще немає. Натомість видаліть %@: її файли видаляються й відновлюються разом.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ видалено, але %@ тієї ж бази даних SQLite видалити не вдалося: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Не імпортовано: %@ став би частиною бази даних SQLite %@, яка вже тут. Імпортуйте його разом із його базою даних.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Не замінено: %@ містить зміни бази даних SQLite %@, яких у ній ще немає, і вони застосувалися б до імпортованого файлу. Спершу видаліть %@ (її файли видаляються разом), потім імпортуйте.";
+"%@ appeared after the scan" = "%@ з’явилося після сканування";
+"%@ changed after the scan" = "%@ змінилося після сканування";
+"%@ no longer has the scanned container identity" = "%@ більше не відповідає сканованому контейнеру";
+"%@ has unsafe path ancestry" = "%@ має небезпечний батьківський шлях";
+"identity changed" = "ідентичність змінилася";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "«%@» лежить у %@, який Очищувач кешу вже спорожнює для кожної програми.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "«%@» перетинається з %@, який уже є в Очищувачі кешу для %@. Спершу вилучіть його, щоб додати це.";
+"Windows" = "Вікна";
+"New Window" = "Нове вікно";
+"Open in New Window" = "Відкрити в новому вікні";
+"Close Window" = "Закрити вікно";
+"Close Other Windows" = "Закрити інші вікна";
+"Too Many Windows" = "Забагато вікон";
+"You can have up to %lu windows. Close one to open another." = "Можна відкрити до %lu вікон. Закрийте одне, щоб відкрити інше.";
+"Windows with unsaved changes stay open." = "Вікна з незбереженими змінами залишаються відкритими.";
+"Restore Windows" = "Відновлювати вікна";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Відновлювати вікна: усі відкриті вікна повертаються під час наступного запуску WQ Files. Якщо вимкнено, повертається лише переднє вікно, і лише з увімкненим «Повторно відкрити останню папку».";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Не імпортовано: %@ залишився тут від попередньої бази SQLite з назвою %@, і SQLite прочитав би його як частину імпортованого файлу. Імпортуйте файл під іншою назвою.";
+"Edit Order…" = "Змінити порядок…";

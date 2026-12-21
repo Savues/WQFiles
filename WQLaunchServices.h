@@ -24,6 +24,9 @@ void wq_load_display_names(void);
 // After a user's refresh: search for a database that wasn't found before
 // right away instead of waiting a day.
 void wq_display_names_reset_miss(void);
+// YES when the system gave a name for bundleID (the database, or
+// LaunchServices itself), not only WQ Files' built-in names for Apple apps.
+BOOL wq_display_name_from_system(NSString *bundleID);
 // Every app and extension data container the LaunchServices database lists,
 // read from storeHint (remembered when it parses) or the remembered location.
 // Never scans. Nil when there's no usable database.

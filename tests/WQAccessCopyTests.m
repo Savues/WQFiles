@@ -64,6 +64,15 @@ int main(void)
             check(!wq_copy_contents(srcDir, dstDir, &error) && has(dst, @"old destination"), @"failed child copy keeps previous destination");
             wq_test_tree_hook = nil;
             check(rename(savedSource.fileSystemRepresentation, src.fileSystemRepresentation) == 0, @"restore fixture source");
+            // A staging folder that can't be opened is removed, not left behind.
+            wq_test_tree_hook = ^(NSString *stage, NSString *path) {
+                if ([stage isEqual:@"copyStageMade"]) check(chmod(path.fileSystemRepresentation, 0) == 0, @"make the staging folder unopenable");
+            };
+            check(!wq_copy_contents(srcDir, dstDir, &error) && has(dst, @"old destination"), @"unopenable staging folder: copy fails, destination kept");
+            wq_test_tree_hook = nil;
+            BOOL stageLeft = NO;
+            for (NSString *name in [fm contentsOfDirectoryAtPath:dstDir error:nil]) stageLeft |= [name hasPrefix:@".wq-copy-stage-"];
+            check(!stageLeft && [error length] > 0, @"unopenable staging folder is removed and the open's error reported");
             wq_test_tree_hook = ^(NSString *stage, NSString *path) {
                 if ([stage isEqual:@"copyStaged"]) check(has(path, @"old destination"), @"old destination survives until completed staging");
             };

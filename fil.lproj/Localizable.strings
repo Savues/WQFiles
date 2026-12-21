@@ -25,6 +25,7 @@
 "Backups" = "Mga Backup";
 "Log" = "Talaan";
 "Home" = "Tahanan";
+"Home (Apple’s app)" = "Home";
 "Loading…" = "Naglo-load…";
 "Open As" = "Buksan Bilang";
 "Plist Editor" = "Editor ng Plist";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · walang identifier";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · hindi available ang identity ng container";
 "text" = "teksto";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Mangyaring maghintay…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "Mapapatungan ang %@ sa kasalukuyang lokasyon. Iba-backup muna sa Mga Backup ang kasalukuyang bersyon.";
 "%@, %@" = "%@, %@";
@@ -848,7 +848,7 @@
 "They can't be found on this device (see Log for the reason)." = "Hindi sila mahanap sa device na ito (tingnan ang Log para sa dahilan).";
 "Try Again" = "Subukang Muli";
 "WQ Files can't work properly here" = "Hindi gagana nang maayos dito ang WQ Files";
-"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "Huminto rito ang WQ Files sa halip na magpakita ng walang laman o maling mga listahan. Maaaring harangan ng bagong bersyon ng iOS ang sandbox access nito; ipadala ang Log kasama ang modelo ng device at bersyon ng iOS.";
+"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "Huminto rito ang WQ Files sa halip na magpakita ng walang laman o maling mga listahan. Maaaring harangan ng bagong bersyon ng iOS ang sandbox access nito; ipadala ang Talaan kasama ang modelo ng device at bersyon ng iOS.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "Hindi pa nasusubukan ang iOS %@ sa bersyong ito ng WQ Files.";
 "iOS version" = "Bersyon ng iOS";
 "Reset Access Cache" = "I-reset ang Access Cache";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Maghanap sa Loob ng mga Folder…";
 "Search" = "Maghanap";
 "Search stopped. Results may be incomplete." = "Huminto ang paghahanap. Maaaring hindi kumpleto ang mga resulta.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Naabot ang limitasyon ng paghahanap. Subukan ang mas maliit na folder o mas tiyak na pangalan.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Naabot ang limitasyon sa paghahanap. Pumili ng mas mataas na limitasyon sa menu na ⋯, o subukan ang mas tiyak na pangalan.";
 "Some items could not be searched." = "Hindi mahahanap ang ilang item.";
 "No matching names." = "Walang katugmang pangalan.";
 "Searching… %lu items checked, %lu found" = "Naghahanap… %lu item ang nasuri, %lu ang nahanap";
 "Largest Files" = "Pinakamalalaking File";
 "Measuring… %lu items checked" = "Sinusukat… %lu item ang nasuri";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Naabot ang limitasyon ng item: bahagi lang ng folder ang nasukat. Subukan ang mas maliit na folder.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Naabot ang limitasyon ng item: bahagi lang ng folder ang nasukat. Pumili ng mas mataas na limitasyon sa menu na ⋯, o subukan ang mas maliit na folder.";
+"Search Limit" = "Limitasyon sa Paghahanap";
+"No Limit" = "Walang Limitasyon";
+"Large folders can take a long time and a lot of memory." = "Maaaring matagal at gumamit ng maraming memory ang malalaking folder.";
 "The %lu largest of %lu items checked." = "Ang %lu pinakamalaki sa %lu nasuring item.";
 "No files." = "Walang mga file.";
 "Get Info" = "Kumuha ng Impormasyon";
@@ -962,7 +965,7 @@
 "Troubleshooting" = "Pag-troubleshoot";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "I-reset ang Access Cache: gamitin ito kapag nananatiling walang laman ang mga folder o sinasabi ng startup check na nabigo ang sandbox access. Inaayos nito ang sariling cache folder ng WQ Files sa App Group nito; walang tinatanggal.";
 "Access Cache Reset" = "Na-reset ang Access Cache";
-"The access cache was repaired. If folders still stay empty, send the Log." = "Naayos na ang access cache. Kung nananatiling walang laman ang mga folder, ipadala ang Log.";
+"The access cache was repaired. If folders still stay empty, send the Log." = "Naayos na ang access cache. Kung nananatiling walang laman ang mga folder, ipadala ang Talaan.";
 "Plain Background" = "Payak na Background";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Payak na Background: simpleng itim (o puti) na background sa halip na may kulay.";
 "No access" = "Walang access";
@@ -1067,7 +1070,7 @@
 "Empty Folder" = "Walang Lamang na Folder";
 "There are no files or folders in here." = "Walang mga file o folder dito.";
 "Empty" = "Walang laman";
-"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Walang mabuksan sa %lu sinuring folder ng app kahit naayos na ang access cache. Maaaring makaistorbo ang ibang app na gumagamit ng App Group ng WQ Files (halimbawa, sa LiveContainer): isara ito, pagkatapos ay i-tap ang I-reset ang Access Cache at Subukang Muli. Kung ganoon pa rin, ipadala ang Log.";
+"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Walang mabuksan sa %lu sinuring folder ng app kahit naayos na ang access cache. Maaaring makaistorbo ang ibang app na gumagamit ng App Group ng WQ Files (halimbawa, sa LiveContainer): isara ito, pagkatapos ay i-tap ang I-reset ang Access Cache at Subukang Muli. Kung ganoon pa rin, ipadala ang Talaan.";
 "Invert Selection" = "Baligtarin ang Pinili";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "Hindi ordinaryong file ang %@ kaya maaaring magbukas ang naibalik na database kasama ng ibang data. Alisin ito at mag-restore muli.";
 "%@ could not be reset: %@" = "Hindi ma-reset ang %@: %@";
@@ -1184,11 +1187,11 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Pagkatapos ng matagumpay na restore, tatanggalin ang backup na iyon (naka-off ang Panatilihin ang Data Bago Ibalik).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "Nasa App Group %@ muli ang mga file ng backup. Hindi itinago ang dating data (naka-off ang Panatilihin ang Data Bago Ibalik).";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "Nasa App Group %@ muli ang mga file ng backup. Itinatago ang dating data bilang backup %@.%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "Hindi tugma ang kopya sa orihinal (%@); inililista ng Log ang bawat pagkakaiba";
+"The copy doesn't match the original (%@); the Log lists every difference" = "Hindi tugma ang kopya sa orihinal (%@); inililista ng Talaan ang bawat pagkakaiba";
 "Release Notes" = "Mga Tala sa Release";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Patuloy na binago ng app ang mga file habang kinokopya ang mga ito. Isara ito sa pamamagitan ng pag-swipe pataas sa app switcher, maghintay sandali, at subukan ulit.";
 "WQ Files Quit Unexpectedly" = "Biglang nagsara ang WQ Files";
-"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "Nag-crash ang WQ Files noong huling ginamit ito. Nasa log ang ulat ng pag-crash. Ilakip ito sa isang issue sa GitHub para makatulong na maayos ang sanhi.";
+"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "Nag-crash ang WQ Files noong huling ginamit ito. Nasa Talaan ang ulat ng pag-crash. Ilakip ito sa isang issue sa GitHub para makatulong na maayos ang sanhi.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Pumili ng backup ng grupo ng app na ibinahagi mula sa WQ Files: ang ZIP file o ang na-extract na folder.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "May ilang backup ng grupo ng app dito (%@). Pumili ng isa sa mga folder na iyon.";
 "No App Group backup made by WQ Files was found in it." = "Walang nakitang backup ng grupo ng app na ginawa ng WQ Files dito.";
@@ -1207,7 +1210,7 @@
 "A restore brings these back." = "Ibabalik ng pag-restore ang mga file na ito.";
 "A restore removes these." = "Aalisin ng pag-restore ang mga file na ito.";
 "These files have the same size as in the backup, but could not be read to compare them." = "Pareho ang laki ng mga file na ito sa nasa backup, pero hindi sila mabasa para maikumpara.";
-"The first %lu are shown; the Log lists all of them." = "Ipinapakita ang unang %lu. Nasa log ang buong listahan.";
+"The first %lu are shown; the Log lists all of them." = "Ipinapakita ang unang %lu. Nasa Talaan ang buong listahan.";
 "Compare with Current Data…" = "Ihambing sa Kasalukuyang Data…";
 "Comparing %@ with the backup…" = "Inihahambing ang %@ sa backup…";
 "Comparing %@: %lu of %lu…" = "Inihahambing ang %@: %lu sa %lu…";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "I-backup ang grupo ng app";
 "Back up ${bundleID}" = "I-backup ang data ng app: ${bundleID}";
 "Back up the App Group ${groupID}" = "I-backup ang grupo ng app: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Bina-backup ang folder ng grupo ng app at ibinabalik ang folder ng backup. Sa grupo iniimbak ng ilang app ang karamihan ng data nila. Kailangang i-on ang “Payagan ang Shortcuts na Baguhin ang mga File” sa settings ng WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Bina-backup ang Documents at Library ng app at ibinabalik ang folder ng backup. Kailangang i-on ang “Payagan ang Shortcuts na Baguhin ang mga File” sa settings ng WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Bina-backup ang folder ng grupo ng app at ibinabalik ang folder ng backup. Sa grupo iniimbak ng ilang app ang karamihan ng data nila. Kailangang i-on ang “Payagan ang Shortcuts na Basahin ang mga File + Payagan ang Shortcuts na Baguhin ang mga File” sa settings ng WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Bina-backup ang Documents at Library ng app at ibinabalik ang folder ng backup. Kailangang i-on ang “Payagan ang Shortcuts na Basahin ang mga File + Payagan ang Shortcuts na Baguhin ang mga File” sa settings ng WQ Files.";
 "Backup" = "Backup";
 "Clean App Caches" = "Linisin ang cache ng app";
 "Clean the caches of ${bundleID}" = "Linisin ang cache ng app: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (linya %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Hindi binago: may mga pagbabago ang %@ sa parehong SQLite database na wala pa sa %@. Mawawala ang mga ito kapag inilipat o pinalitan ng pangalan ang isa lang sa mga file nito.";
 "This folder changed while it was being read. Reload the page." = "Nagbago ang folder na ito habang binabasa. I-reload ang page.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu hindi mabasang item ang hindi isinama)";
 "Replace Existing Files" = "Palitan ang mga Kasalukuyang File";
 "Replace Existing Files is off. Reload the page." = "Naka-off ang “Palitan ang mga Kasalukuyang File”. I-reload ang page.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "I-drop ang mga file dito o gamitin ang “Mag-upload ng mga File”. Papalitan ang file na may parehong pangalan; itatago ang luma sa “Mga Backup ng File” sa device.";
@@ -1302,7 +1304,7 @@
 "The app containers can't be listed on this device" = "Hindi mailista ang mga app container sa device na ito";
 "Clean All App Caches" = "Linisin ang Cache ng Lahat ng App";
 "Clean the caches of all apps" = "Linisin ang cache ng lahat ng app";
-"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Nililinis ang Library/Caches at tmp ng lahat ng app at app extension at ibinabalik ang bilang ng mga byte na napalaya. Nilalaktawan ang mga app na hindi malinis (tingnan ang Log). Kailangang i-on ang “Payagan ang Shortcuts na Baguhin ang mga File” at “Payagan ang Pagtanggal” sa settings ng WQ Files.";
+"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Nililinis ang Library/Caches at tmp ng lahat ng app at app extension at ibinabalik ang bilang ng mga byte na napalaya. Nilalaktawan ang mga app na hindi malinis (tingnan ang Talaan). Kailangang i-on ang “Payagan ang Shortcuts na Baguhin ang mga File” at “Payagan ang Pagtanggal” sa settings ng WQ Files.";
 "From Photos" = "Mula sa Photos";
 "From Files" = "Mula sa Files";
 "This image can't be used as an icon." = "Hindi magagamit ang larawang ito bilang icon.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Huwag Isama";
 "Include" = "Isama";
 "Hide in Apps and the Cache Cleaner" = "Itago sa Mga App at Tagalinis ng Cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Hindi lumalabas sa Mga App o sa Tagalinis ng Cache ang mga hindi isinamang app, kaya hindi sila nalilinis kailanman. I-tap ang isang app o i-swipe ito para isama itong muli.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Hindi lumalabas ang mga hindi isinamang app sa Apps o sa Cache Cleaner, at nilalaktawan sila ng “Linisin ang Cache ng Lahat ng App” sa Shortcuts. Nililinis pa rin ng “Linisin ang cache ng app” ang app na pangalanan mo. I-tap ang app o mag-swipe dito para isama itong muli.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Walang hindi isinamang app. Para hindi isama ang isang app sa Mga App at Tagalinis ng Cache, pindutin nang matagal ito roon at piliin ang Huwag Isama.";
 
 /* hotd0g */
@@ -1325,7 +1327,7 @@
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Hindi kailangan: sa bersyong ito ng iOS, hotd0g ang ginagamit ng WQ Files, na hindi gumagamit ng App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Hindi sumasagot ang Siri Shortcuts service na dinadaanan ng hotd0g: hindi ito tumatakbo o na-stuck ito (halimbawa pagkatapos magbukas ng maraming folder). I-restart ang device, pagkatapos ay buksan muli ang WQ Files. Sa jailbroken na device, pareho ang epekto ng pag-kill sa siriactionsd (halimbawa gamit ang CocoaTop): magsisimula itong muli sa susunod na koneksyon.";
 "hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g lang ang paraan ng access sa bersyong ito ng iOS at hindi nito mailista ang mga ito: %@. Buksan ang Mga Setting → Pag-troubleshoot → Lokal na Setup ng hotd0g, at tingnan ang Log.";
-"None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Walang mabuksan sa %lu sinuring folder ng app. Na-patch ng Apple ang worse_query sa iOS 27.3 beta 2, kaya hotd0g ang ginagamit ng build na ito (%@), pero hindi rin nito nabuksan ang mga ito. I-restart ang device at subukang muli; kung ganito pa rin, ipadala ang Log.";
+"None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Walang mabuksan sa %lu sinuring folder ng app. Na-patch ng Apple ang worse_query sa iOS 27.3 beta 2, kaya hotd0g ang ginagamit ng build na ito (%@), pero hindi rin nito nabuksan ang mga ito. I-restart ang device at subukang muli; kung ganito pa rin, ipadala ang Talaan.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ sa pamamagitan ng hotd0g (experimental).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Na-patch ng Apple ang worse_query sa iOS 27.3 beta 2, kaya hotd0g ang ginagamit ng WQ Files dito.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps it can identify, and WQ Files' signature has neither an application-identifier nor a signing identifier. Sign WQ Files again with another tool." = "Sumasagot lang ang Siri Shortcuts service na dinadaanan ng hotd0g sa mga app na nakikilala nito, at walang application-identifier o signing identifier ang signature ng WQ Files. I-sign muli ang WQ Files gamit ang ibang tool.";
@@ -1341,12 +1343,13 @@
 "Automatic" = "Awtomatiko";
 "hotd0g Local Setup" = "Lokal na Setup ng hotd0g";
 "Ready" = "Handa";
+"Not checked yet" = "Hindi pa nasusuri";
 "Choose On My iPhone folder" = "Pumili ng Folder sa On My iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "Hindi sumagot ang hotd0g sa takdang oras. Maaaring mabagal o na-stuck ang Siri Shortcuts service: i-restart ang device (o, kung jailbroken, i-kill ang siriactionsd) at subukang muli; tingnan ang Log.";
 "Access Route" = "Paraan ng Access";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Aling primitive ng paglabas sa sandbox ang nakakaabot sa mga file. Gumagamit ang Automatic ng worse_query at bumabalik sa hotd0g; sinusubukan ng Prefer hotd0g ang hotd0g muna; hindi kailanman ginagamit ng worse_query only ito. Sa iOS 16/17/18, wala ang worse_query, kaya palaging ginagamit ang hotd0g (sa iOS 18 kailangan nito ng FileProvider carrier; hindi kailangan ng iOS 16/17). Kung saan gumagana ang worse_query, patuloy na ginagamit ng Prefer hotd0g ang worse_query kung walang carrier ang hotd0g, kaya hindi ito kailanman humihingi ng folder.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Aling primitive ng paglabas sa sandbox ang nakakaabot sa mga file. Gumagamit ang Automatic ng worse_query at bumabalik sa hotd0g; sinusubukan ng Prefer hotd0g ang hotd0g muna; hindi kailanman ginagamit ng worse_query only ito. Sa iOS 15/16/17/18, wala ang worse_query, kaya palaging ginagamit ang hotd0g (sa iOS 18 kailangan nito ng FileProvider carrier; hindi kailangan ng iOS 15/16/17). Kung saan gumagana ang worse_query, patuloy na ginagamit ng Prefer hotd0g ang worse_query kung walang carrier ang hotd0g, kaya hindi ito kailanman humihingi ng folder.";
 "hotd0g Can't Connect" = "Hindi Makakonekta ang hotd0g";
 "%@\n\nSee Log for details." = "%@\n\nTingnan ang Log para sa mga detalye.";
 "Using worse_query" = "Ginagamit ang worse_query";
@@ -1360,9 +1363,9 @@
 "The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Hindi nagbigay ng FileProvider bookmark ang napiling item. Pumili ng folder sa ilalim ng On My iPhone o ibang file provider. Tingnan ang Log para sa mga detalye.";
 "hotd0g Still Can't Connect" = "Hindi Pa Rin Makakonekta ang hotd0g";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Na-save na ang carrier, pero hindi mailista ng hotd0g ang isang folder: %@\n\nTingnan ang Log para sa mga detalye.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokal na Setup ng hotd0g: sa iOS 18 at iOS 27 kailangan ng hotd0g ang FileProvider bookmark; hindi kailangan ng iOS 16/17. Kapag naka-off ang iCloud Drive, pumili ng folder sa ilalim ng On My iPhone nang isang beses; hindi binabasa ang napiling folder. Kung saan gumagana na ang worse_query, opsyonal ito — para lang sa mas mabilis na direktang paglista ng hotd0g. Sa iOS 18 at naka-patch na iOS 27.3, inililista ng WQ Files ang mga folder ng app sa pamamagitan ng hotd0g sa halip na i-scan ang lahat ng file.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokal na Setup ng hotd0g: sa iOS 18 at iOS 27 kailangan ng hotd0g ang FileProvider bookmark; hindi kailangan ng iOS 15/16/17. Kapag naka-off ang iCloud Drive, pumili ng folder sa ilalim ng On My iPhone nang isang beses; hindi binabasa ang napiling folder. Kung saan gumagana na ang worse_query, opsyonal ito — para lang sa mas mabilis na direktang paglista ng hotd0g. Sa iOS 18 at naka-patch na iOS 27.3, inililista ng WQ Files ang mga folder ng app sa pamamagitan ng hotd0g sa halip na i-scan ang lahat ng file.";
 "%@. The previous data was put back.%@" = "%@. Naibalik ang dating data.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, at nabigo rin ang pagbabalik ng dating data (%@). Nasa backup %@ ito; tingnan ang Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, at nabigo rin ang pagbabalik ng dating data (%@). Nasa backup %@ ito; tingnan ang Talaan.%@";
 "%@ Some selected backups may still exist." = "%@ Maaaring may mga napiling backup pang natitira.";
 "Cannot inspect the backup manifest (errno %d)" = "Hindi masuri ang manifest ng backup (errno %d)";
 "%@ is not a directory" = "Hindi direktoryo ang %@";
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Listahan";
+"Icons" = "Mga Icon";
+"Thumbnails" = "Mga Thumbnail";
+"Back up, restore and clear are available when the scan is done." = "Magagamit ang pag-back up, pag-restore at pag-clear kapag tapos na ang scan.";
+"Share Names" = "Ibahagi ang mga Pangalan";
+"Share Paths" = "Ibahagi ang mga Path";
+"%@ (%@ on disk)" = "%@ (%@ sa disk)";
+"On Disk" = "Sa Disk";
+"Suggestions" = "Mga mungkahi";
+"%lu more: keep typing to narrow them down" = "%lu pa: magpatuloy sa pag-type para paliitin ang mga ito";
+"Copy %lu items" = "Kopyahin ang %lu item";
+"Copying %lu items" = "Kinokopya ang %lu item";
+"Items not copied: %lu of %lu.\n\n%@" = "Hindi nakopya: %lu sa %lu.\n\n%@";
+"Only files and folders can be copied." = "Mga file at folder lang ang puwedeng kopyahin.";
+"This Folder" = "Folder na ito";
+"Subfolders" = "Mga subfolder";
+"Search this folder and subfolders" = "Maghanap sa folder na ito at sa mga subfolder";
+"Show in Folder" = "Ipakita sa Folder";
+"Update to WQ Files %@" = "Mag-update sa WQ Files %@";
+"Install with TrollStore" = "I-install gamit ang TrollStore";
+"Download in Browser" = "I-download sa Browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "Kailangang naka-on ang URL Scheme sa settings ng TrollStore para sa “I-install gamit ang TrollStore”; kung hindi, bubuksan ng iOS ang Magnifier app. Sine-save ng “I-download sa Browser” ang .tipa para buksan sa TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Hindi nakopya: may hawak ang %@ na mga pagbabago ng parehong SQLite database na wala pa sa %@, kaya mawawala ang mga ito sa kopya. Subukan ulit kapag na-save na ng app nito, kadalasan pagkatapos itong isara.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Hindi nakopya: bahagi ang %@ ng SQLite database na %@ at kinokopya lang kasama nito.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "May nakitang naantalang pag-restore, pero hindi mabasa ang recovery journal nito. Itinabi ito para gumana ulit ang mga bagong pag-restore. Nasa Backups ang data mula bago ang pag-restore na iyon.";
+"(The first %@ of %@ are shown.)" = "(Ipinapakita ang unang %@ ng %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ang simula lang ng value na ito ang ipinapakita. Para makita ang lahat, i-export ang resulta o pumili ng mas maikling bahagi gamit ang SQL, halimbawa substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Ang simula lang ng value na ito ang ipinapakita. Ipakita ang lahat? Maaaring matagalan bago lumabas ang napakahabang text.";
+"Show Whole Value" = "Ipakita ang Buong Value";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Masyadong malaki ang value na ito para ipakita rito. I-export ang table o pumili ng mas maikling bahagi gamit ang SQL, halimbawa substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Hindi mabasa ang value. Baka nagbago ito; bumalik at buksan ulit ang row.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 link o espesyal na file ang wala sa ZIP; hindi ito kayang hawakan ng ZIP.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu link o espesyal na file ang wala sa ZIP; hindi kayang hawakan ng ZIP ang mga ito.";
+"%@ (%lu items left out)" = "%@ (%lu item ang hindi isinama)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Masyadong malaki ang property list para ibigay nang buo sa script; bahagi lang nito ang nakita.";
+"No folder needed" = "Hindi kailangan ng folder";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Hindi makapili ng folder";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "Tumanggi ang iOS na buksan ang folder picker: binabago ng tool na nag-install ng WQ Files kung paano pinipili ang mga file, at hindi gumagana ang pagbabagong iyon sa mga folder. I-install ang WQ Files nang walang ganoong opsyon sa pag-import ng file, o sa LiveContainer, i-on ang Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "Inalis ang %@ sa Cache Cleaner";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Basahin lang: ira-round ng XML ang mga petsa nito sa segundo. I-edit ito sa plist editor.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Hindi binura: may hawak ang %@ na mga pagbabago ng SQLite database na %@ na wala pa rito. Burahin na lang ang %@: sabay na binubura at ibinabalik ang mga file nito.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "Nabura ang %@, pero hindi nabura ang %@ ng parehong SQLite database: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Hindi na-import: magiging bahagi ang %@ ng SQLite database na %@ na narito na. I-import ito kasama ang database nito.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Hindi pinalitan: may hawak ang %@ na mga pagbabago ng SQLite database na %@ na wala pa rito, at ilalapat ang mga iyon sa na-import na file. Burahin muna ang %@ (sabay na binubura ang mga file nito), saka mag-import.";
+"%@ appeared after the scan" = "lumitaw ang %@ pagkatapos ng scan";
+"%@ changed after the scan" = "nagbago ang %@ pagkatapos ng scan";
+"%@ no longer has the scanned container identity" = "wala na sa %@ ang na-scan na identity ng container";
+"%@ has unsafe path ancestry" = "may hindi ligtas na parent path ang %@";
+"identity changed" = "nagbago ang identity";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "Nasa loob ng %2$@ ang “%1$@”, na inaalisan na ng laman ng Cache Cleaner sa bawat app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "Nagsasapaw ang “%1$@” at %2$@, na nasa Cache Cleaner na para sa %3$@. Alisin muna iyon para maidagdag ito.";
+"Windows" = "Mga Window";
+"New Window" = "Bagong Window";
+"Open in New Window" = "Buksan sa Bagong Window";
+"Close Window" = "Isara ang Window";
+"Close Other Windows" = "Isara ang Ibang Window";
+"Too Many Windows" = "Masyadong Maraming Window";
+"You can have up to %lu windows. Close one to open another." = "Hanggang %lu window ang puwede mong buksan. Magsara ng isa para magbukas ng iba.";
+"Windows with unsaved changes stay open." = "Mananatiling bukas ang mga window na may hindi na-save na pagbabago.";
+"Restore Windows" = "Ibalik ang mga Window";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Ibalik ang mga Window: babalik ang lahat ng nakabukas na window kapag muling binuksan ang WQ Files. Kapag naka-off, ang window lang sa harap ang babalik, at kapag naka-on lang ang Muling Buksan ang Huling Folder.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Hindi na-import: naiwan dito ang %@ mula sa naunang SQLite database na %@, at babasahin ito ng SQLite bilang bahagi ng ini-import na file. I-import ang file sa ibang pangalan.";
+"Edit Order…" = "I-edit ang Pagkakasunod…";

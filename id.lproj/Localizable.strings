@@ -25,6 +25,7 @@
 "Backups" = "Cadangan";
 "Log" = "Catatan";
 "Home" = "Beranda";
+"Home (Apple’s app)" = "Rumah";
 "Loading…" = "Memuat…";
 "Open As" = "Buka Sebagai";
 "Plist Editor" = "Editor Plist";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · tanpa identifier";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · identitas kontainer tidak tersedia";
 "text" = "teks";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Harap tunggu…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ akan ditimpa di tempat. Versi saat ini terlebih dahulu dicadangkan ke Cadangan.";
 "%@, %@" = "%@, %@";
@@ -848,7 +848,7 @@
 "They can't be found on this device (see Log for the reason)." = "Item tersebut tidak dapat ditemukan di perangkat ini (lihat Log untuk alasannya).";
 "Try Again" = "Coba Lagi";
 "WQ Files can't work properly here" = "WQ Files tidak dapat berfungsi dengan baik di sini";
-"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "WQ Files berhenti di sini alih-alih menampilkan daftar kosong atau salah. Versi iOS baru dapat memblokir akses sandbox-nya; kirimkan Log beserta model perangkat dan versi iOS Anda.";
+"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "WQ Files berhenti di sini alih-alih menampilkan daftar kosong atau salah. Versi iOS baru dapat memblokir akses sandbox-nya; kirimkan Catatan beserta model perangkat dan versi iOS Anda.";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ belum diuji dengan versi WQ Files ini.";
 "iOS version" = "Versi iOS";
 "Reset Access Cache" = "Atur Ulang Cache Akses";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Cari di Dalam Folder…";
 "Search" = "Cari";
 "Search stopped. Results may be incomplete." = "Pencarian dihentikan. Hasil mungkin tidak lengkap.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Batas pencarian tercapai. Coba folder yang lebih kecil atau nama yang lebih spesifik.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Batas pencarian tercapai. Pilih batas pencarian yang lebih tinggi di menu ⋯, atau coba nama yang lebih spesifik.";
 "Some items could not be searched." = "Beberapa item tidak dapat dicari.";
 "No matching names." = "Tidak ada nama yang cocok.";
 "Searching… %lu items checked, %lu found" = "Mencari… %lu item diperiksa, %lu ditemukan";
 "Largest Files" = "File Terbesar";
 "Measuring… %lu items checked" = "Mengukur… %lu item diperiksa";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Batas item tercapai: hanya sebagian folder yang diukur. Coba folder yang lebih kecil.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Batas item tercapai: hanya sebagian folder yang diukur. Pilih batas pencarian yang lebih tinggi di menu ⋯, atau coba folder yang lebih kecil.";
+"Search Limit" = "Batas Pencarian";
+"No Limit" = "Tanpa Batas";
+"Large folders can take a long time and a lot of memory." = "Folder besar bisa memakan banyak waktu dan memori.";
 "The %lu largest of %lu items checked." = "%lu terbesar dari %lu item yang diperiksa.";
 "No files." = "Tidak ada file.";
 "Get Info" = "Dapatkan Info";
@@ -962,7 +965,7 @@
 "Troubleshooting" = "Pemecahan Masalah";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "Atur Ulang Cache Akses: gunakan saat folder tetap kosong atau pemeriksaan saat mulai menyatakan akses sandbox gagal. Ini memperbaiki folder cache milik WQ Files di App Group-nya; tidak ada yang dihapus.";
 "Access Cache Reset" = "Cache Akses Diatur Ulang";
-"The access cache was repaired. If folders still stay empty, send the Log." = "Cache akses telah diperbaiki. Jika folder tetap kosong, kirim Log.";
+"The access cache was repaired. If folders still stay empty, send the Log." = "Cache akses telah diperbaiki. Jika folder tetap kosong, kirim Catatan.";
 "Plain Background" = "Latar Belakang Polos";
 "Plain Background: a plain black (or white) background instead of the colored one." = "Latar Belakang Polos: latar belakang hitam (atau putih) polos sebagai pengganti latar berwarna.";
 "No access" = "Tidak ada akses";
@@ -1067,7 +1070,7 @@
 "Empty Folder" = "Folder Kosong";
 "There are no files or folders in here." = "Tidak ada file atau folder di sini.";
 "Empty" = "Kosong";
-"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Tidak satu pun dari %lu folder aplikasi yang diuji dapat dibuka, bahkan setelah cache akses diperbaiki. Aplikasi lain yang berbagi App Group WQ Files (misalnya di LiveContainer) dapat mengganggu: tutup aplikasi tersebut, lalu ketuk Atur Ulang Cache Akses dan Coba Lagi. Jika tetap seperti ini, kirim Log.";
+"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "Tidak satu pun dari %lu folder aplikasi yang diuji dapat dibuka, bahkan setelah cache akses diperbaiki. Aplikasi lain yang berbagi App Group WQ Files (misalnya di LiveContainer) dapat mengganggu: tutup aplikasi tersebut, lalu ketuk Atur Ulang Cache Akses dan Coba Lagi. Jika tetap seperti ini, kirim Catatan.";
 "Invert Selection" = "Balikkan Pilihan";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ bukan file biasa, sehingga database yang dipulihkan mungkin terbuka bersama data lain. Hapus dan pulihkan lagi.";
 "%@ could not be reset: %@" = "%@ tidak dapat diatur ulang: %@";
@@ -1184,11 +1187,11 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "Setelah pemulihan berhasil, cadangan tersebut dihapus (Simpan Data Sebelum Pemulihan dinonaktifkan).";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ kembali berisi file dari cadangan. Data sebelumnya tidak disimpan (Simpan Data Sebelum Pemulihan dinonaktifkan).";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ kembali berisi file dari cadangan. Data sebelumnya disimpan sebagai cadangan %@.%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "Salinan tidak cocok dengan aslinya (%@); Log mencantumkan setiap perbedaan";
+"The copy doesn't match the original (%@); the Log lists every difference" = "Salinan tidak cocok dengan aslinya (%@); Catatan mencantumkan setiap perbedaan";
 "Release Notes" = "Catatan Rilis";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "Aplikasi terus mengubah file saat disalin. Tutup aplikasi dengan menggesernya dari pengalih aplikasi, tunggu sebentar, lalu coba lagi.";
 "WQ Files Quit Unexpectedly" = "WQ Files berhenti secara tiba-tiba";
-"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "WQ Files mengalami crash saat terakhir dijalankan. Laporannya ada di Log. Lampirkan laporan itu pada laporan masalah di GitHub untuk membantu memperbaiki penyebabnya.";
+"The last run ended in a crash. The crash report is in the Log. Sharing it in a GitHub issue helps to get the cause fixed." = "WQ Files mengalami crash saat terakhir dijalankan. Laporannya ada di Catatan. Lampirkan laporan itu pada laporan masalah di GitHub untuk membantu memperbaiki penyebabnya.";
 "Choose an App Group backup shared from WQ Files: its ZIP file, or the unpacked folder." = "Pilih cadangan Grup Aplikasi yang dibagikan dari WQ Files, berupa file ZIP atau folder hasil ekstrak.";
 "It holds several App Group backups (%@). Pick one of these folders instead." = "Lokasi ini berisi beberapa cadangan Grup Aplikasi (%@). Pilih salah satu folder tersebut.";
 "No App Group backup made by WQ Files was found in it." = "Tidak ditemukan cadangan Grup Aplikasi yang dibuat dengan WQ Files di lokasi ini.";
@@ -1207,7 +1210,7 @@
 "A restore brings these back." = "Pemulihan mengembalikan file ini.";
 "A restore removes these." = "Pemulihan menghapus file ini.";
 "These files have the same size as in the backup, but could not be read to compare them." = "Ukuran file ini sama dengan yang ada dalam cadangan, tetapi file tidak dapat dibaca untuk dibandingkan.";
-"The first %lu are shown; the Log lists all of them." = "%lu yang pertama ditampilkan. Daftar lengkap ada di Log.";
+"The first %lu are shown; the Log lists all of them." = "%lu yang pertama ditampilkan. Daftar lengkap ada di Catatan.";
 "Compare with Current Data…" = "Bandingkan dengan Data Saat Ini…";
 "Comparing %@ with the backup…" = "Membandingkan %@ dengan cadangan…";
 "Comparing %@: %lu of %lu…" = "Membandingkan %@: %lu dari %lu…";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Cadangkan Grup Aplikasi";
 "Back up ${bundleID}" = "Cadangkan Data Aplikasi: ${bundleID}";
 "Back up the App Group ${groupID}" = "Cadangkan Grup Aplikasi: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mencadangkan folder Grup Aplikasi dan mengembalikan folder cadangan. Beberapa aplikasi menyimpan sebagian besar data dalam grup. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mencadangkan Documents dan Library aplikasi dan mengembalikan folder cadangan. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Mencadangkan folder Grup Aplikasi dan mengembalikan folder cadangan. Beberapa aplikasi menyimpan sebagian besar data dalam grup. Memerlukan “Izinkan Pintasan Membaca File + Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Mencadangkan Documents dan Library aplikasi dan mengembalikan folder cadangan. Memerlukan “Izinkan Pintasan Membaca File + Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
 "Backup" = "Cadangan";
 "Clean App Caches" = "Bersihkan Cache Aplikasi";
 "Clean the caches of ${bundleID}" = "Bersihkan Cache Aplikasi: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (baris %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Tidak diubah: %@ menyimpan perubahan dari database SQLite yang sama yang belum ada di %@. Memindahkan atau mengganti nama salah satu filenya saja akan menghilangkannya.";
 "This folder changed while it was being read. Reload the page." = "Folder ini berubah saat sedang dibaca. Muat ulang halaman.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu item yang tidak terbaca dilewati)";
 "Replace Existing Files" = "Ganti File yang Ada";
 "Replace Existing Files is off. Reload the page." = "“Ganti File yang Ada” nonaktif. Muat ulang halaman.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Letakkan file di sini atau gunakan “Unggah File”. File dengan nama yang sama akan diganti; yang lama disimpan di “Cadangan File” pada perangkat.";
@@ -1302,7 +1304,7 @@
 "The app containers can't be listed on this device" = "Kontainer app tidak dapat dicantumkan di perangkat ini";
 "Clean All App Caches" = "Bersihkan Cache Semua Aplikasi";
 "Clean the caches of all apps" = "Bersihkan cache semua aplikasi";
-"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Membersihkan Library/Caches dan tmp dari semua aplikasi dan ekstensi aplikasi dan mengembalikan jumlah byte yang dikosongkan. Aplikasi yang tidak dapat dibersihkan dilewati (lihat Log). Memerlukan “Izinkan Pintasan Mengubah File” dan “Izinkan Penghapusan” di pengaturan WQ Files.";
+"Clears Library/Caches and tmp of every app and app extension, like the Cache Cleaner, and gives the number of bytes freed. Apps that can't be cleaned are left out (see the Log in WQ Files). Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Membersihkan Library/Caches dan tmp dari semua aplikasi dan ekstensi aplikasi dan mengembalikan jumlah byte yang dikosongkan. Aplikasi yang tidak dapat dibersihkan dilewati (lihat Catatan). Memerlukan “Izinkan Pintasan Mengubah File” dan “Izinkan Penghapusan” di pengaturan WQ Files.";
 "From Photos" = "Dari Foto";
 "From Files" = "Dari File";
 "This image can't be used as an icon." = "Gambar ini tidak dapat digunakan sebagai ikon.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Kecualikan";
 "Include" = "Sertakan";
 "Hide in Apps and the Cache Cleaner" = "Sembunyikan di Aplikasi dan Pembersih Cache";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Aplikasi yang dikecualikan tidak muncul di Aplikasi maupun Pembersih Cache, jadi tidak pernah dibersihkan. Ketuk aplikasi atau geser aplikasi untuk menyertakannya lagi.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Aplikasi yang dikecualikan tidak muncul di Aplikasi maupun Pembersih Cache, dan “Bersihkan Cache Semua Aplikasi” di Pintasan melewatinya. “Bersihkan Cache Aplikasi” tetap membersihkan aplikasi yang Anda sebutkan. Ketuk aplikasi atau geser di atasnya untuk menyertakannya lagi.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Tidak ada aplikasi yang dikecualikan. Untuk mengeluarkan aplikasi dari Aplikasi dan Pembersih Cache, sentuh dan tahan aplikasi di sana lalu pilih Kecualikan.";
 
 /* hotd0g */
@@ -1325,7 +1327,7 @@
 "Not needed: on this iOS version WQ Files uses hotd0g, which doesn't use the App Group." = "Tidak diperlukan: di versi iOS ini WQ Files menggunakan hotd0g, yang tidak menggunakan App Group.";
 "The Siri Shortcuts service, which hotd0g goes through, isn't answering: it isn't running or got stuck (for example after many folders were opened). Restart the device, then open WQ Files again. On a jailbroken device, killing siriactionsd (for example with CocoaTop) does the same: it starts again on the next connection." = "Layanan Pintasan Siri, yang dilalui hotd0g, tidak merespons: layanan tidak berjalan atau macet (misalnya setelah banyak folder dibuka). Mulai ulang perangkat, lalu buka WQ Files lagi. Di perangkat yang di-jailbreak, menghentikan siriactionsd (misalnya dengan CocoaTop) memberi hasil yang sama: layanan akan berjalan lagi pada koneksi berikutnya.";
 "hotd0g is the only access route on this iOS version and couldn't list them: %@. Open Settings → Troubleshooting → hotd0g Local Setup, and see Log." = "hotd0g adalah satu-satunya jalur akses di versi iOS ini dan tidak dapat mencantumkannya: %@. Buka Pengaturan → Pemecahan Masalah → Penyiapan Lokal hotd0g, dan lihat Log.";
-"None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Tidak satu pun dari %lu folder aplikasi yang diuji dapat dibuka. Apple menambal worse_query di iOS 27.3 beta 2, jadi build ini (%@) menggunakan hotd0g, yang juga tidak dapat membukanya. Mulai ulang perangkat dan coba lagi; jika tetap seperti ini, kirim Log.";
+"None of %lu sampled app folders could be opened. Apple patched worse_query in iOS 27.3 beta 2, so this build (%@) uses hotd0g, which couldn't open them either. Restart the device and try again; if it stays like this, send the Log." = "Tidak satu pun dari %lu folder aplikasi yang diuji dapat dibuka. Apple menambal worse_query di iOS 27.3 beta 2, jadi build ini (%@) menggunakan hotd0g, yang juga tidak dapat membukanya. Mulai ulang perangkat dan coba lagi; jika tetap seperti ini, kirim Catatan.";
 "iOS %@ through hotd0g (experimental)." = "iOS %@ melalui hotd0g (eksperimental).";
 "iOS %@ (%@): Apple patched worse_query in iOS 27.3 beta 2, so WQ Files uses hotd0g here." = "iOS %@ (%@): Apple menambal worse_query di iOS 27.3 beta 2, jadi WQ Files menggunakan hotd0g di sini.";
 "The Siri Shortcuts service, which hotd0g goes through, only answers apps it can identify, and WQ Files' signature has neither an application-identifier nor a signing identifier. Sign WQ Files again with another tool." = "Layanan Pintasan Siri, yang dilalui hotd0g, hanya merespons aplikasi yang dapat dikenalinya, dan tanda tangan WQ Files tidak memiliki application-identifier maupun pengenal penandatanganan. Tandatangani ulang WQ Files dengan alat lain.";
@@ -1341,12 +1343,13 @@
 "Automatic" = "Otomatis";
 "hotd0g Local Setup" = "Penyiapan Lokal hotd0g";
 "Ready" = "Siap";
+"Not checked yet" = "Belum diperiksa";
 "Choose On My iPhone folder" = "Pilih Folder Di iPhone Saya";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g tidak merespons tepat waktu. Layanan Pintasan Siri mungkin lambat atau macet: mulai ulang perangkat (atau, jika di-jailbreak, hentikan siriactionsd) dan coba lagi; lihat Log.";
 "Access Route" = "Jalur Akses";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Primitif pelarian sandbox mana yang mencapai file. Otomatis menggunakan worse_query dan beralih ke hotd0g; Prefer hotd0g mencoba hotd0g lebih dulu; worse_query only tidak pernah menggunakannya. Di iOS 16/17/18, worse_query tidak ada, jadi hotd0g selalu digunakan (di iOS 18 memerlukan carrier FileProvider; iOS 16/17 tidak perlu). Di tempat worse_query berfungsi, Prefer hotd0g tetap menggunakan worse_query jika hotd0g tidak memiliki carrier, sehingga tidak pernah meminta folder.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Primitif pelarian sandbox mana yang mencapai file. Otomatis menggunakan worse_query dan beralih ke hotd0g; Prefer hotd0g mencoba hotd0g lebih dulu; worse_query only tidak pernah menggunakannya. Di iOS 15/16/17/18, worse_query tidak ada, jadi hotd0g selalu digunakan (di iOS 18 memerlukan carrier FileProvider; iOS 15/16/17 tidak perlu). Di tempat worse_query berfungsi, Prefer hotd0g tetap menggunakan worse_query jika hotd0g tidak memiliki carrier, sehingga tidak pernah meminta folder.";
 "hotd0g Can't Connect" = "hotd0g Tidak Dapat Terhubung";
 "%@\n\nSee Log for details." = "%@\n\nLihat Log untuk detail.";
 "Using worse_query" = "Menggunakan worse_query";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "Menguji hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Menghubungkan ke Siri Shortcuts dan menampilkan daftar folder aplikasi…";
 "Set Up hotd0g Without iCloud" = "Siapkan hotd0g Tanpa iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pilih folder mana pun di bawah On My iPhone. WQ Files menyimpan bookmark FileProvider untuk hotd0g; folder itu sendiri tidak dibaca, disalin, atau diubah. Anda hanya perlu melakukan ini lagi jika bookmark yang tersimpan berhenti berfungsi.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Pilih folder mana pun di bawah “Di iPhone Saya”. WQ Files menyimpan bookmark FileProvider untuk hotd0g; folder itu sendiri tidak dibaca, disalin, atau diubah. Anda hanya perlu melakukan ini lagi jika bookmark yang tersimpan berhenti berfungsi.";
 "Choose Folder" = "Pilih Folder";
 "Local Setup Failed" = "Penyiapan Lokal Gagal";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Item yang dipilih tidak memberikan bookmark FileProvider. Pilih folder di bawah On My iPhone atau penyedia file lain. Lihat Log untuk detail.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Item yang dipilih tidak memberikan bookmark FileProvider. Pilih folder di bawah “Di iPhone Saya” atau penyedia file lain. Lihat Log untuk detail.";
 "hotd0g Still Can't Connect" = "hotd0g Masih Tidak Dapat Terhubung";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Carrier sudah disimpan, tetapi hotd0g tidak dapat menampilkan daftar folder: %@\n\nLihat Log untuk detail.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Penyiapan Lokal hotd0g: di iOS 18 dan iOS 27 hotd0g memerlukan bookmark FileProvider; iOS 16/17 tidak perlu. Dengan iCloud Drive nonaktif, pilih folder di bawah On My iPhone sekali; folder yang dipilih tidak dibaca. Di tempat worse_query sudah berfungsi, ini opsional — hanya untuk daftar langsung hotd0g yang lebih cepat. Di iOS 18 dan iOS 27.3 yang telah ditambal, WQ Files menampilkan daftar folder aplikasi melalui hotd0g alih-alih memindai semua file.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Penyiapan Lokal hotd0g: di iOS 18 dan iOS 27 hotd0g memerlukan bookmark FileProvider; iOS 15/16/17 tidak perlu. Dengan iCloud Drive nonaktif, pilih folder di bawah “Di iPhone Saya” sekali; folder yang dipilih tidak dibaca. Di tempat worse_query sudah berfungsi, ini opsional — hanya untuk daftar langsung hotd0g yang lebih cepat. Di iOS 18 dan iOS 27.3 yang telah ditambal, WQ Files menampilkan daftar folder aplikasi melalui hotd0g alih-alih memindai semua file.";
 "%@. The previous data was put back.%@" = "%@. Data sebelumnya telah dipulihkan.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, dan memulihkan data sebelumnya juga gagal (%@). Data itu ada di cadangan %@; lihat Log.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, dan memulihkan data sebelumnya juga gagal (%@). Data itu ada di cadangan %@; lihat Catatan.%@";
 "%@ Some selected backups may still exist." = "%@ Beberapa cadangan yang dipilih mungkin masih ada.";
 "Cannot inspect the backup manifest (errno %d)" = "Tidak dapat memeriksa manifes cadangan (errno %d)";
 "%@ is not a directory" = "%@ bukan direktori";
@@ -1376,8 +1379,8 @@
 "Flow" = "Alur";
 "Minimal" = "Minimalis";
 "WQ Files requires iOS 15 or later." = "WQ Files memerlukan iOS 15 atau lebih baru.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "tidak ada carrier FileProvider; pilih folder di bawah On My iPhone di hotd0g Local Setup";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "tidak ada carrier FileProvider, dan rute bookmark biasa ditolak pada versi iOS ini; pilih folder di bawah On My iPhone di hotd0g Local Setup";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "tidak ada carrier FileProvider; pilih folder di bawah “Di iPhone Saya” di hotd0g Local Setup";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "tidak ada carrier FileProvider, dan rute bookmark biasa ditolak pada versi iOS ini; pilih folder di bawah “Di iPhone Saya” di hotd0g Local Setup";
 "failed" = "gagal";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Daftar";
+"Icons" = "Ikon";
+"Thumbnails" = "Gambar Mini";
+"Back up, restore and clear are available when the scan is done." = "Cadangkan, pulihkan, dan hapus tersedia setelah pemindaian selesai.";
+"Share Names" = "Bagikan Nama";
+"Share Paths" = "Bagikan Path";
+"%@ (%@ on disk)" = "%@ (%@ di disk)";
+"On Disk" = "Di Disk";
+"Suggestions" = "Saran";
+"%lu more: keep typing to narrow them down" = "%lu lagi: terus ketik untuk mempersempitnya";
+"Copy %lu items" = "Salin %lu item";
+"Copying %lu items" = "Menyalin %lu item";
+"Items not copied: %lu of %lu.\n\n%@" = "Tidak tersalin: %lu dari %lu.\n\n%@";
+"Only files and folders can be copied." = "Hanya file dan folder yang dapat disalin.";
+"This Folder" = "Folder ini";
+"Subfolders" = "Subfolder";
+"Search this folder and subfolders" = "Cari di folder ini dan subfolder";
+"Show in Folder" = "Tampilkan di Folder";
+"Update to WQ Files %@" = "Perbarui ke WQ Files %@";
+"Install with TrollStore" = "Instal dengan TrollStore";
+"Download in Browser" = "Unduh di Browser";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“Instal dengan TrollStore” memerlukan Skema URL diaktifkan di pengaturan TrollStore; jika tidak, iOS membuka app Kaca Pembesar. “Unduh di Browser” menyimpan file .tipa untuk dibuka di TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Tidak disalin: %@ berisi perubahan database SQLite yang sama yang belum ada di %@, jadi salinan akan kehilangannya. Coba lagi setelah aplikasinya menyimpannya, biasanya setelah ditutup.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Tidak disalin: %@ milik database SQLite %@ dan hanya disalin bersamanya.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Ditemukan pemulihan yang terputus, tetapi jurnal pemulihannya tidak dapat dibaca. Jurnal itu disisihkan agar pemulihan baru berfungsi lagi. Data dari sebelum pemulihan itu disimpan di Cadangan.";
+"(The first %@ of %@ are shown.)" = "(Menampilkan %@ pertama dari %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Hanya awal nilai ini yang ditampilkan. Untuk melihat semuanya, ekspor hasilnya atau pilih bagian yang lebih pendek dengan SQL, misalnya substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Hanya awal nilai ini yang ditampilkan. Tampilkan semuanya? Teks yang sangat panjang mungkin perlu waktu untuk muncul.";
+"Show Whole Value" = "Tampilkan Seluruh Nilai";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Nilai ini terlalu besar untuk ditampilkan di sini. Ekspor tabelnya atau pilih bagian yang lebih pendek dengan SQL, misalnya substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Nilai tidak dapat dibaca. Mungkin nilainya sudah berubah; kembali dan buka barisnya lagi.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 tautan atau file khusus tidak ada di ZIP; ZIP tidak dapat menyimpannya.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu tautan atau file khusus tidak ada di ZIP; ZIP tidak dapat menyimpannya.";
+"%@ (%lu items left out)" = "%@ (%lu item dilewati)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Daftar properti terlalu besar untuk diberikan utuh ke skrip; skrip hanya melihat sebagian.";
+"No folder needed" = "Tidak perlu folder";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Tidak dapat memilih folder";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS menolak membuka pemilih folder: alat yang memasang WQ Files mengubah cara file dipilih, dan perubahan itu tidak berfungsi untuk folder. Pasang WQ Files tanpa opsi impor file tersebut, atau di LiveContainer aktifkan Fix File Import.";
+"%@ was removed from the Cache Cleaner" = "%@ dihapus dari Pembersih Cache";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Hanya baca: XML akan membulatkan tanggalnya ke detik. Edit di editor plist.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Tidak dihapus: %@ berisi perubahan database SQLite %@ yang belum ada di dalamnya. Hapus %@ saja: file-filenya dihapus dan dipulihkan bersama.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ dihapus, tetapi %@ dari database SQLite yang sama tidak dapat dihapus: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Tidak diimpor: %@ akan menjadi bagian dari database SQLite %@ yang sudah ada di sini. Impor bersama database-nya.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Tidak diganti: %@ berisi perubahan database SQLite %@ yang belum ada di dalamnya, dan perubahan itu akan diterapkan ke file yang diimpor. Hapus %@ dulu (file-filenya dihapus bersama), lalu impor.";
+"%@ appeared after the scan" = "%@ muncul setelah pemindaian";
+"%@ changed after the scan" = "%@ berubah setelah pemindaian";
+"%@ no longer has the scanned container identity" = "%@ tidak lagi memiliki identitas kontainer yang dipindai";
+"%@ has unsafe path ancestry" = "%@ memiliki jalur induk yang tidak aman";
+"identity changed" = "identitas berubah";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” ada di dalam %@, yang sudah dikosongkan Pembersih Cache untuk setiap app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” tumpang tindih dengan %@, yang sudah ada di Pembersih Cache untuk %@. Hapus itu dulu untuk menambahkan yang ini.";
+"Windows" = "Jendela";
+"New Window" = "Jendela Baru";
+"Open in New Window" = "Buka di Jendela Baru";
+"Close Window" = "Tutup Jendela";
+"Close Other Windows" = "Tutup Jendela Lain";
+"Too Many Windows" = "Terlalu Banyak Jendela";
+"You can have up to %lu windows. Close one to open another." = "Anda dapat memiliki hingga %lu jendela. Tutup satu untuk membuka yang lain.";
+"Windows with unsaved changes stay open." = "Jendela dengan perubahan yang belum disimpan tetap terbuka.";
+"Restore Windows" = "Pulihkan Jendela";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Pulihkan Jendela: semua jendela yang terbuka kembali saat WQ Files dibuka lagi. Jika nonaktif, hanya jendela di depan yang kembali, dan hanya dengan Buka Kembali Folder Terakhir.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Tidak diimpor: %@ tertinggal di sini dari basis data SQLite sebelumnya bernama %@, dan SQLite akan membacanya sebagai bagian dari file yang diimpor. Impor file dengan nama lain.";
+"Edit Order…" = "Ubah Urutan…";

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ selected in %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%@ atlasīts %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu vienumā</string>
+			<key>other</key>
+			<string>%lu vienumos</string>
+			<key>zero</key>
+			<string>%lu vienumos</string>
+		</dict>
+	</dict>
+	<key>%ld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>ld</string>
+			<key>one</key>
+			<string>%ld vienums</string>
+			<key>other</key>
+			<string>%ld vienumi</string>
+			<key>zero</key>
+			<string>%ld vienumi</string>
+		</dict>
+	</dict>
+	<key>%lu apps and extensions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu lietotne vai paplašinājums</string>
+			<key>other</key>
+			<string>%lu lietotnes un paplašinājumi</string>
+			<key>zero</key>
+			<string>%lu lietotnes un paplašinājumi</string>
+		</dict>
+	</dict>
+	<key>%lu apps · %@ of app data</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · %@ lietotņu datu</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu lietotne</string>
+			<key>other</key>
+			<string>%lu lietotnes</string>
+			<key>zero</key>
+			<string>%lu lietotnes</string>
+		</dict>
+	</dict>
+	<key>%lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu vienums</string>
+			<key>other</key>
+			<string>%lu vienumi</string>
+			<key>zero</key>
+			<string>%lu vienumi</string>
+		</dict>
+	</dict>
+	<key>%lu items · read-only</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@ · tikai lasāms</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu vienums</string>
+			<key>other</key>
+			<string>%lu vienumi</string>
+			<key>zero</key>
+			<string>%lu vienumi</string>
+		</dict>
+	</dict>
+	<key>%lu keys</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu atslēga</string>
+			<key>other</key>
+			<string>%lu atslēgas</string>
+			<key>zero</key>
+			<string>%lu atslēgas</string>
+		</dict>
+	</dict>
+	<key>Copy %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopēt %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu vienumu</string>
+			<key>other</key>
+			<string>%lu vienumus</string>
+			<key>zero</key>
+			<string>%lu vienumus</string>
+		</dict>
+	</dict>
+	<key>Copying %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopē %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu vienumu</string>
+			<key>other</key>
+			<string>%lu vienumus</string>
+			<key>zero</key>
+			<string>%lu vienumus</string>
+		</dict>
+	</dict>
+	<key>Delete %lu items?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Vai dzēst %#@n@?</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu vienumu</string>
+			<key>other</key>
+			<string>%lu vienumus</string>
+			<key>zero</key>
+			<string>%lu vienumus</string>
+		</dict>
+	</dict>
+	<key>Move %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Pārvietot %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu vienumu</string>
+			<key>other</key>
+			<string>%lu vienumus</string>
+			<key>zero</key>
+			<string>%lu vienumus</string>
+		</dict>
+	</dict>
+	<key>Moving %lu items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Pārvieto %#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lu</string>
+			<key>one</key>
+			<string>%lu vienumu</string>
+			<key>other</key>
+			<string>%lu vienumus</string>
+			<key>zero</key>
+			<string>%lu vienumus</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

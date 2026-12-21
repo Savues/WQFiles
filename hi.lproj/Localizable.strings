@@ -25,6 +25,7 @@
 "Backups" = "बैकअप";
 "Log" = "लॉग";
 "Home" = "होम";
+"Home (Apple’s app)" = "Home";
 "Loading…" = "लोड हो रहा है…";
 "Open As" = "इस रूप में खोलें";
 "Plist Editor" = "Plist संपादक";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · पहचानकर्ता नहीं";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · कंटेनर की पहचान उपलब्ध नहीं";
 "text" = "टेक्स्ट";
-"Home.Button" = "Home.Button";
 "Please wait…" = "कृपया प्रतीक्षा करें…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ उसी स्थान पर ओवरराइट होगा। पहले मौजूदा संस्करण का बैकअप Backups में लिया जाएगा।";
 "%@, %@" = "%@, %@";
@@ -848,7 +848,7 @@
 "They can't be found on this device (see Log for the reason)." = "वे इस डिवाइस पर नहीं मिल सके (कारण के लिए लॉग देखें)।";
 "Try Again" = "फिर कोशिश करें";
 "WQ Files can't work properly here" = "WQ Files यहाँ ठीक से काम नहीं कर सकता";
-"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "खाली या गलत सूचियाँ दिखाने के बजाय WQ Files यहाँ रुक गया। iOS का नया संस्करण इसका sandbox एक्सेस रोक सकता है; कृपया अपने डिवाइस और iOS संस्करण के साथ Log भेजें।";
+"WQ Files stopped here instead of showing empty or wrong lists. A new iOS version can block its sandbox access; please send the Log with your device and iOS version." = "खाली या गलत सूचियाँ दिखाने के बजाय WQ Files यहाँ रुक गया। iOS का नया संस्करण इसका sandbox एक्सेस रोक सकता है; कृपया अपने डिवाइस और iOS संस्करण के साथ लॉग भेजें।";
 "iOS %@ hasn't been tested with this version of WQ Files." = "iOS %@ का WQ Files के इस संस्करण के साथ परीक्षण नहीं हुआ है।";
 "iOS version" = "iOS संस्करण";
 "Reset Access Cache" = "एक्सेस कैश रीसेट करें";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "फ़ोल्डरों के अंदर खोजें…";
 "Search" = "खोजें";
 "Search stopped. Results may be incomplete." = "खोज रोक दी गई। परिणाम अधूरे हो सकते हैं।";
-"Search limit reached. Try a smaller folder or a more specific name." = "खोज की सीमा पूरी हो गई। छोटा फ़ोल्डर या अधिक विशिष्ट नाम आज़माएँ।";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "खोज सीमा पूरी हो गई। ⋯ मेनू में अधिक खोज सीमा चुनें या अधिक सटीक नाम आज़माएँ।";
 "Some items could not be searched." = "कुछ आइटम खोजे नहीं जा सके।";
 "No matching names." = "कोई मेल खाता नाम नहीं मिला।";
 "Searching… %lu items checked, %lu found" = "खोज जारी… %lu आइटम जाँचे, %lu मिले";
 "Largest Files" = "सबसे बड़ी फ़ाइलें";
 "Measuring… %lu items checked" = "माप जारी… %lu आइटम जाँचे";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "आइटम की सीमा पूरी हो गई: फ़ोल्डर का केवल एक हिस्सा मापा गया। छोटा फ़ोल्डर आज़माएँ।";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "आइटम सीमा पूरी हो गई: फ़ोल्डर का केवल एक हिस्सा मापा गया। ⋯ मेनू में अधिक खोज सीमा चुनें या छोटा फ़ोल्डर आज़माएँ।";
+"Search Limit" = "खोज सीमा";
+"No Limit" = "कोई सीमा नहीं";
+"Large folders can take a long time and a lot of memory." = "बड़े फ़ोल्डरों में बहुत समय और मेमोरी लग सकती है।";
 "The %lu largest of %lu items checked." = "जाँचे गए %lu आइटम में से %lu सबसे बड़े।";
 "No files." = "कोई फ़ाइल नहीं।";
 "Get Info" = "जानकारी प्राप्त करें";
@@ -962,7 +965,7 @@
 "Troubleshooting" = "समस्या निवारण";
 "Reset Access Cache: use it when folders stay empty or the startup check says sandbox access failed. It repairs WQ Files' own cache folder in its App Group; nothing is deleted." = "एक्सेस कैश रीसेट करें: जब फ़ोल्डर खाली रहें या स्टार्टअप जाँच sandbox एक्सेस विफल बताए, तब इसका इस्तेमाल करें। यह WQ Files के App Group में उसके अपने कैश फ़ोल्डर की मरम्मत करता है; कुछ भी नहीं हटाया जाता।";
 "Access Cache Reset" = "एक्सेस कैश रीसेट";
-"The access cache was repaired. If folders still stay empty, send the Log." = "एक्सेस कैश की मरम्मत हो गई। यदि फ़ोल्डर अब भी खाली हैं, तो Log भेजें।";
+"The access cache was repaired. If folders still stay empty, send the Log." = "एक्सेस कैश की मरम्मत हो गई। यदि फ़ोल्डर अब भी खाली हैं, तो लॉग भेजें।";
 "Plain Background" = "सादा बैकग्राउंड";
 "Plain Background: a plain black (or white) background instead of the colored one." = "सादा बैकग्राउंड: रंगीन बैकग्राउंड के बजाय सादा काला (या सफ़ेद) बैकग्राउंड।";
 "No access" = "एक्सेस नहीं है";
@@ -1067,7 +1070,7 @@
 "Empty Folder" = "खाली फ़ोल्डर";
 "There are no files or folders in here." = "यहाँ कोई फ़ाइल या फ़ोल्डर नहीं है।";
 "Empty" = "खाली";
-"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "एक्सेस कैश की मरम्मत के बाद भी जाँचे गए %lu ऐप फ़ोल्डरों में से कोई नहीं खुल सका। WQ Files का App Group साझा करने वाला दूसरा ऐप (उदाहरण के लिए LiveContainer) बाधा बन सकता है: उसे बंद करें, फिर Reset Access Cache और Try Again दबाएँ। समस्या बनी रहे तो Log भेजें।";
+"None of %lu sampled app folders could be opened, even after repairing the access cache. Another app that shares WQ Files' App Group (for example in LiveContainer) can get in the way: close it, then tap Reset Access Cache and Try Again. If it stays like this, send the Log." = "एक्सेस कैश की मरम्मत के बाद भी जाँचे गए %lu ऐप फ़ोल्डरों में से कोई नहीं खुल सका। WQ Files का App Group साझा करने वाला दूसरा ऐप (उदाहरण के लिए LiveContainer) बाधा बन सकता है: उसे बंद करें, फिर Reset Access Cache और Try Again दबाएँ। समस्या बनी रहे तो लॉग भेजें।";
 "Invert Selection" = "चयन उलटें";
 "%@ is not a regular file, so the restored database could open with other data. Remove it and restore again." = "%@ सामान्य फ़ाइल नहीं है, इसलिए पुनर्स्थापित डेटाबेस अन्य डेटा के साथ खुल सकता है। इसे हटाएँ और फिर पुनर्स्थापित करें।";
 "%@ could not be reset: %@" = "%@ रीसेट नहीं किया जा सका: %@";
@@ -1086,7 +1089,7 @@
 "From the inspector in %@. Tap a value to copy it." = "%@ में इंस्पेक्टर से। वैल्यू कॉपी करने के लिए टैप करें।";
 "Inspectors" = "इंस्पेक्टर";
 "No Custom Inspectors" = "कोई कस्टम इंस्पेक्टर नहीं";
-"No inspector is set up for .%@ files. Use one anyway?" = " .%@ फ़ाइलों के लिए कोई इंस्पेक्टर सेट नहीं है। फिर भी इस्तेमाल करें?";
+"No inspector is set up for .%@ files. Use one anyway?" = ".%@ फ़ाइलों के लिए कोई इंस्पेक्टर सेट नहीं है। फिर भी इस्तेमाल करें?";
 "Open Inspectors Folder" = "Inspectors फ़ोल्डर खोलें";
 "Row %lu of section %lu is not an object." = "सेक्शन %lu की पंक्ति %lu एक object नहीं है।";
 "Running the inspector…" = "इंस्पेक्टर चल रहा है…";
@@ -1184,7 +1187,7 @@
 "After a successful restore that backup is deleted (Keep Data Before Restore is off)." = "सफल पुनर्स्थापना के बाद वह बैकअप हटा दिया जाता है (पुनर्स्थापना से पहले डेटा रखें बंद है)।";
 "The App Group %@ holds the backup's files again. The data from before was not kept (Keep Data Before Restore is off)." = "App Group %@ में फिर से बैकअप की फ़ाइलें मौजूद हैं। पहले का डेटा सुरक्षित नहीं रखा गया (पुनर्स्थापना से पहले डेटा रखें बंद है)।";
 "The App Group %@ holds the backup's files again. The data from before is kept as backup %@.%@" = "App Group %@ में फिर से बैकअप की फ़ाइलें मौजूद हैं। पहले का डेटा बैकअप %@ के रूप में सुरक्षित रखा गया है।%@";
-"The copy doesn't match the original (%@); the Log lists every difference" = "कॉपी मूल (%@) से मेल नहीं खाती; Log में हर अंतर सूचीबद्ध है";
+"The copy doesn't match the original (%@); the Log lists every difference" = "कॉपी मूल (%@) से मेल नहीं खाती; लॉग में हर अंतर सूचीबद्ध है";
 "Release Notes" = "रिलीज़ नोट्स";
 "The app kept changing its files while they were copied. Close it (swipe it away in the app switcher), wait a moment and try again" = "कॉपी करते समय ऐप अपनी फ़ाइलें बदलता रहा। ऐप स्विचर में उसे ऊपर स्वाइप करके बंद करें, थोड़ी देर रुकें और फिर कोशिश करें।";
 "WQ Files Quit Unexpectedly" = "WQ Files अचानक बंद हो गया";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "ऐप समूह का बैकअप लें";
 "Back up ${bundleID}" = "ऐप डेटा का बैकअप लें: ${bundleID}";
 "Back up the App Group ${groupID}" = "ऐप समूह का बैकअप लें: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "ऐप समूह के फ़ोल्डर का बैकअप लेकर बैकअप फ़ोल्डर लौटाता है। कुछ ऐप अपना अधिकतर डेटा समूह में रखते हैं। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "ऐप के Documents और Library का बैकअप लेकर बैकअप फ़ोल्डर लौटाता है। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "ऐप समूह के फ़ोल्डर का बैकअप लेकर बैकअप फ़ोल्डर लौटाता है। कुछ ऐप अपना अधिकतर डेटा समूह में रखते हैं। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें पढ़ने दें + Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "ऐप के Documents और Library का बैकअप लेकर बैकअप फ़ोल्डर लौटाता है। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें पढ़ने दें + Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
 "Backup" = "बैकअप";
 "Clean App Caches" = "ऐप का कैश साफ़ करें";
 "Clean the caches of ${bundleID}" = "ऐप का कैश साफ़ करें: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (पंक्ति %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "बदला नहीं गया: %@ में उसी SQLite डेटाबेस के बदलाव हैं जो अभी %@ में नहीं हैं। इसकी केवल एक फ़ाइल को हटाने या उसका नाम बदलने से वे खो जाएँगे।";
 "This folder changed while it was being read. Reload the page." = "पढ़ते समय यह फ़ोल्डर बदल गया। पेज फिर से लोड करें।";
-"%@ (%lu unreadable items left out)" = "%@ (%lu न पढ़े जा सकने वाले आइटम छोड़े गए)";
 "Replace Existing Files" = "मौजूदा फ़ाइलें बदलें";
 "Replace Existing Files is off. Reload the page." = "“मौजूदा फ़ाइलें बदलें” बंद है। पेज दोबारा लोड करें।";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "फ़ाइलें यहाँ छोड़ें या “फ़ाइलें अपलोड करें” का उपयोग करें। उसी नाम की फ़ाइल बदल दी जाती है; पुरानी डिवाइस पर “फ़ाइल बैकअप” में रखी जाती है।";
@@ -1316,7 +1318,7 @@
 "Exclude" = "बाहर रखें";
 "Include" = "शामिल करें";
 "Hide in Apps and the Cache Cleaner" = "ऐप्स और कैश क्लीनर में छिपाएँ";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "बाहर रखे गए ऐप्स, ऐप्स और कैश क्लीनर में नहीं दिखते, इसलिए वे कभी साफ़ नहीं होते। किसी ऐप को फिर से शामिल करने के लिए उस पर टैप या स्वाइप करें।";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "बाहर रखी गई ऐप्स न ऐप्स में दिखती हैं न कैश क्लीनर में, और शॉर्टकट्स का “सभी ऐप्स का कैश साफ़ करें” उन्हें छोड़ देता है। “ऐप का कैश साफ़ करें” अब भी वह ऐप साफ़ करता है जिसका आप नाम देते हैं। फिर से शामिल करने के लिए किसी ऐप पर टैप करें या उस पर स्वाइप करें।";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "कोई ऐप बाहर नहीं रखा गया है। किसी ऐप को ऐप्स और कैश क्लीनर से बाहर रखने के लिए, वहाँ उसे दबाकर रखें और बाहर रखें चुनें।";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "स्वचालित";
 "hotd0g Local Setup" = "hotd0g लोकल सेटअप";
 "Ready" = "तैयार";
+"Not checked yet" = "अभी जाँचा नहीं गया";
 "Choose On My iPhone folder" = "“मेरे iPhone पर” फ़ोल्डर चुनें";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ने समय पर जवाब नहीं दिया। Siri शॉर्टकट सेवा धीमी या अटकी हुई हो सकती है: डिवाइस रीस्टार्ट करें (या, जेलब्रेक होने पर, siriactionsd बंद करें) और फिर से कोशिश करें; लॉग देखें।";
 "Access Route" = "पहुँच का तरीका";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "कौन-सा सैंडबॉक्स-एस्केप प्रिमिटिव फ़ाइलों तक पहुँचता है। ऑटोमैटिक worse_query का उपयोग करता है और hotd0g पर वापस जाता है; hotd0g को प्राथमिकता पहले hotd0g आज़माता है; केवल worse_query इसका कभी उपयोग नहीं करता। iOS 16/17/18 पर worse_query मौजूद नहीं है, इसलिए हमेशा hotd0g का उपयोग होता है (iOS 18 पर इसके लिए FileProvider कैरियर चाहिए; iOS 16/17 को किसी की ज़रूरत नहीं)। जहाँ worse_query काम करता है, hotd0g को प्राथमिकता तब भी worse_query का उपयोग करता रहता है जब hotd0g के पास कैरियर न हो, इसलिए यह कभी फ़ोल्डर नहीं माँगता।";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "कौन-सा सैंडबॉक्स-एस्केप प्रिमिटिव फ़ाइलों तक पहुँचता है। ऑटोमैटिक worse_query का उपयोग करता है और hotd0g पर वापस जाता है; hotd0g को प्राथमिकता पहले hotd0g आज़माता है; केवल worse_query इसका कभी उपयोग नहीं करता। iOS 15/16/17/18 पर worse_query मौजूद नहीं है, इसलिए हमेशा hotd0g का उपयोग होता है (iOS 18 पर इसके लिए FileProvider कैरियर चाहिए; iOS 15/16/17 को किसी की ज़रूरत नहीं)। जहाँ worse_query काम करता है, hotd0g को प्राथमिकता तब भी worse_query का उपयोग करता रहता है जब hotd0g के पास कैरियर न हो, इसलिए यह कभी फ़ोल्डर नहीं माँगता।";
 "hotd0g Can't Connect" = "hotd0g कनेक्ट नहीं हो सकता";
 "%@\n\nSee Log for details." = "%@\n\nविवरण के लिए Log देखें।";
 "Using worse_query" = "worse_query का उपयोग हो रहा है";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "hotd0g का परीक्षण";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Siri Shortcuts से कनेक्ट हो रहा है और ऐप फ़ोल्डर सूचीबद्ध कर रहा है…";
 "Set Up hotd0g Without iCloud" = "iCloud के बिना hotd0g सेट करें";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "On My iPhone के अंतर्गत कोई भी फ़ोल्डर चुनें। WQ Files hotd0g के लिए अपना FileProvider बुकमार्क सहेजता है; फ़ोल्डर स्वयं पढ़ा, कॉपी या बदला नहीं जाता। आपको यह फिर से केवल तब करना होगा जब सहेजा गया बुकमार्क काम करना बंद कर दे।";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "“मेरे iPhone पर” के अंतर्गत कोई भी फ़ोल्डर चुनें। WQ Files hotd0g के लिए अपना FileProvider बुकमार्क सहेजता है; फ़ोल्डर स्वयं पढ़ा, कॉपी या बदला नहीं जाता। आपको यह फिर से केवल तब करना होगा जब सहेजा गया बुकमार्क काम करना बंद कर दे।";
 "Choose Folder" = "फ़ोल्डर चुनें";
 "Local Setup Failed" = "लोकल सेटअप विफल";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "चुने गए आइटम ने FileProvider बुकमार्क प्रदान नहीं किया। On My iPhone या किसी अन्य फ़ाइल प्रदाता के अंतर्गत फ़ोल्डर चुनें। विवरण के लिए Log देखें।";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "चुने गए आइटम ने FileProvider बुकमार्क प्रदान नहीं किया। “मेरे iPhone पर” या किसी अन्य फ़ाइल प्रदाता के अंतर्गत फ़ोल्डर चुनें। विवरण के लिए Log देखें।";
 "hotd0g Still Can't Connect" = "hotd0g अब भी कनेक्ट नहीं हो सकता";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "कैरियर सहेजा गया, लेकिन hotd0g कोई फ़ोल्डर सूचीबद्ध नहीं कर सका: %@\n\nविवरण के लिए Log देखें।";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g लोकल सेटअप: iOS 18 और iOS 27 पर hotd0g को FileProvider बुकमार्क चाहिए; iOS 16/17 को किसी की ज़रूरत नहीं। iCloud Drive बंद होने पर, एक बार On My iPhone के अंतर्गत फ़ोल्डर चुनें; चुना गया फ़ोल्डर पढ़ा नहीं जाता। जहाँ worse_query पहले से काम करता है, यह वैकल्पिक है — केवल hotd0g की तेज़ सीधी सूची के लिए। iOS 18 और पैच किए गए iOS 27.3 पर, WQ Files सभी फ़ाइलों को स्कैन करने के बजाय hotd0g के माध्यम से ऐप फ़ोल्डर सूचीबद्ध करता है।";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g लोकल सेटअप: iOS 18 और iOS 27 पर hotd0g को FileProvider बुकमार्क चाहिए; iOS 15/16/17 को किसी की ज़रूरत नहीं। iCloud Drive बंद होने पर, एक बार “मेरे iPhone पर” के अंतर्गत फ़ोल्डर चुनें; चुना गया फ़ोल्डर पढ़ा नहीं जाता। जहाँ worse_query पहले से काम करता है, यह वैकल्पिक है — केवल hotd0g की तेज़ सीधी सूची के लिए। iOS 18 और पैच किए गए iOS 27.3 पर, WQ Files सभी फ़ाइलों को स्कैन करने के बजाय hotd0g के माध्यम से ऐप फ़ोल्डर सूचीबद्ध करता है।";
 "%@. The previous data was put back.%@" = "%@. पिछला डेटा वापस रखा गया।%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, और पिछला डेटा वापस रखना भी विफल रहा (%@)। यह बैकअप %@ में है; Log देखें।%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, और पिछला डेटा वापस रखना भी विफल रहा (%@)। यह बैकअप %@ में है; लॉग देखें।%@";
 "%@ Some selected backups may still exist." = "%@ चुने गए कुछ बैकअप अभी भी मौजूद हो सकते हैं।";
 "Cannot inspect the backup manifest (errno %d)" = "बैकअप मैनिफ़ेस्ट का निरीक्षण नहीं कर सकते (errno %d)";
 "%@ is not a directory" = "%@ कोई निर्देशिका नहीं है";
@@ -1376,8 +1379,8 @@
 "Flow" = "प्रवाह";
 "Minimal" = "न्यूनतम";
 "WQ Files requires iOS 15 or later." = "WQ Files के लिए iOS 15 या बाद का संस्करण आवश्यक है।";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "कोई FileProvider कैरियर नहीं; hotd0g Local Setup में On My iPhone के अंतर्गत फ़ोल्डर चुनें";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "कोई FileProvider कैरियर नहीं, और इस iOS संस्करण पर सादा बुकमार्क मार्ग अस्वीकार किया जाता है; hotd0g Local Setup में On My iPhone के अंतर्गत फ़ोल्डर चुनें";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "कोई FileProvider कैरियर नहीं; hotd0g Local Setup में “मेरे iPhone पर” के अंतर्गत फ़ोल्डर चुनें";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "कोई FileProvider कैरियर नहीं, और इस iOS संस्करण पर सादा बुकमार्क मार्ग अस्वीकार किया जाता है; hotd0g Local Setup में “मेरे iPhone पर” के अंतर्गत फ़ोल्डर चुनें";
 "failed" = "विफल";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "सूची";
+"Icons" = "आइकन";
+"Thumbnails" = "थंबनेल";
+"Back up, restore and clear are available when the scan is done." = "स्कैन पूरा होने पर बैकअप, रीस्टोर और साफ़ करना उपलब्ध होगा।";
+"Share Names" = "नाम शेयर करें";
+"Share Paths" = "पाथ शेयर करें";
+"%@ (%@ on disk)" = "%@ (डिस्क पर %@)";
+"On Disk" = "डिस्क पर";
+"Suggestions" = "सुझाव";
+"%lu more: keep typing to narrow them down" = "%lu और: इन्हें सीमित करने के लिए टाइप करते रहें";
+"Copy %lu items" = "%lu आइटम कॉपी करें";
+"Copying %lu items" = "%lu आइटम कॉपी हो रहे हैं";
+"Items not copied: %lu of %lu.\n\n%@" = "कॉपी नहीं हुए: %lu / %lu।\n\n%@";
+"Only files and folders can be copied." = "केवल फ़ाइलें और फ़ोल्डर कॉपी किए जा सकते हैं।";
+"This Folder" = "यह फ़ोल्डर";
+"Subfolders" = "सबफ़ोल्डर";
+"Search this folder and subfolders" = "इस फ़ोल्डर और सबफ़ोल्डर में खोजें";
+"Show in Folder" = "फ़ोल्डर में दिखाएँ";
+"Update to WQ Files %@" = "WQ Files %@ पर अपडेट करें";
+"Install with TrollStore" = "TrollStore से इंस्टॉल करें";
+"Download in Browser" = "ब्राउज़र में डाउनलोड करें";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "“TrollStore से इंस्टॉल करें” के लिए TrollStore की सेटिंग्स में URL स्कीम चालू होनी चाहिए; वरना iOS मैग्निफ़ायर ऐप खोलता है। “ब्राउज़र में डाउनलोड करें” .tipa फ़ाइल सहेजता है ताकि उसे TrollStore में खोला जा सके।";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "कॉपी नहीं हुआ: %@ में उसी SQLite डेटाबेस के ऐसे बदलाव हैं जो अभी %@ में नहीं हैं, इसलिए कॉपी में वे नहीं होंगे। उसकी ऐप के उन्हें सहेजने के बाद, आमतौर पर बंद होने के बाद, फिर कोशिश करें।";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "कॉपी नहीं हुआ: %@ SQLite डेटाबेस %@ का हिस्सा है और केवल उसके साथ ही कॉपी होता है।";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "एक अधूरा रिस्टोर मिला, लेकिन उसका रिकवरी जर्नल पढ़ा नहीं जा सकता। उसे अलग रख दिया गया ताकि नए रिस्टोर फिर से काम करें। उस रिस्टोर से पहले का डेटा बैकअप में रखा है।";
+"(The first %@ of %@ are shown.)" = "(पहले %@ दिखाए गए हैं; कुल %@ है।)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "इस मान की केवल शुरुआत दिखाई गई है। पूरा देखने के लिए परिणाम एक्सपोर्ट करें या SQL से छोटा हिस्सा चुनें, जैसे substr(c, 1, 100000)।";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "इस मान की केवल शुरुआत दिखाई गई है। पूरा दिखाएँ? बहुत लंबे टेक्स्ट को दिखने में थोड़ा समय लग सकता है।";
+"Show Whole Value" = "पूरा मान दिखाएँ";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "यह मान यहाँ दिखाने के लिए बहुत बड़ा है। टेबल एक्सपोर्ट करें या SQL से छोटा हिस्सा चुनें, जैसे substr(c, 1, 100000)।";
+"The value could not be read. It may have changed; go back and open the row again." = "मान पढ़ा नहीं जा सका। शायद यह बदल गया है; वापस जाएँ और पंक्ति फिर से खोलें।";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 लिंक या विशेष फ़ाइल ZIP में नहीं है; ZIP उसे नहीं रख सकता।";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu लिंक या विशेष फ़ाइलें ZIP में नहीं हैं; ZIP उन्हें नहीं रख सकता।";
+"%@ (%lu items left out)" = "%@ (%lu आइटम छोड़े गए)";
+"The property list was too large to pass to the script whole; it saw part of it." = "प्रॉपर्टी लिस्ट स्क्रिप्ट को पूरी देने के लिए बहुत बड़ी थी; उसने उसका केवल एक हिस्सा देखा।";
+"No folder needed" = "फ़ोल्डर की आवश्यकता नहीं";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "फ़ोल्डर नहीं चुना जा सकता";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS ने फ़ोल्डर चुनने वाला खोलने से मना कर दिया: जिस टूल ने WQ Files इंस्टॉल किया, वह फ़ाइलें चुनने का तरीका बदलता है, और यह बदलाव फ़ोल्डरों के लिए काम नहीं करता। WQ Files को फ़ाइल इंपोर्ट के इस विकल्प के बिना इंस्टॉल करें, या LiveContainer में Fix File Import चालू करें।";
+"%@ was removed from the Cache Cleaner" = "%@ को Cache Cleaner से हटा दिया गया";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "केवल पढ़ने के लिए: XML इसकी तारीखों को सेकंड तक राउंड कर देगा। इसे plist एडिटर में संपादित करें।";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "हटाया नहीं गया: %@ में SQLite डेटाबेस %@ के ऐसे बदलाव हैं जो अभी उसमें नहीं हैं। इसके बजाय %@ हटाएँ: उसकी फ़ाइलें एक साथ हटाई और बहाल की जाती हैं।";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ हटा दिया गया, लेकिन उसी SQLite डेटाबेस का %@ हटाया नहीं जा सका: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "आयात नहीं हुआ: %@ यहाँ पहले से मौजूद SQLite डेटाबेस %@ का हिस्सा बन जाता। इसे इसके डेटाबेस के साथ आयात करें।";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "बदला नहीं गया: %@ में SQLite डेटाबेस %@ के ऐसे बदलाव हैं जो अभी उसमें नहीं हैं, और वे आयात की गई फ़ाइल पर लागू हो जाते। पहले %@ हटाएँ (उसकी फ़ाइलें एक साथ हटती हैं), फिर आयात करें।";
+"%@ appeared after the scan" = "%@ स्कैन के बाद दिखाई दिया";
+"%@ changed after the scan" = "%@ स्कैन के बाद बदल गया";
+"%@ no longer has the scanned container identity" = "%@ की अब स्कैन की गई कंटेनर पहचान नहीं है";
+"%@ has unsafe path ancestry" = "%@ का पैरेंट पाथ असुरक्षित है";
+"identity changed" = "पहचान बदल गई";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "“%@” %@ के अंदर है, जिसे Cache Cleaner पहले से हर ऐप के लिए खाली करता है।";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "“%@” %@ से ओवरलैप करता है, जो %@ के लिए पहले से Cache Cleaner में है। इसे जोड़ने के लिए पहले उसे हटाएँ।";
+"Windows" = "विंडो";
+"New Window" = "नई विंडो";
+"Open in New Window" = "नई विंडो में खोलें";
+"Close Window" = "विंडो बंद करें";
+"Close Other Windows" = "अन्य विंडो बंद करें";
+"Too Many Windows" = "बहुत अधिक विंडो";
+"You can have up to %lu windows. Close one to open another." = "आप अधिकतम %lu विंडो रख सकते हैं। दूसरी खोलने के लिए एक बंद करें।";
+"Windows with unsaved changes stay open." = "बिना सहेजे बदलावों वाली विंडो खुली रहती हैं।";
+"Restore Windows" = "विंडो बहाल करें";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "विंडो बहाल करें: WQ Files फिर से शुरू होने पर सभी खुली विंडो वापस आती हैं। बंद होने पर सिर्फ़ सामने वाली विंडो वापस आती है, और वह भी सिर्फ़ \"पिछला फ़ोल्डर फिर खोलें\" चालू होने पर।";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "इम्पोर्ट नहीं हुआ: %@ यहाँ %@ नाम के पुराने SQLite डेटाबेस से बचा रह गया है, और SQLite इसे इम्पोर्ट की गई फ़ाइल का हिस्सा मानकर पढ़ेगा। फ़ाइल को किसी दूसरे नाम से इम्पोर्ट करें।";
+"Edit Order…" = "क्रम बदलें…";

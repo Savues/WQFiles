@@ -94,6 +94,30 @@ int main(void)
         valueOf(db, 5, &kind); check(kind == SQLITE_NULL, @"null kind");
         valueOf(db, 6, &kind); check(kind == SQLITE_INTEGER, @"integer kind");
 
+        // Phase 4: long TEXT is decoded only up to the cap, cut on a UTF-8
+        // character boundary, and marked so it isn't edited cut.
+        {
+            NSMutableData *big = [NSMutableData new];
+            const char *e = "\xc3\xa9";   // é, two bytes
+            for (int i = 0; i < kWQSQLiteDetailCap; i++) [big appendBytes:e length:2];
+            insertText(db, 8, big.bytes, (int)big.length);
+            shown = valueOf(db, 8, &kind);
+            NSString *firstLine = [shown componentsSeparatedByString:@"…"].firstObject;
+            check(kind == WQSQLiteTextCut && firstLine.length == (NSUInteger)kWQSQLiteDetailCap / 2,
+                  @"long text in details: cut at the cap on a character boundary, marked cut");
+            sqlite3_stmt *stmt = NULL;
+            sqlite3_prepare_v2(db, "SELECT v FROM t WHERE id = 8", -1, &stmt, NULL);
+            sqlite3_step(stmt);
+            NSString *preview = wq_sqlite_value(stmt, 0, NO, &kind);
+            check(kind == WQSQLiteTextCut && preview.length == 201, @"long text in a list: 200 characters and …");
+            NSString *whole = wq_sqlite_value_capped(stmt, 0, YES, 0, &kind);
+            check(kind == SQLITE_TEXT && whole.length == (NSUInteger)kWQSQLiteDetailCap, @"Show Whole Value reads it all, editable");
+            sqlite3_finalize(stmt);
+            insertText(db, 9, "short", 5);
+            shown = valueOf(db, 9, &kind);
+            check(kind == SQLITE_TEXT && [shown isEqualToString:@"short"], @"short text is not marked cut");
+        }
+
         // --- CSV: escaped headers, exact values ---
         NSString *csv = [base stringByAppendingPathComponent:@"a.csv"];
         NSString *error = nil;
@@ -117,6 +141,24 @@ int main(void)
         NSData *got = [NSData dataWithContentsOfFile:csv2];
         NSData *wantData = [NSData dataWithBytes:want length:sizeof want - 1];
         check([got isEqualToData:wantData], @"values exact: doubles round-trip, quotes doubled, blob base64, raw text bytes kept");
+        // A blob over several 48 KB pieces encodes as one Base64 text, and
+        // an empty blob as "base64:" (review de650ed).
+        for (NSNumber *size in @[@0, @1, @49152, @49153, @200000]) {
+            NSMutableData *blob = [NSMutableData dataWithLength:size.unsignedIntegerValue];
+            for (NSUInteger i = 0; i < blob.length; i++) ((uint8_t *)blob.mutableBytes)[i] = (uint8_t)(i * 31 + 7);
+            sqlite3_stmt *ins = NULL;
+            exec(db, "DROP TABLE IF EXISTS big; CREATE TABLE big(b BLOB)");
+            sqlite3_prepare_v2(db, "INSERT INTO big VALUES (?)", -1, &ins, NULL);
+            sqlite3_bind_blob(ins, 1, blob.bytes, (int)blob.length, SQLITE_TRANSIENT);
+            sqlite3_step(ins);
+            sqlite3_finalize(ins);
+            NSString *bigCSV = [base stringByAppendingPathComponent:[NSString stringWithFormat:@"big-%@.csv", size]];
+            error = nil;
+            check(wq_sqlite_export_csv(db, @"SELECT b FROM big", bigCSV, nil, &error), @"export a blob");
+            NSString *line = [NSString stringWithFormat:@"b\r\nbase64:%@\r\n", [blob base64EncodedStringWithOptions:0]];
+            check([[NSData dataWithContentsOfFile:bigCSV] isEqualToData:[line dataUsingEncoding:NSUTF8StringEncoding]],
+                  [NSString stringWithFormat:@"a %@-byte blob encodes like one Base64 text", size]);
+        }
 
         // --- Failures leave nothing behind ---
         exec(db, "CREATE TABLE w(x INTEGER)");
@@ -133,6 +175,19 @@ int main(void)
         error = nil;
         check(!wq_sqlite_export_csv(db, @"SELECT x FROM w", csv3, ^BOOL { return YES; }, &error) && ![fm fileExistsAtPath:csv3],
               @"a cancelled export removes the partial file");
+        // A cancel ends one long step, not only between rows (review
+        // de650ed): this query needs a billion steps before its one row.
+        error = nil;
+        __block int polls = 0;
+        NSDate *started = NSDate.date;
+        check(!wq_sqlite_export_csv(db, @"WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 1000000000) SELECT count(*) FROM n",
+                                    csv3, ^BOOL { return ++polls > 50; }, &error) &&
+              [error isEqualToString:@"Cancelled"] && ![fm fileExistsAtPath:csv3] && -started.timeIntervalSinceNow < 5,
+              @"a cancel interrupts a long step");
+        sqlite3_stmt *after = NULL;
+        check(sqlite3_prepare_v2(db, "SELECT count(*) FROM w", -1, &after, NULL) == SQLITE_OK && sqlite3_step(after) == SQLITE_ROW,
+              @"the connection works after the cancel (no progress handler left)");
+        sqlite3_finalize(after);
         error = nil;
         check(!wq_sqlite_export_csv(db, @"DELETE FROM w", csv3, nil, &error) && ![fm fileExistsAtPath:csv3] &&
               [[NSData dataWithContentsOfFile:csv] isEqualToData:expected] == YES, @"writing statements are refused");

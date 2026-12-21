@@ -25,6 +25,7 @@
 "Backups" = "Biztonsági mentések";
 "Log" = "Napló";
 "Home" = "Kezdőlap";
+"Home (Apple’s app)" = "Otthon";
 "Loading…" = "Betöltés…";
 "Open As" = "Megnyitás másként";
 "Plist Editor" = "Plist-szerkesztő";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · nincs azonosító";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · a konténer azonossága nem érhető el";
 "text" = "szöveg";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Kis türelmet…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ helyben felülírásra kerül. Előbb biztonsági másolat készül az aktuális verzióról.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Keresés a mappákban…";
 "Search" = "Keresés";
 "Search stopped. Results may be incomplete." = "A keresés leállt. Az eredmények hiányosak lehetnek.";
-"Search limit reached. Try a smaller folder or a more specific name." = "A keresési korlát elérve. Próbáljon kisebb mappát vagy pontosabb nevet.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Elérted a keresési korlátot. Válassz nagyobb keresési korlátot a ⋯ menüben, vagy próbálj pontosabb nevet.";
 "Some items could not be searched." = "Néhány elem nem kereshető.";
 "No matching names." = "Nincs egyező név.";
 "Searching… %lu items checked, %lu found" = "Keresés… %lu elem ellenőrizve, %lu találat";
 "Largest Files" = "Legnagyobb fájlok";
 "Measuring… %lu items checked" = "Mérés… %lu elem ellenőrizve";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Az elemlimit elérve: a mappának csak egy része lett megmérve. Próbáljon kisebb mappát.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Elérted az elemkorlátot: a mappának csak egy részét mérte meg. Válassz nagyobb keresési korlátot a ⋯ menüben, vagy próbálj kisebb mappát.";
+"Search Limit" = "Keresési korlát";
+"No Limit" = "Nincs korlát";
+"Large folders can take a long time and a lot of memory." = "A nagy mappák sok időt és memóriát igényelhetnek.";
 "The %lu largest of %lu items checked." = "A %lu legnagyobb a %lu ellenőrzött elemből.";
 "No files." = "Nincsenek fájlok.";
 "Get Info" = "Információk";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Alkalmazáscsoport biztonsági mentése";
 "Back up ${bundleID}" = "Alkalmazásadatok biztonsági mentése: ${bundleID}";
 "Back up the App Group ${groupID}" = "Alkalmazáscsoport biztonsági mentése: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Biztonsági mentést készít az alkalmazáscsoport mappájáról, és visszaadja a mentés mappáját. Egyes alkalmazások adataik nagy részét csoportban tartják. A WQ Files beállításaiban be kell kapcsolni: „A Parancsok módosíthatják a fájlokat”.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Biztonsági mentést készít egy alkalmazás Documents és Library mappájáról, és visszaadja a mentés mappáját. A WQ Files beállításaiban be kell kapcsolni: „A Parancsok módosíthatják a fájlokat”.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Biztonsági mentést készít az alkalmazáscsoport mappájáról, és visszaadja a mentés mappáját. Egyes alkalmazások adataik nagy részét csoportban tartják. A WQ Files beállításaiban be kell kapcsolni: „A Parancsok olvashatják a fájlokat + A Parancsok módosíthatják a fájlokat”.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Biztonsági mentést készít egy alkalmazás Documents és Library mappájáról, és visszaadja a mentés mappáját. A WQ Files beállításaiban be kell kapcsolni: „A Parancsok olvashatják a fájlokat + A Parancsok módosíthatják a fájlokat”.";
 "Backup" = "Biztonsági mentés";
 "Clean App Caches" = "Alkalmazás gyorsítótárának ürítése";
 "Clean the caches of ${bundleID}" = "Alkalmazás gyorsítótárának ürítése: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (%@. sor)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nem változott: a(z) %@ olyan módosításokat tartalmaz ugyanabból az SQLite-adatbázisból, amelyek még nincsenek a(z) %@ fájlban. Ha csak az egyik fájlját helyezed át vagy nevezed át, elvesznek.";
 "This folder changed while it was being read. Reload the page." = "Ez a mappa olvasás közben megváltozott. Töltsd be újra az oldalt.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu olvashatatlan elem kihagyva)";
 "Replace Existing Files" = "Meglévő fájlok cseréje";
 "Replace Existing Files is off. Reload the page." = "A(z) „Meglévő fájlok cseréje” ki van kapcsolva. Töltse újra az oldalt.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Húzza ide a fájlokat, vagy használja a(z) „Fájlok feltöltése” gombot. Az azonos nevű fájl lecserélődik; a régi megmarad a(z) „Fájlmentések” részben az eszközön.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Kizárás";
 "Include" = "Bevonás";
 "Hide in Apps and the Cache Cleaner" = "Elrejtés az Alkalmazásokban és a Gyorsítótár-tisztítóban";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "A kizárt alkalmazások nem jelennek meg az Alkalmazásokban és a Gyorsítótár-tisztítóban, így soha nem lesznek tisztítva. Koppints egy alkalmazásra, vagy húzd el rajta az ujjad, hogy újra bevond.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "A kizárt appok nem jelennek meg az Appokban és a Gyorsítótár-tisztítóban, és a Parancsok „Minden app gyorsítótárának ürítése” művelete kihagyja őket. A „Alkalmazás gyorsítótárának ürítése” továbbra is megtisztítja a megnevezett appot. Koppints egy appra vagy húzd el rajta az ujjad, hogy újra belevedd.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Nincsenek kizárt alkalmazások. Ha egy alkalmazást ki szeretnél hagyni az Alkalmazásokból és a Gyorsítótár-tisztítóból, tartsd rajta az ujjad, és válaszd a Kizárás lehetőséget.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Automatikus";
 "hotd0g Local Setup" = "hotd0g helyi beállítása";
 "Ready" = "Kész";
+"Not checked yet" = "Még nincs ellenőrizve";
 "Choose On My iPhone folder" = "Mappa kiválasztása a „Saját iPhone-on” helyen";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "A hotd0g nem válaszolt időben. Lehet, hogy a Siri-parancsok szolgáltatás lassú vagy elakadt: indítsa újra az eszközt (vagy jailbreakelt eszközön állítsa le a siriactionsd-t), és próbálja újra; nézze meg a Naplót.";
 "Access Route" = "Hozzáférési út";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Melyik sandbox-megkerülési primitív éri el a fájlokat. Az Automatikus a worse_query-t használja, és a hotd0g-ra esik vissza; a hotd0g előnyben először a hotd0g-t próbálja; a csak worse_query soha nem használja. iOS 16/17/18 esetén a worse_query nem létezik, ezért mindig a hotd0g-t használja (iOS 18 esetén FileProvider-hordozó kell neki; iOS 16/17 esetén semmi). Ahol a worse_query működik, a hotd0g előnyben tovább használja a worse_query-t, ha a hotd0g-nak nincs hordozója, így soha nem kér mappát.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Melyik sandbox-megkerülési primitív éri el a fájlokat. Az Automatikus a worse_query-t használja, és a hotd0g-ra esik vissza; a hotd0g előnyben először a hotd0g-t próbálja; a csak worse_query soha nem használja. iOS 15/16/17/18 esetén a worse_query nem létezik, ezért mindig a hotd0g-t használja (iOS 18 esetén FileProvider-hordozó kell neki; iOS 15/16/17 esetén semmi). Ahol a worse_query működik, a hotd0g előnyben tovább használja a worse_query-t, ha a hotd0g-nak nincs hordozója, így soha nem kér mappát.";
 "hotd0g Can't Connect" = "hotd0g: nem sikerül a csatlakozás";
 "%@\n\nSee Log for details." = "%@\n\nA részleteket lásd a Logban.";
 "Using worse_query" = "worse_query használata";
@@ -1354,15 +1357,15 @@
 "Testing hotd0g" = "hotd0g tesztelése";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Csatlakozás a Siri Shortcuts szolgáltatáshoz és az appmappák felsorolása…";
 "Set Up hotd0g Without iCloud" = "A hotd0g beállítása iCloud nélkül";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Válasszon bármelyik mappát az On My iPhone alatt. A WQ Files elmenti a hotd0g FileProvider-jelölőjét; maga a mappa nem lesz olvasva, másolva vagy módosítva. Ezt csak akkor kell megismételnie, ha a mentett jelölő már nem működik.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Válasszon bármelyik mappát az „Saját iPhone-on” alatt. A WQ Files elmenti a hotd0g FileProvider-jelölőjét; maga a mappa nem lesz olvasva, másolva vagy módosítva. Ezt csak akkor kell megismételnie, ha a mentett jelölő már nem működik.";
 "Choose Folder" = "Mappa kiválasztása";
 "Local Setup Failed" = "A helyi beállítás nem sikerült";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "A kiválasztott elem nem adott FileProvider-jelölőt. Válasszon mappát az On My iPhone alatt vagy egy másik fájlszolgáltatónál. A részleteket lásd a Logban.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "A kiválasztott elem nem adott FileProvider-jelölőt. Válasszon mappát az „Saját iPhone-on” alatt vagy egy másik fájlszolgáltatónál. A részleteket lásd a Logban.";
 "hotd0g Still Can't Connect" = "a hotd0g továbbra sem tud csatlakozni";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "A hordozó elmentve, de a hotd0g nem tudta felsorolni a mappát: %@\n\nA részleteket lásd a Logban.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g helyi beállítás: iOS 18 és iOS 27 esetén a hotd0g-nak FileProvider-jelölő kell; iOS 16/17 esetén nem kell. Ha az iCloud Drive ki van kapcsolva, egyszer válasszon mappát az On My iPhone alatt; a kiválasztott mappa nem lesz olvasva. Ahol a worse_query már működik, ez nem kötelező — csak a hotd0g gyorsabb közvetlen listázásához. iOS 18 és a javított iOS 27.3 esetén a WQ Files a hotd0g-n keresztül listázza az appmappákat, nem pedig az összes fájlt vizsgálja át.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0g helyi beállítás: iOS 18 és iOS 27 esetén a hotd0g-nak FileProvider-jelölő kell; iOS 15/16/17 esetén nem kell. Ha az iCloud Drive ki van kapcsolva, egyszer válasszon mappát az „Saját iPhone-on” alatt; a kiválasztott mappa nem lesz olvasva. Ahol a worse_query már működik, ez nem kötelező — csak a hotd0g gyorsabb közvetlen listázásához. iOS 18 és a javított iOS 27.3 esetén a WQ Files a hotd0g-n keresztül listázza az appmappákat, nem pedig az összes fájlt vizsgálja át.";
 "%@. The previous data was put back.%@" = "%@. Az előző adatok visszaállítva.%@";
-"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, és az előző adatok visszaállítása is meghiúsult (%@). Ezek a(z) %@ biztonsági mentésben vannak; lásd a Logot.%@";
+"%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, és az előző adatok visszaállítása is meghiúsult (%@). Ezek a(z) %@ biztonsági mentésben vannak; lásd a Naplót.%@";
 "%@ Some selected backups may still exist." = "%@ Néhány kiválasztott biztonsági mentés még létezhet.";
 "Cannot inspect the backup manifest (errno %d)" = "A biztonsági mentés jegyzéke nem vizsgálható meg (errno %d)";
 "%@ is not a directory" = "A(z) %@ nem mappa";
@@ -1376,8 +1379,8 @@
 "Flow" = "Folyamat";
 "Minimal" = "Minimális";
 "WQ Files requires iOS 15 or later." = "A WQ Files iOS 15-öt vagy újabbat igényel.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nincs FileProvider-hordozó; válasszon mappát az On My iPhone alatt a hotd0g helyi beállításában";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nincs FileProvider-hordozó, és az egyszerű jelölőútvonal elutasított ezen az iOS-verzión; válasszon mappát az On My iPhone alatt a hotd0g helyi beállításában";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "nincs FileProvider-hordozó; válasszon mappát az „Saját iPhone-on” alatt a hotd0g helyi beállításában";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "nincs FileProvider-hordozó, és az egyszerű jelölőútvonal elutasított ezen az iOS-verzión; válasszon mappát az „Saját iPhone-on” alatt a hotd0g helyi beállításában";
 "failed" = "meghiúsult";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Lista";
+"Icons" = "Ikonok";
+"Thumbnails" = "Bélyegképek";
+"Back up, restore and clear are available when the scan is done." = "A mentés, a visszaállítás és a törlés a vizsgálat végeztével érhető el.";
+"Share Names" = "Nevek megosztása";
+"Share Paths" = "Elérési utak megosztása";
+"%@ (%@ on disk)" = "%@ (%@ a lemezen)";
+"On Disk" = "A lemezen";
+"Suggestions" = "Javaslatok";
+"%lu more: keep typing to narrow them down" = "Még %lu: gépeljen tovább a szűkítéshez";
+"Copy %lu items" = "%lu elem másolása";
+"Copying %lu items" = "%lu elem másolása folyamatban";
+"Items not copied: %lu of %lu.\n\n%@" = "Nem másolt elemek: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "Csak fájlok és mappák másolhatók.";
+"This Folder" = "Ez a mappa";
+"Subfolders" = "Almappák";
+"Search this folder and subfolders" = "Keresés a mappában és almappáiban";
+"Show in Folder" = "Megjelenítés a mappában";
+"Update to WQ Files %@" = "Frissítés erre: WQ Files %@";
+"Install with TrollStore" = "Telepítés TrollStore-ral";
+"Download in Browser" = "Letöltés böngészőben";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "A „Telepítés TrollStore-ral” működéséhez be kell kapcsolni az URL-sémát a TrollStore beállításaiban; különben az iOS a Nagyító appot nyitja meg. A „Letöltés böngészőben” elmenti a .tipa fájlt, amelyet a TrollStore-ban lehet megnyitni.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Nincs másolva: %@ ugyanannak az SQLite-adatbázisnak olyan módosításait tartalmazza, amelyek még nincsenek benne ebben: %@, így a másolatból hiányoznának. Próbáld újra, ha az app már elmentette őket, általában bezárás után.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Nincs másolva: %@ a(z) %@ SQLite-adatbázishoz tartozik, és csak azzal együtt másolható.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Megszakadt visszaállítás található, de a helyreállítási naplója nem olvasható. Félre lett téve, így az új visszaállítások újra működnek. A visszaállítás előtti adatok megmaradnak a Mentésekben.";
+"(The first %@ of %@ are shown.)" = "(Az első %@ látható ennyiből: %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ennek az értéknek csak az eleje látható. A teljes érték megtekintéséhez exportáld az eredményt, vagy válassz ki SQL-lel egy rövidebb részt, például substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Ennek az értéknek csak az eleje látható. Megjelenjen a teljes érték? A nagyon hosszú szöveg megjelenése eltarthat egy ideig.";
+"Show Whole Value" = "Teljes érték megjelenítése";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Ez az érték túl nagy ahhoz, hogy itt megjelenjen. Exportáld a táblát, vagy válassz ki SQL-lel egy rövidebb részt, például substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Az értéket nem sikerült beolvasni. Lehet, hogy megváltozott; lépj vissza, és nyisd meg újra a sort.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 hivatkozás vagy speciális fájl nincs a ZIP-ben; a ZIP nem tudja tárolni.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu hivatkozás vagy speciális fájl nincs a ZIP-ben; a ZIP nem tudja tárolni őket.";
+"%@ (%lu items left out)" = "%@ (%lu elem kimaradt)";
+"The property list was too large to pass to the script whole; it saw part of it." = "A tulajdonságlista túl nagy volt ahhoz, hogy egészben átadjuk a szkriptnek; csak egy részét látta.";
+"No folder needed" = "Nincs szükség mappára";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Nem lehet mappát választani";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "Az iOS nem nyitotta meg a mappaválasztót: az eszköz, amellyel a WQ Files telepítve lett, megváltoztatja a fájlok kiválasztását, és ez a változtatás mappákkal nem működik. Telepítsd a WQ Files-t e fájlimportálási beállítás nélkül, vagy a LiveContainerben kapcsold be a Fix File Import opciót.";
+"%@ was removed from the Cache Cleaner" = "%@ el lett távolítva a Gyorsítótár-tisztítóból";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Csak olvasható: az XML másodpercre kerekítené a dátumokat. Szerkessze a plist-szerkesztőben.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Nincs törölve: %@ a(z) %@ SQLite-adatbázis olyan módosításait tárolja, amelyek még nincsenek benne. Inkább a(z) %@ fájlt törölje: a fájljai együtt törlődnek és együtt állnak vissza.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ törölve, de a(z) %@ ugyanabból az SQLite-adatbázisból nem törölhető: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Nincs importálva: %@ a(z) %@ SQLite-adatbázis része lenne, amely már itt van. Importálja az adatbázisával együtt.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Nincs lecserélve: %@ a(z) %@ SQLite-adatbázis olyan módosításait tárolja, amelyek még nincsenek benne, és ezek az importált fájlra kerülnének. Először törölje a(z) %@ fájlt (a fájljai együtt törlődnek), majd importáljon.";
+"%@ appeared after the scan" = "%@ a vizsgálat után jelent meg";
+"%@ changed after the scan" = "%@ a vizsgálat után megváltozott";
+"%@ no longer has the scanned container identity" = "%@ már nem a vizsgált tárolóhoz tartozik";
+"%@ has unsafe path ancestry" = "%@ szülőútvonala nem biztonságos";
+"identity changed" = "az azonosító megváltozott";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "„%@” a(z) %@ mappában van, amelyet a Gyorsítótár-tisztító már minden appnál kiürít.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "„%@” átfedésben van ezzel: %@, amely már a Gyorsítótár-tisztítóban van ehhez: %@. Előbb távolítsa el, hogy ezt hozzáadhassa.";
+"Windows" = "Ablakok";
+"New Window" = "Új ablak";
+"Open in New Window" = "Megnyitás új ablakban";
+"Close Window" = "Ablak bezárása";
+"Close Other Windows" = "A többi ablak bezárása";
+"Too Many Windows" = "Túl sok ablak";
+"You can have up to %lu windows. Close one to open another." = "Legfeljebb %lu ablak lehet nyitva. Zárjon be egyet, hogy újat nyisson.";
+"Windows with unsaved changes stay open." = "A nem mentett módosításokat tartalmazó ablakok nyitva maradnak.";
+"Restore Windows" = "Ablakok visszaállítása";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Ablakok visszaállítása: minden nyitott ablak visszatér, amikor a WQ Files újra elindul. Kikapcsolva csak az elöl lévő ablak tér vissza, és csak az „Utolsó mappa újbóli megnyitása” bekapcsolásával.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Nincs importálva: %@ egy korábbi, %@ nevű SQLite-adatbázisból maradt itt, és az SQLite az importált fájl részeként olvasná. Importáld a fájlt más néven.";
+"Edit Order…" = "Sorrend szerkesztése…";

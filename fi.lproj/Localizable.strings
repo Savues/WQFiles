@@ -25,6 +25,7 @@
 "Backups" = "Varmuuskopiot";
 "Log" = "Loki";
 "Home" = "Koti";
+"Home (Apple’s app)" = "Koti";
 "Loading…" = "Ladataan…";
 "Open As" = "Avaa muodossa";
 "Plist Editor" = "Plist-muokkain";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · ei tunnistetta";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · säilön identiteetti ei ole käytettävissä";
 "text" = "teksti";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Odota…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ korvataan paikallaan. Nykyisestä versiosta tehdään ensin varmuuskopio Varmuuskopioihin.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Hae kansioiden sisältä…";
 "Search" = "Haku";
 "Search stopped. Results may be incomplete." = "Haku pysähtyi. Tulokset voivat olla puutteellisia.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Haun raja saavutettiin. Kokeile pienempää kansiota tai tarkempaa nimeä.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Hakuraja saavutettiin. Valitse suurempi hakuraja ⋯-valikosta tai kokeile tarkempaa nimeä.";
 "Some items could not be searched." = "Joitakin kohteita ei voitu hakea.";
 "No matching names." = "Vastaavia nimiä ei löytynyt.";
 "Searching… %lu items checked, %lu found" = "Haetaan… %lu kohdetta tarkistettu, %lu löytynyt";
 "Largest Files" = "Suurimmat tiedostot";
 "Measuring… %lu items checked" = "Mitataan… %lu kohdetta tarkistettu";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Kohderaja saavutettiin: vain osa kansiosta mitattiin. Kokeile pienempää kansiota.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Kohderaja saavutettiin: vain osa kansiosta mitattiin. Valitse suurempi hakuraja ⋯-valikosta tai kokeile pienempää kansiota.";
+"Search Limit" = "Hakuraja";
+"No Limit" = "Ei rajaa";
+"Large folders can take a long time and a lot of memory." = "Suurissa kansioissa voi kulua paljon aikaa ja muistia.";
 "The %lu largest of %lu items checked." = "%lu suurinta %lu tarkistetusta kohteesta.";
 "No files." = "Ei tiedostoja.";
 "Get Info" = "Näytä tiedot";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Varmuuskopioi appiryhmä";
 "Back up ${bundleID}" = "Varmuuskopioi apin tiedot: ${bundleID}";
 "Back up the App Group ${groupID}" = "Varmuuskopioi appiryhmä: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varmuuskopioi sovellusryhmän kansion ja palauttaa varmuuskopiokansion. Jotkin sovellukset säilyttävät suurimman osan tiedoistaan ryhmässä. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varmuuskopioi sovelluksen Documents- ja Library-kansiot ja palauttaa varmuuskopiokansion. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Varmuuskopioi sovellusryhmän kansion ja palauttaa varmuuskopiokansion. Jotkin sovellukset säilyttävät suurimman osan tiedoistaan ryhmässä. Vaatii asetuksen ”Salli Oikoteiden lukea tiedostoja + Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Varmuuskopioi sovelluksen Documents- ja Library-kansiot ja palauttaa varmuuskopiokansion. Vaatii asetuksen ”Salli Oikoteiden lukea tiedostoja + Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
 "Backup" = "Varmuuskopio";
 "Clean App Caches" = "Tyhjennä apin välimuistit";
 "Clean the caches of ${bundleID}" = "Tyhjennä apin välimuistit: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rivi %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ei muutettu: %@ sisältää saman SQLite-tietokannan muutoksia, jotka eivät ole vielä tiedostossa %@. Vain yhden sen tiedoston siirtäminen tai nimeäminen uudelleen hävittäisi ne.";
 "This folder changed while it was being read. Reload the page." = "Tämä kansio muuttui luettaessa. Lataa sivu uudelleen.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu lukukelvotonta kohdetta jätetty pois)";
 "Replace Existing Files" = "Korvaa olemassa olevat tiedostot";
 "Replace Existing Files is off. Reload the page." = "”Korvaa olemassa olevat tiedostot” on pois päältä. Lataa sivu uudelleen.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Pudota tiedostot tähän tai käytä toimintoa ”Lataa tiedostoja”. Samanniminen tiedosto korvataan; vanha säilyy laitteella kohdassa ”Tiedostojen varmuuskopiot”.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Sulje pois";
 "Include" = "Ota mukaan";
 "Hide in Apps and the Cache Cleaner" = "Piilota Sovelluksista ja Välimuistin puhdistuksesta";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Poissuljetut sovellukset eivät näy Sovelluksissa eivätkä Välimuistin puhdistuksessa, joten niitä ei koskaan puhdisteta. Ota sovellus taas mukaan napauttamalla tai pyyhkäisemällä sitä.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Pois suljetut apit eivät näy Apeissa eikä Välimuistin siivouksessa, ja Pikakomentojen ”Tyhjennä kaikkien appien välimuistit” ohittaa ne. ”Tyhjennä apin välimuistit” siivoaa yhä nimeämäsi apin. Napauta appia tai pyyhkäise sen yli ottaaksesi sen taas mukaan.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Ei poissuljettuja sovelluksia. Jos haluat jättää sovelluksen pois Sovelluksista ja Välimuistin puhdistuksesta, paina sitä pitkään ja valitse Sulje pois.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Automaattinen";
 "hotd0g Local Setup" = "hotd0g-paikallismääritys";
 "Ready" = "Valmis";
+"Not checked yet" = "Ei vielä tarkistettu";
 "Choose On My iPhone folder" = "Valitse kansio kohteesta ”Omassa iPhonessa”";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g ei vastannut ajoissa. Siri-pikakomentojen palvelu voi olla hidas tai jumissa: käynnistä laite uudelleen (tai jailbreakatussa laitteessa lopeta siriactionsd) ja yritä uudelleen; katso loki.";
 "Access Route" = "Käyttöreitti";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Mikä sandbox-escape-primitiivi tavoittaa tiedostot. Automaattinen käyttää worse_queryä ja palaa hotd0giin; Suosi hotd0g yrittää ensin hotd0giä; vain worse_query ei koskaan käytä sitä. iOS 16/17/18:ssa worse_queryä ei ole, joten hotd0giä käytetään aina (iOS 18:ssa se tarvitsee FileProvider-kantajan; iOS 16/17 ei tarvitse). Siellä missä worse_query toimii, Suosi hotd0g jatkaa worse_queryn käyttöä, jos hotd0gilla ei ole kantajaa, joten se ei koskaan kysy kansiota.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Mikä sandbox-escape-primitiivi tavoittaa tiedostot. Automaattinen käyttää worse_queryä ja palaa hotd0giin; Suosi hotd0g yrittää ensin hotd0giä; vain worse_query ei koskaan käytä sitä. iOS 15/16/17/18:ssa worse_queryä ei ole, joten hotd0giä käytetään aina (iOS 18:ssa se tarvitsee FileProvider-kantajan; iOS 15/16/17 ei tarvitse). Siellä missä worse_query toimii, Suosi hotd0g jatkaa worse_queryn käyttöä, jos hotd0gilla ei ole kantajaa, joten se ei koskaan kysy kansiota.";
 "hotd0g Can't Connect" = "hotd0g ei voi muodostaa yhteyttä";
 "%@\n\nSee Log for details." = "%@\n\nKatso lisätietoja Lokista.";
 "Using worse_query" = "worse_query on käytössä";
@@ -1354,13 +1357,13 @@
 "Testing hotd0g" = "Testataan hotd0giä";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Yhdistetään Siri Shortcutsiin ja listataan sovelluskansiot…";
 "Set Up hotd0g Without iCloud" = "Määritä hotd0g ilman iCloudia";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Valitse mikä tahansa kansio kohdasta On My iPhone. WQ Files tallentaa FileProvider-kirjanmerkin hotd0gille; itse kansiota ei lueta, kopioida eikä muuteta. Sinun tarvitsee tehdä tämä uudelleen vain, jos tallennettu kirjanmerkki lakkaa toimimasta.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Valitse mikä tahansa kansio kohdasta ”Omassa iPhonessa”. WQ Files tallentaa FileProvider-kirjanmerkin hotd0gille; itse kansiota ei lueta, kopioida eikä muuteta. Sinun tarvitsee tehdä tämä uudelleen vain, jos tallennettu kirjanmerkki lakkaa toimimasta.";
 "Choose Folder" = "Valitse kansio";
 "Local Setup Failed" = "Paikallinen asennus epäonnistui";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valittu kohde ei tarjonnut FileProvider-kirjanmerkkiä. Valitse kansio kohdasta On My iPhone tai toisesta tiedostopalvelusta. Katso lisätietoja Lokista.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Valittu kohde ei tarjonnut FileProvider-kirjanmerkkiä. Valitse kansio kohdasta ”Omassa iPhonessa” tai toisesta tiedostopalvelusta. Katso lisätietoja Lokista.";
 "hotd0g Still Can't Connect" = "hotd0g ei edelleenkään voi muodostaa yhteyttä";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Kantaja on tallennettu, mutta hotd0g ei voinut listata kansiota: %@\n\nKatso lisätietoja Lokista.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0gin paikallinen asennus: iOS 18:ssa ja iOS 27:ssä hotd0g tarvitsee FileProvider-kirjanmerkin; iOS 16/17 ei tarvitse sitä. Kun iCloud Drive on pois päältä, valitse kerran kansio kohdasta On My iPhone; valittua kansiota ei lueta. Jos worse_query toimii jo, tämä on valinnainen — vain hotd0gin nopeampaa suoraa listausta varten. iOS 18:ssa ja paikatussa iOS 27.3:ssa WQ Files listaa sovelluskansiot hotd0gin kautta sen sijaan, että se skannaisi kaikki tiedostot.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "hotd0gin paikallinen asennus: iOS 18:ssa ja iOS 27:ssä hotd0g tarvitsee FileProvider-kirjanmerkin; iOS 15/16/17 ei tarvitse sitä. Kun iCloud Drive on pois päältä, valitse kerran kansio kohdasta ”Omassa iPhonessa”; valittua kansiota ei lueta. Jos worse_query toimii jo, tämä on valinnainen — vain hotd0gin nopeampaa suoraa listausta varten. iOS 18:ssa ja paikatussa iOS 27.3:ssa WQ Files listaa sovelluskansiot hotd0gin kautta sen sijaan, että se skannaisi kaikki tiedostot.";
 "%@. The previous data was put back.%@" = "%@. Aiemmat tiedot palautettiin.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, ja myös aiempien tietojen palauttaminen epäonnistui (%@). Ne ovat varmuuskopiossa %@; katso Lokista.%@";
 "%@ Some selected backups may still exist." = "%@ Jotkin valitut varmuuskopiot voivat yhä olla olemassa.";
@@ -1376,8 +1379,8 @@
 "Flow" = "Virtaus";
 "Minimal" = "Minimaalinen";
 "WQ Files requires iOS 15 or later." = "WQ Files vaatii iOS 15:n tai uudemman.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ei FileProvider-kantajaa; valitse kansio kohdasta On My iPhone hotd0gin paikallisessa asennuksessa";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ei FileProvider-kantajaa, ja tavallinen kirjanmerkkipolku hylätään tässä iOS-versiossa; valitse kansio kohdasta On My iPhone hotd0gin paikallisessa asennuksessa";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ei FileProvider-kantajaa; valitse kansio kohdasta ”Omassa iPhonessa” hotd0gin paikallisessa asennuksessa";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ei FileProvider-kantajaa, ja tavallinen kirjanmerkkipolku hylätään tässä iOS-versiossa; valitse kansio kohdasta ”Omassa iPhonessa” hotd0gin paikallisessa asennuksessa";
 "failed" = "epäonnistui";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Luettelo";
+"Icons" = "Kuvakkeet";
+"Thumbnails" = "Pikkukuvat";
+"Back up, restore and clear are available when the scan is done." = "Varmuuskopiointi, palautus ja tyhjennys ovat käytettävissä, kun tarkistus on valmis.";
+"Share Names" = "Jaa nimet";
+"Share Paths" = "Jaa polut";
+"%@ (%@ on disk)" = "%@ (%@ levyllä)";
+"On Disk" = "Levyllä";
+"Suggestions" = "Ehdotukset";
+"%lu more: keep typing to narrow them down" = "%lu lisää: jatka kirjoittamista rajataksesi niitä";
+"Copy %lu items" = "Kopioi %lu kohdetta";
+"Copying %lu items" = "Kopioidaan %lu kohdetta";
+"Items not copied: %lu of %lu.\n\n%@" = "Kopioimatta: %lu / %lu.\n\n%@";
+"Only files and folders can be copied." = "Vain tiedostoja ja kansioita voi kopioida.";
+"This Folder" = "Tämä kansio";
+"Subfolders" = "Alikansiot";
+"Search this folder and subfolders" = "Hae tästä kansiosta ja alikansioista";
+"Show in Folder" = "Näytä kansiossa";
+"Update to WQ Files %@" = "Päivitä versioon WQ Files %@";
+"Install with TrollStore" = "Asenna TrollStorella";
+"Download in Browser" = "Lataa selaimessa";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "”Asenna TrollStorella” vaatii, että URL-skeema on päällä TrollStoren asetuksissa; muuten iOS avaa Suurennuslasi-apin. ”Lataa selaimessa” tallentaa .tipa-tiedoston avattavaksi TrollStoressa.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Ei kopioitu: %@ sisältää saman SQLite-tietokannan muutoksia, jotka eivät vielä ole tiedostossa %@, joten kopiosta ne puuttuisivat. Yritä uudelleen, kun apin on tallentanut ne, yleensä sen sulkeuduttua.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Ei kopioitu: %@ kuuluu SQLite-tietokantaan %@ ja kopioidaan vain yhdessä sen kanssa.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "Keskeytynyt palautus löytyi, mutta sen palautuslokia ei voi lukea. Se siirrettiin sivuun, jotta uudet palautukset toimivat taas. Palautusta edeltävät tiedot säilyvät Varmuuskopioissa.";
+"(The first %@ of %@ are shown.)" = "(Näytetään ensimmäiset %@ / %@.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Tästä arvosta näytetään vain alku. Näet sen kokonaan viemällä tuloksen tai valitsemalla lyhyemmän osan SQL:llä, esimerkiksi substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Tästä arvosta näytetään vain alku. Näytetäänkö koko arvo? Hyvin pitkän tekstin näyttäminen voi kestää hetken.";
+"Show Whole Value" = "Näytä koko arvo";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Tämä arvo on liian suuri näytettäväksi tässä. Vie taulukko tai valitse lyhyempi osa SQL:llä, esimerkiksi substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Arvoa ei voitu lukea. Se on ehkä muuttunut; palaa takaisin ja avaa rivi uudelleen.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 linkki tai erikoistiedosto ei ole ZIP-tiedostossa; ZIP ei voi sisältää sitä.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu linkkiä tai erikoistiedostoa ei ole ZIP-tiedostossa; ZIP ei voi sisältää niitä.";
+"%@ (%lu items left out)" = "%@ (%lu kohdetta jätetty pois)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Ominaisuusluettelo oli liian suuri annettavaksi skriptille kokonaan; se näki siitä vain osan.";
+"No folder needed" = "Kansiota ei tarvita";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Kansiota ei voi valita";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS kieltäytyi avaamasta kansionvalitsinta: työkalu, jolla WQ Files asennettiin, muuttaa tapaa, jolla tiedostot valitaan, eikä se muutos toimi kansioille. Asenna WQ Files ilman tätä tiedostojen tuontiasetusta tai laita LiveContainerissa Fix File Import päälle.";
+"%@ was removed from the Cache Cleaner" = "%@ poistettiin Välimuistin puhdistuksesta";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Vain luku: XML pyöristäisi päivämäärät sekunteihin. Muokkaa sitä plist-editorissa.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Ei poistettu: %@ sisältää SQLite-tietokannan %@ muutoksia, joita ei ole vielä siinä. Poista sen sijaan %@: sen tiedostot poistetaan ja palautetaan yhdessä.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ poistettiin, mutta saman SQLite-tietokannan tiedostoa %@ ei voitu poistaa: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Ei tuotu: %@ tulisi osaksi SQLite-tietokantaa %@, joka on jo täällä. Tuo se yhdessä tietokantansa kanssa.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Ei korvattu: %@ sisältää SQLite-tietokannan %@ muutoksia, joita ei ole vielä siinä, ja ne sovellettaisiin tuotuun tiedostoon. Poista ensin %@ (sen tiedostot poistetaan yhdessä) ja tuo sitten.";
+"%@ appeared after the scan" = "%@ ilmestyi tarkistuksen jälkeen";
+"%@ changed after the scan" = "%@ muuttui tarkistuksen jälkeen";
+"%@ no longer has the scanned container identity" = "%@ ei enää vastaa tarkistettua säilöä";
+"%@ has unsafe path ancestry" = "kohteen %@ ylempi polku ei ole turvallinen";
+"identity changed" = "tunniste muuttui";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "”%@” on kohteessa %@, jonka Välimuistin puhdistus tyhjentää jo jokaiselta apilta.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "”%@” on päällekkäin kohteen %@ kanssa, joka on jo Välimuistin puhdistuksessa apille %@. Poista se ensin, jotta voit lisätä tämän.";
+"Windows" = "Ikkunat";
+"New Window" = "Uusi ikkuna";
+"Open in New Window" = "Avaa uudessa ikkunassa";
+"Close Window" = "Sulje ikkuna";
+"Close Other Windows" = "Sulje muut ikkunat";
+"Too Many Windows" = "Liian monta ikkunaa";
+"You can have up to %lu windows. Close one to open another." = "Voit pitää auki enintään %lu ikkunaa. Sulje yksi avataksesi toisen.";
+"Windows with unsaved changes stay open." = "Ikkunat, joissa on tallentamattomia muutoksia, jäävät auki.";
+"Restore Windows" = "Palauta ikkunat";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Palauta ikkunat: kaikki avoimet ikkunat palaavat, kun WQ Files käynnistyy uudelleen. Kun asetus on pois, palaa vain edessä oleva ikkuna, ja vain jos ”Avaa viimeisin kansio uudelleen” on päällä.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Ei tuotu: %@ on jäänyt tähän aiemmasta SQLite-tietokannasta nimeltä %@, ja SQLite lukisi sen osaksi tuotua tiedostoa. Tuo tiedosto toisella nimellä.";
+"Edit Order…" = "Muokkaa järjestystä…";

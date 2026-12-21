@@ -178,8 +178,9 @@ NSArray<WQHealthCheck *> *wq_health_run(void (^stage)(NSString *))
     if (stage) stage(WQLocalized(@"Reading app names…"));
     if (canAccess && access != WQHealthFailed && !wq_display_names_loaded()) wq_load_display_names();
     // Without the database (iOS 15: it is out of hotd0g's reach) names can
-    // still come from LaunchServices itself; that counts when Safari has one.
-    BOOL knownName = wq_display_name(@"com.apple.mobilesafari").length > 0;
+    // still come from LaunchServices itself; that counts when Safari has one
+    // from the system (WQ Files' own built-in name for Safari doesn't).
+    BOOL knownName = wq_display_name_from_system(@"com.apple.mobilesafari");
     BOOL namesLoaded = wq_display_names_loaded() || knownName;
     WQHealthState names = access == WQHealthFailed || !canAccess ? WQHealthSkipped
                         : wq_health_names_state(namesLoaded, knownName, labeled, sample.count);

@@ -25,6 +25,7 @@
 "Backups" = "Säkerhetskopior";
 "Log" = "Logg";
 "Home" = "Hem";
+"Home (Apple’s app)" = "Hem";
 "Loading…" = "Läser in…";
 "Open As" = "Öppna som";
 "Plist Editor" = "Plist-redigerare";
@@ -670,7 +671,6 @@
 "%@ · %@ · no identifier" = "%@ · %@ · ingen identifierare";
 "%@ · %@ · container identity unavailable" = "%@ · %@ · behållaridentitet saknas";
 "text" = "text";
-"Home.Button" = "Home.Button";
 "Please wait…" = "Vänta…";
 "%@ will be overwritten in place. The current version is backed up to Backups first." = "%@ skrivs över på samma plats. Den aktuella versionen säkerhetskopieras först till Säkerhetskopior.";
 "%@, %@" = "%@, %@";
@@ -917,13 +917,16 @@
 "Search Inside Folders…" = "Sök i mappar…";
 "Search" = "Sök";
 "Search stopped. Results may be incomplete." = "Sökningen stoppades. Resultaten kan vara ofullständiga.";
-"Search limit reached. Try a smaller folder or a more specific name." = "Sökgränsen har nåtts. Prova en mindre mapp eller ett mer specifikt namn.";
+"Search limit reached. Choose a higher Search Limit in the ⋯ menu, or try a more specific name." = "Sökgränsen har nåtts. Välj en högre sökgräns i ⋯-menyn eller prova ett mer specifikt namn.";
 "Some items could not be searched." = "Vissa objekt kunde inte genomsökas.";
 "No matching names." = "Inga matchande namn.";
 "Searching… %lu items checked, %lu found" = "Söker… %lu objekt kontrollerade, %lu hittades";
 "Largest Files" = "Största filer";
 "Measuring… %lu items checked" = "Mäter… %lu objekt kontrollerade";
-"Item limit reached: only part of the folder was measured. Try a smaller folder." = "Objektgränsen har nåtts: endast en del av mappen mättes. Prova en mindre mapp.";
+"Item limit reached: only part of the folder was measured. Choose a higher Search Limit in the ⋯ menu, or try a smaller folder." = "Gränsen för objekt har nåtts: bara en del av mappen mättes. Välj en högre sökgräns i ⋯-menyn eller prova en mindre mapp.";
+"Search Limit" = "Sökgräns";
+"No Limit" = "Ingen gräns";
+"Large folders can take a long time and a lot of memory." = "Stora mappar kan ta lång tid och använda mycket minne.";
 "The %lu largest of %lu items checked." = "De %lu största av %lu kontrollerade objekt.";
 "No files." = "Inga filer.";
 "Get Info" = "Visa info";
@@ -1230,8 +1233,8 @@
 "Back Up App Group" = "Säkerhetskopiera appgrupp";
 "Back up ${bundleID}" = "Säkerhetskopiera appdata: ${bundleID}";
 "Back up the App Group ${groupID}" = "Säkerhetskopiera appgrupp: ${groupID}";
-"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Säkerhetskopierar appgruppens mapp och returnerar säkerhetskopians mapp. Vissa appar har merparten av sina data i en grupp. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
-"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Säkerhetskopierar Documents och Library för en app och returnerar säkerhetskopians mapp. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Säkerhetskopierar appgruppens mapp och returnerar säkerhetskopians mapp. Vissa appar har merparten av sina data i en grupp. Kräver ”Tillåt Genvägar att läsa filer + Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Säkerhetskopierar Documents och Library för en app och returnerar säkerhetskopians mapp. Kräver ”Tillåt Genvägar att läsa filer + Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
 "Backup" = "Säkerhetskopia";
 "Clean App Caches" = "Rensa appcacher";
 "Clean the caches of ${bundleID}" = "Rensa appcacher: ${bundleID}";
@@ -1294,7 +1297,6 @@
 "%@ (line %@)" = "%@ (rad %@)";
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Inte ändrad: %@ innehåller ändringar i samma SQLite-databas som ännu inte finns i %@. Flyttas eller byter bara en av dess filer namn går de förlorade.";
 "This folder changed while it was being read. Reload the page." = "Den här mappen ändrades medan den lästes. Läs in sidan igen.";
-"%@ (%lu unreadable items left out)" = "%@ (%lu oläsbara objekt utelämnade)";
 "Replace Existing Files" = "Ersätt befintliga filer";
 "Replace Existing Files is off. Reload the page." = "”Ersätt befintliga filer” är av. Läs in sidan igen.";
 "Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Släpp filer här eller använd ”Ladda upp filer”. En fil med samma namn ersätts; den gamla sparas i ”Filsäkerhetskopior” på enheten.";
@@ -1316,7 +1318,7 @@
 "Exclude" = "Uteslut";
 "Include" = "Inkludera";
 "Hide in Apps and the Cache Cleaner" = "Dölj i Appar och Cache-rensare";
-"Excluded apps don't appear in Apps or the Cache Cleaner, so they are never cleaned. Tap an app or swipe it to include it again." = "Uteslutna appar visas inte i Appar eller Cache-rensare och rensas därför aldrig. Tryck på en app eller svep på den för att inkludera den igen.";
+"Excluded apps don't appear in Apps or the Cache Cleaner, and Clean All App Caches in Shortcuts skips them. Clean App Caches still cleans an app you name. Tap an app or swipe it to include it again." = "Undantagna appar visas varken i Appar eller Cacherensaren, och ”Töm alla appars cacheminnen” i Genvägar hoppar över dem. ”Rensa appcacher” rensar fortfarande en app du anger. Tryck på en app eller svep över den för att ta med den igen.";
 "No excluded apps. To leave an app out of Apps and the Cache Cleaner, touch and hold it there and choose Exclude." = "Inga uteslutna appar. Om du vill hålla en app utanför Appar och Cache-rensare håller du fingret på den där och väljer Uteslut.";
 
 /* hotd0g */
@@ -1341,12 +1343,13 @@
 "Automatic" = "Automatiskt";
 "hotd0g Local Setup" = "Lokal konfiguration av hotd0g";
 "Ready" = "Klar";
+"Not checked yet" = "Inte kontrollerat än";
 "Choose On My iPhone folder" = "Välj mapp på På min iPhone";
 "hotd0g didn't answer in time. The Siri Shortcuts service may be slow or stuck: restart the device (or, jailbroken, kill siriactionsd) and try again; see Log." = "hotd0g svarade inte i tid. Tjänsten för Siri-genvägar kan vara långsam eller ha hängt sig: starta om enheten (eller, om den är jailbruten, avsluta siriactionsd) och försök igen; se loggen.";
 "Access Route" = "Åtkomstväg";
 
 /* hotd0g dialogs, restore errors and UI labels */
-"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Vilken sandbox-escape-primitiv som når filer. Automatiskt använder worse_query och faller tillbaka på hotd0g; Föredra hotd0g provar hotd0g först; endast worse_query använder det aldrig. På iOS 16/17/18 finns inte worse_query, så hotd0g används alltid (på iOS 18 krävs en FileProvider-bärare; iOS 16/17 kräver ingen). Där worse_query fungerar fortsätter Föredra hotd0g att använda worse_query om hotd0g saknar bärare, så det frågar aldrig efter en mapp.";
+"Which sandbox-escape primitive reaches files. Automatic uses worse_query and falls back to hotd0g; Prefer hotd0g tries hotd0g first; worse_query only never uses it. On iOS 15/16/17/18 worse_query does not exist, so hotd0g is always used (on iOS 18 it needs a FileProvider carrier; iOS 15/16/17 need none). Where worse_query works, Prefer hotd0g keeps using worse_query if hotd0g has no carrier, so it never asks for a folder." = "Vilken sandbox-escape-primitiv som når filer. Automatiskt använder worse_query och faller tillbaka på hotd0g; Föredra hotd0g provar hotd0g först; endast worse_query använder det aldrig. På iOS 15/16/17/18 finns inte worse_query, så hotd0g används alltid (på iOS 18 krävs en FileProvider-bärare; iOS 15/16/17 kräver ingen). Där worse_query fungerar fortsätter Föredra hotd0g att använda worse_query om hotd0g saknar bärare, så det frågar aldrig efter en mapp.";
 "hotd0g Can't Connect" = "hotd0g kan inte ansluta";
 "%@\n\nSee Log for details." = "%@\n\nSe Logg för detaljer.";
 "Using worse_query" = "worse_query används";
@@ -1354,13 +1357,13 @@
 "Testing hotd0g" = "Testar hotd0g";
 "Connecting to Siri Shortcuts and listing the app folders…" = "Ansluter till Siri Shortcuts och listar appmapparna…";
 "Set Up hotd0g Without iCloud" = "Ställ in hotd0g utan iCloud";
-"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Välj valfri mapp under On My iPhone. WQ Files sparar sitt FileProvider-bokmärke för hotd0g; själva mappen läses inte, kopieras inte och ändras inte. Du behöver bara göra detta igen om det sparade bokmärket slutar fungera.";
+"Choose any folder under On My iPhone. WQ Files saves its FileProvider bookmark for hotd0g; the folder itself is not read, copied or changed. You only need to do this again if the saved bookmark stops working." = "Välj valfri mapp under ”På min iPhone”. WQ Files sparar sitt FileProvider-bokmärke för hotd0g; själva mappen läses inte, kopieras inte och ändras inte. Du behöver bara göra detta igen om det sparade bokmärket slutar fungera.";
 "Choose Folder" = "Välj mapp";
 "Local Setup Failed" = "Lokal installation misslyckades";
-"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Det valda objektet gav inget FileProvider-bokmärke. Välj en mapp under On My iPhone eller en annan filleverantör. Se Logg för detaljer.";
+"The selected item did not provide a FileProvider bookmark. Choose a folder under On My iPhone or another file provider. See Log for details." = "Det valda objektet gav inget FileProvider-bokmärke. Välj en mapp under ”På min iPhone” eller en annan filleverantör. Se Logg för detaljer.";
 "hotd0g Still Can't Connect" = "hotd0g kan fortfarande inte ansluta";
 "The carrier is saved, but hotd0g could not list a folder: %@\n\nSee Log for details." = "Bäraren är sparad, men hotd0g kunde inte lista en mapp: %@\n\nSe Logg för detaljer.";
-"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokal installation för hotd0g: på iOS 18 och iOS 27 behöver hotd0g ett FileProvider-bokmärke; iOS 16/17 behöver inget. Med iCloud Drive avstängt väljer du en gång en mapp under On My iPhone; den valda mappen läses inte. Där worse_query redan fungerar är detta valfritt — endast för hotd0gs snabbare direkta listning. På iOS 18 och patchad iOS 27.3 listar WQ Files appmappar via hotd0g i stället för att skanna alla filer.";
+"hotd0g Local Setup: on iOS 18 and iOS 27 hotd0g needs a FileProvider bookmark; iOS 15/16/17 need none. With iCloud Drive off, choose a folder under On My iPhone once; the selected folder is not read. Where worse_query already works, this is optional — only for hotd0g's faster direct listing. On iOS 18 and patched iOS 27.3, WQ Files lists app folders through hotd0g instead of scanning all files." = "Lokal installation för hotd0g: på iOS 18 och iOS 27 behöver hotd0g ett FileProvider-bokmärke; iOS 15/16/17 behöver inget. Med iCloud Drive avstängt väljer du en gång en mapp under ”På min iPhone”; den valda mappen läses inte. Där worse_query redan fungerar är detta valfritt — endast för hotd0gs snabbare direkta listning. På iOS 18 och patchad iOS 27.3 listar WQ Files appmappar via hotd0g i stället för att skanna alla filer.";
 "%@. The previous data was put back.%@" = "%@. Den tidigare datan återställdes.%@";
 "%@, and putting the previous data back also failed (%@). It is in backup %@; see the Log.%@" = "%@, och att lägga tillbaka den tidigare datan misslyckades också (%@). Den finns i säkerhetskopian %@; se loggen.%@";
 "%@ Some selected backups may still exist." = "%@ Vissa valda säkerhetskopior kan fortfarande finnas.";
@@ -1376,8 +1379,8 @@
 "Flow" = "Flytande";
 "Minimal" = "Minimalistisk";
 "WQ Files requires iOS 15 or later." = "WQ Files kräver iOS 15 eller senare.";
-"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bärare; välj en mapp under On My iPhone i Lokal installation för hotd0g";
-"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bärare, och den vanliga bokmärkesvägen avvisas på denna iOS-version; välj en mapp under On My iPhone i Lokal installation för hotd0g";
+"no FileProvider carrier; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bärare; välj en mapp under ”På min iPhone” i Lokal installation för hotd0g";
+"no FileProvider carrier, and the plain bookmark route is refused on this iOS version; choose a folder under On My iPhone in hotd0g Local Setup" = "ingen FileProvider-bärare, och den vanliga bokmärkesvägen avvisas på denna iOS-version; välj en mapp under ”På min iPhone” i Lokal installation för hotd0g";
 "failed" = "misslyckades";
 
 /* media errors */
@@ -1407,3 +1410,68 @@
 "Allow Edits" = "Allow Edits";
 "Start at Launch" = "Start at Launch";
 "Allow writes (locking caches needs this)" = "Allow writes (locking caches needs this)";
+"List" = "Lista";
+"Icons" = "Symboler";
+"Thumbnails" = "Miniatyrer";
+"Back up, restore and clear are available when the scan is done." = "Säkerhetskopiering, återställning och rensning är tillgängliga när genomsökningen är klar.";
+"Share Names" = "Dela namn";
+"Share Paths" = "Dela sökvägar";
+"%@ (%@ on disk)" = "%@ (%@ på disken)";
+"On Disk" = "På disken";
+"Suggestions" = "Förslag";
+"%lu more: keep typing to narrow them down" = "%lu till: skriv vidare för att begränsa dem";
+"Copy %lu items" = "Kopiera %lu objekt";
+"Copying %lu items" = "Kopierar %lu objekt";
+"Items not copied: %lu of %lu.\n\n%@" = "Inte kopierade: %lu av %lu.\n\n%@";
+"Only files and folders can be copied." = "Bara filer och mappar kan kopieras.";
+"This Folder" = "Den här mappen";
+"Subfolders" = "Undermappar";
+"Search this folder and subfolders" = "Sök i mappen och undermappar";
+"Show in Folder" = "Visa i mapp";
+"Update to WQ Files %@" = "Uppdatera till WQ Files %@";
+"Install with TrollStore" = "Installera med TrollStore";
+"Download in Browser" = "Hämta i webbläsaren";
+"Install with TrollStore needs URL Scheme turned on in TrollStore's settings; otherwise iOS opens the Magnifier app. Download in Browser saves the .tipa to open in TrollStore." = "”Installera med TrollStore” kräver att URL-schema är påslaget i TrollStores inställningar; annars öppnar iOS appen Förstoringsglas. ”Hämta i webbläsaren” sparar .tipa-filen för att öppna i TrollStore.";
+"Not copied: %@ holds changes of the same SQLite database that aren't in %@ yet, so a copy would miss them. Try again once its app has saved them, usually after it closes." = "Inte kopierad: %@ innehåller ändringar i samma SQLite-databas som ännu inte finns i %@, så en kopia skulle sakna dem. Försök igen när appen har sparat dem, oftast när den stängs.";
+"Not copied: %@ belongs to the SQLite database %@ and is only copied together with it." = "Inte kopierad: %@ hör till SQLite-databasen %@ och kopieras bara tillsammans med den.";
+"An interrupted restore was found, but its recovery journal can't be read. It was set aside, so new restores work again. The data from before that restore is kept in Backups." = "En avbruten återställning hittades, men dess återställningslogg kan inte läsas. Den har lagts åt sidan så att nya återställningar fungerar igen. Data från före återställningen finns kvar i Säkerhetskopior.";
+"(The first %@ of %@ are shown.)" = "(De första %@ av %@ visas.)";
+"Only the start of this value is shown. To see all of it, export the result or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Bara början av detta värde visas. Exportera resultatet eller välj en kortare del med SQL för att se allt, till exempel substr(c, 1, 100000).";
+"Only the start of this value is shown. Show all of it? Very long text can take a moment to appear." = "Bara början av detta värde visas. Visa allt? Mycket lång text kan ta en stund att visa.";
+"Show Whole Value" = "Visa hela värdet";
+"This value is too large to show here. Export the table, or select a shorter part with SQL, for example substr(c, 1, 100000)." = "Detta värde är för stort för att visas här. Exportera tabellen eller välj en kortare del med SQL, till exempel substr(c, 1, 100000).";
+"The value could not be read. It may have changed; go back and open the row again." = "Värdet kunde inte läsas. Det kan ha ändrats; gå tillbaka och öppna raden igen.";
+"1 link or special file is not in the ZIP; a ZIP can't hold it." = "1 länk eller specialfil finns inte i ZIP-filen; en ZIP kan inte innehålla den.";
+"%lu links or special files are not in the ZIP; a ZIP can't hold them." = "%lu länkar eller specialfiler finns inte i ZIP-filen; en ZIP kan inte innehålla dem.";
+"%@ (%lu items left out)" = "%@ (%lu objekt utelämnade)";
+"The property list was too large to pass to the script whole; it saw part of it." = "Egenskapslistan var för stor för att lämnas hel till skriptet; det såg bara en del av den.";
+"No folder needed" = "Ingen mapp behövs";
+
+/* Folder pickers refused by a forced-copy import fix (#122) */
+"Can't Choose a Folder" = "Kan inte välja en mapp";
+"iOS refused to open the folder picker: the tool that installed WQ Files changes how files are picked, and that change doesn't work for folders. Install WQ Files without that file-import option, or in LiveContainer turn on Fix File Import." = "iOS vägrade öppna mappväljaren: verktyget som installerade WQ Files ändrar hur filer väljs, och den ändringen fungerar inte för mappar. Installera WQ Files utan det filimportalternativet, eller slå på Fix File Import i LiveContainer.";
+"%@ was removed from the Cache Cleaner" = "%@ togs bort från Cache-rensaren";
+"Read only: XML would round its dates to the second. Edit it in the plist editor." = "Skrivskyddad: XML skulle avrunda datumen till hela sekunder. Redigera den i plist-redigeraren.";
+"Not deleted: %@ holds changes of the SQLite database %@ that aren't in it yet. Delete %@ instead: its files are deleted together and restored together." = "Inte raderad: %@ innehåller ändringar i SQLite-databasen %@ som inte finns i den än. Radera %@ i stället: dess filer raderas och återställs tillsammans.";
+"%@ was deleted, but %@ of the same SQLite database could not be: %@" = "%@ raderades, men %@ i samma SQLite-databas kunde inte raderas: %@";
+"Not imported: %@ would become part of the SQLite database %@ that is already here. Import it together with its database." = "Inte importerad: %@ skulle bli en del av SQLite-databasen %@ som redan finns här. Importera den tillsammans med sin databas.";
+"Not replaced: %@ holds changes of the SQLite database %@ that aren't in it yet, and they would be applied to the imported file. Delete %@ first (its files are deleted together), then import." = "Inte ersatt: %@ innehåller ändringar i SQLite-databasen %@ som inte finns i den än, och de skulle tillämpas på den importerade filen. Radera %@ först (dess filer raderas tillsammans) och importera sedan.";
+"%@ appeared after the scan" = "%@ dök upp efter genomsökningen";
+"%@ changed after the scan" = "%@ ändrades efter genomsökningen";
+"%@ no longer has the scanned container identity" = "%@ har inte längre den genomsökta containeridentiteten";
+"%@ has unsafe path ancestry" = "%@ har en osäker överordnad sökväg";
+"identity changed" = "identiteten har ändrats";
+"“%@” is inside %@, which the Cache Cleaner already empties for every app." = "”%@” ligger i %@, som Cache-rensaren redan tömmer för varje app.";
+"“%@” overlaps %@, which is already in the Cache Cleaner for %@. Remove that one first to add this one." = "”%@” överlappar %@, som redan finns i Cache-rensaren för %@. Ta bort den först för att lägga till den här.";
+"Windows" = "Fönster";
+"New Window" = "Nytt fönster";
+"Open in New Window" = "Öppna i nytt fönster";
+"Close Window" = "Stäng fönster";
+"Close Other Windows" = "Stäng andra fönster";
+"Too Many Windows" = "För många fönster";
+"You can have up to %lu windows. Close one to open another." = "Du kan ha upp till %lu fönster. Stäng ett för att öppna ett annat.";
+"Windows with unsaved changes stay open." = "Fönster med ändringar som inte sparats förblir öppna.";
+"Restore Windows" = "Återställ fönster";
+"Restore Windows: all open windows come back when WQ Files starts again. When off, only the window in front does, and only with Reopen Last Folder." = "Återställ fönster: alla öppna fönster kommer tillbaka när WQ Files startar igen. När det är av kommer bara det främre fönstret tillbaka, och bara med ”Öppna senaste mappen igen”.";
+"Not imported: %@ is left here from an earlier SQLite database named %@, and SQLite would read it as part of the imported file. Import the file under another name." = "Inte importerad: %@ finns kvar här från en tidigare SQLite-databas med namnet %@, och SQLite skulle läsa den som en del av den importerade filen. Importera filen under ett annat namn.";
+"Edit Order…" = "Ändra ordning…";
