@@ -45,6 +45,14 @@ NS_ASSUME_NONNULL_BEGIN
 @property (atomic) BOOL allowEdits;
 // Number of container roots currently served (for the status pill).
 @property (nonatomic, readonly) NSUInteger entryCount;
+// With allowUploads: an upload whose name is taken by a regular file replaces
+// that file (previous contents in File Backups) instead of getting " 2".
+// Honored only for requests from a page shown while it was on (X-WQ-Replace).
+// Off by default; settable while running. The sharing screen remembers it.
+@property (atomic) BOOL replaceExisting;
+// Uploads being received or written right now. The sharing screen waits for
+// them (briefly) before stopping when WQ Files goes to the background.
+@property (nonatomic, readonly) NSUInteger activeUploads;
 // Called on the main queue for each served request ("GET /browse/…").
 @property (nonatomic, copy, nullable) void (^requestHandler)(NSString *line);
 @end

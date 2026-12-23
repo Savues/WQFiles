@@ -1,6 +1,6 @@
 # WQ Files · LAN Server Fork
 
-**在 [kolbicz/WQFiles](https://github.com/kolbicz/WQFiles) 0.9.80 之上，加了一层「局域网文件服务」：启动即开 HTTP 服务，局域网内的脚本、终端或 AI 可以直接列目录、读文件、写文件。**
+**在 [kolbicz/WQFiles](https://github.com/kolbicz/WQFiles) 0.9.90 之上，加了一层「局域网文件服务」：启动即开 HTTP 服务，局域网内的脚本、终端或 AI 可以直接列目录、读文件、写文件。**
 
 `iOS 15.0 – 27.3 RC` · `GPL-3.0` · 未签名 IPA，侧载安装
 
